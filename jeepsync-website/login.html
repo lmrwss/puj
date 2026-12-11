@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | JeepSync</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <!-- installable app + works offline (manifest.webmanifest, sw.js) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0038A8">
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script src="js/pwa.js" defer></script>
+
+</head>
+
+<body>
+    <!-- BACK BUTTON: always to the Welcome page (Sign In, Create Account,
+         Google, Facebook, Guest), never back into the app -->
+
+    <button
+        type="button"
+        class="back-btn"
+        onclick="goBackTo(['welcome.html'])">
+
+        ← Back
+
+    </button>
+
+    <script>
+        /* Back: a step back when the page before was one of "pages" on this
+           site (so Back / Forward stay tidy), otherwise open the Welcome page */
+        function goBackTo(pages) {
+
+            let from = null;
+
+            try {
+                from = document.referrer ? new URL(document.referrer) : null;
+            } catch (error) {
+                from = null;
+            }
+
+            const cameFrom =
+                from && from.origin === location.origin &&
+                pages.some(page => from.pathname.endsWith("/" + page) ||
+                                   from.pathname.endsWith("/" + page.replace(".html", "")));
+
+            if (cameFrom && history.length > 1) {
+                history.back();
+            } else {
+                location.replace("welcome.html");
+            }
+        }
+    </script>
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-logo">
+
+            <!-- the logo beside the name, in one row -->
+            <div class="brand-row">
+
+                <img src="icons/logo.png"
+                     alt=""
+                     class="brand-logo small"
+                     width="60"
+                     height="60">
+
+                <h1>JeepSync</h1>
+
+            </div>
+
+            <p>Welcome Back</p>
+
+        </div>
+
+        <!-- e.g. "Account created successfully!" after Create Account -->
+        <div class="flash-message"
+             id="flashMessage"
+             role="status"
+             hidden>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter username"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required>
+
+                    <small 
+                        id="usernameError" class="error-message">
+                    </small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="password-field">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="password"
+                        aria-label="Show password"
+                        aria-pressed="false">
+                        Show
+                    </button>
+
+                </div>
+
+                    <small 
+                        id="passwordError" class="error-message">
+                    </small>
+            </div>
+
+            <button
+                type="submit"
+                class="calculate-btn">
+
+                Sign In
+
+            </button>
+
+        </form>
+
+        <p class="switch-text">
+
+            Don't have an account?
+
+            <a href="register.html">
+
+                Sign Up
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- password hashing + Show/Hide button -->
+<script src="js/auth.js"></script>
+
+<script>
+
+/* one-time message from Create Account */
+
+const flashText =
+    sessionStorage.getItem("flashMessage");
+
+if (flashText) {
+
+    const flash =
+        document.getElementById("flashMessage");
+
+    flash.textContent = flashText;
+
+    flash.hidden = false;
+
+    sessionStorage.removeItem("flashMessage");
+}
+
+const prefillUsername =
+    sessionStorage.getItem("prefillUsername");
+
+if (prefillUsername) {
+
+    document.getElementById("username").value =
+        prefillUsername;
+
+    document.getElementById("password").focus();
+
+    sessionStorage.removeItem("prefillUsername");
+}
+
+document
+.getElementById("loginForm")
+.addEventListener(
+"submit",
+function(event){
+
+    event.preventDefault();
+
+    document
+    .getElementById("usernameError")
+    .textContent = "";
+
+    document
+    .getElementById("passwordError")
+    .textContent = "";
+
+    const username =
+        document.getElementById(
+            "username").value.trim();
+
+    const password =
+        document.getElementById(
+            "password").value;
+
+    const users =
+        JSON.parse(
+            localStorage.getItem(
+                "users"
+            )
+        ) || [];
+
+    const usernameExists =
+        users.find(user =>
+            user.username === username
+        );
+
+    if(!usernameExists){
+
+        document
+        .getElementById(
+            "usernameError"
+        ).textContent =
+        "Username does not exist.";
+
+        return;
+    }
+
+    if(!passwordMatches(usernameExists, password)){
+
+        document
+        .getElementById(
+            "passwordError"
+        ).textContent =
+            accountHasPassword(usernameExists)
+            ? "Incorrect password."
+            : "This account signs in with Google. Use Continue with Google, " +
+              "or set a password on your Profile page first.";
+
+        return;
+    }
+
+    /* an older account's plain password becomes a hash */
+    if(hasPlainPassword(usernameExists)){
+
+        setUserPassword(usernameExists, password);
+
+        localStorage.setItem(
+            "users",
+            JSON.stringify(users)
+        );
+    }
+
+    localStorage.setItem(
+        "username",
+        usernameExists.username
+    );
+
+    localStorage.setItem(
+        "fullname",
+        usernameExists.fullname
+    );
+
+    localStorage.setItem(
+        "role",
+        usernameExists.role
+    );
+
+    /* signed in: the Dashboard opens the app tour if this
+       account hasn't seen it yet (js/tutorial.js) */
+    sessionStorage.setItem(
+        "jeepsync:tourStart",
+        "1"
+    );
+
+    window.location.href =
+        "dashboard.html";
+});
+
+</script>
+
+</body>
+
+</html>

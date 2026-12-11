@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | JeepSync</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <!-- installable app + works offline (manifest.webmanifest, sw.js) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0038A8">
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script src="js/pwa.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-top">
+        <div class="sidebar-logo">
+            <img class="sidebar-logo-img" src="icons/icon-192.png" alt="" width="34" height="34">
+            <span>JeepSync</span>
+        </div>
+    </div>
+
+    <!-- Menu items are filled in by setupSidebar() (js/app.js) based on the user's role -->
+    <ul class="sidebar-menu" id="sidebarMenu"></ul>
+
+    <div class="sidebar-footer">
+
+        <div class="sidebar-user">
+
+            <div class="sidebar-avatar"></div>
+
+            <div class="sidebar-user-info">
+                <div id="displayUsername">User</div>
+                <small id="displayRole">Guest</small>
+            </div>
+
+        </div>
+
+        <button class="logout-btn"
+                onclick="logoutUser()">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+<!-- every box below shares the same width and left/right edges -->
+<div class="page-container">
+
+    <header class="page-header">
+
+        <h1>
+            Dashboard
+        </h1>
+
+        <p id="welcomeText">
+            Official fares for the Tanauan–Lipa route.
+        </p>
+
+    </header>
+
+    <!-- ROUTE FARE MATRIX (same style as the other pages' sections) -->
+
+    <section
+        id="fareMatrixSection"
+        class="form-section">
+
+        <h2>
+            Route Fare Matrix
+        </h2>
+
+        <div class="form-group">
+
+            <label for="routeDirection">
+                Route Direction
+            </label>
+
+            <select id="routeDirection"
+                    onchange="toggleFareTable()">
+
+                <option value="lipaTanauan">
+
+                    Lipa → Tanauan
+
+                </option>
+
+                <option value="tanauanLipa">
+
+                    Tanauan → Lipa
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- LIPA TO TANAUAN -->
+
+        <div id="lipaTanauanTable"
+             class="table-wrap">
+
+            <table class="matrix-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>KM</th>
+                        <th>Destination</th>
+                        <th>Regular</th>
+                        <th>Senior/<wbr>Student/<wbr>PWD</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr><td>0</td><td>Lipa City</td><td>-</td><td>-</td></tr>
+                    <tr><td>1</td><td>Sabang</td><td>14.00</td><td>11.25</td></tr>
+                    <tr><td>2</td><td>City Hall</td><td>14.00</td><td>11.25</td></tr>
+                    <tr><td>3</td><td>Marawoy</td><td>14.00</td><td>11.25</td></tr>
+                    <tr><td>4</td><td>Balete Junction</td><td>14.00</td><td>11.25</td></tr>
+                    <tr><td>5</td><td>Inosluban School</td><td>16.00</td><td>12.75</td></tr>
+                    <tr><td>6</td><td>Inosluban PKI</td><td>18.00</td><td>14.50</td></tr>
+                    <tr><td>7</td><td>Bugtong</td><td>20.00</td><td>16.00</td></tr>
+                    <tr><td>8</td><td>San Andres</td><td>22.00</td><td>17.50</td></tr>
+                    <tr><td>9</td><td>Payapa Burol</td><td>24.00</td><td>19.25</td></tr>
+                    <tr><td>10</td><td>Payapa Labac</td><td>26.00</td><td>20.75</td></tr>
+                    <tr><td>11</td><td>Luta Sur</td><td>28.00</td><td>22.50</td></tr>
+                    <tr><td>12</td><td>Luta Norte</td><td>30.00</td><td>24.00</td></tr>
+                    <tr><td>13</td><td>Malvar Poblacion</td><td>32.00</td><td>25.50</td></tr>
+                    <tr><td>14</td><td>San Pioquinto</td><td>34.00</td><td>27.25</td></tr>
+                    <tr><td>15</td><td>Darasa Burol</td><td>36.00</td><td>28.75</td></tr>
+                    <tr><td>16</td><td>Darasa Labac</td><td>38.00</td><td>30.50</td></tr>
+                    <tr><td>17</td><td>Tanauan</td><td>40.00</td><td>32.00</td></tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div id="tanauanLipaTable"
+             class="table-wrap"
+             style="display:none;">
+
+            <table class="matrix-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>KM</th>
+                        <th>Destination</th>
+                        <th>Regular</th>
+                        <th>Senior/<wbr>Student/<wbr>PWD</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr><td>0</td><td>Tanauan</td><td>-</td><td>-</td></tr>
+                    <tr><td>1</td><td>Darasa Labac</td><td>14.00</td><td>11.25</td></tr>
+                    <tr><td>2</td><td>Darasa Burol</td><td>14.00</td><td>11.25</td></tr>
+                    <tr><td>3</td><td>San Pioquinto</td><td>14.00</td><td>11.25</td></tr>
+                    <tr><td>4</td><td>Malvar Poblacion</td><td>14.00</td><td>11.25</td></tr>
+                    <tr><td>5</td><td>Luta Norte</td><td>16.00</td><td>12.75</td></tr>
+                    <tr><td>6</td><td>Luta Sur</td><td>18.00</td><td>14.50</td></tr>
+                    <tr><td>7</td><td>Payapa Burol</td><td>20.00</td><td>16.00</td></tr>
+                    <tr><td>8</td><td>Payapa Labac</td><td>22.00</td><td>17.50</td></tr>
+                    <tr><td>9</td><td>San Andres</td><td>24.00</td><td>19.25</td></tr>
+                    <tr><td>10</td><td>Bugtong</td><td>26.00</td><td>20.75</td></tr>
+                    <tr><td>11</td><td>Inosluban PKI</td><td>28.00</td><td>22.50</td></tr>
+                    <tr><td>12</td><td>Inosluban School</td><td>30.00</td><td>24.00</td></tr>
+                    <tr><td>13</td><td>Balete Junction</td><td>32.00</td><td>25.50</td></tr>
+                    <tr><td>14</td><td>Marawoy</td><td>34.00</td><td>27.25</td></tr>
+                    <tr><td>15</td><td>City Hall</td><td>36.00</td><td>28.75</td></tr>
+                    <tr><td>16</td><td>Sabang</td><td>38.00</td><td>30.50</td></tr>
+                    <tr><td>17</td><td>Lipa City</td><td>40.00</td><td>32.00</td></tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+</div>
+
+<script src="js/app.js"></script>
+
+<script>
+
+/* sidebar menu + page access come from js/app.js */
+
+/* greet the user by name */
+
+document.getElementById(
+    "welcomeText"
+).textContent =
+    "Welcome, " + getDisplayName() +
+    "! Here are the official fares for the Tanauan–Lipa route.";
+
+/* Shows or hides the fare matrix table */
+function toggleFareTable(){
+
+    const direction =
+        document.getElementById(
+            "routeDirection"
+        ).value;
+
+    document.getElementById(
+        "lipaTanauanTable"
+    ).style.display =
+        direction === "lipaTanauan"
+        ? "block"
+        : "none";
+
+    document.getElementById(
+        "tanauanLipaTable"
+    ).style.display =
+        direction === "tanauanLipa"
+        ? "block"
+        : "none";
+}
+
+</script>
+
+<!-- app tour: opens after the first sign-in; About -> Start the tour again -->
+<script src="js/tutorial.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,6159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JeepSync Onboarding Tour</title>
+
+<!-- The JeepSync website's own stylesheet (style.css), copied in unchanged,
+     so the sidebar, dashboard and pages look exactly like the real app -->
+<style>
+/* ======================================
+   ROOT COLORS
+====================================== */
+
+:root{
+
+    --blue:#0038A8;
+    --red:#CE1126;
+    --yellow:#FCD116;
+    --white:#FFFFFF;
+    --light:#F7F9FC;
+    --gray:#6B7280;
+    --line:#E2E6EE;
+    --line-strong:#C9D0DB;
+}
+
+/* ======================================
+   RESET
+====================================== */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#ffffff;
+
+    color:#333;
+
+    min-height:100vh;
+}
+
+a{
+
+    text-decoration:none;
+}
+
+/* ==========================================
+   MODERN JEEPSYNC SIDEBAR
+========================================== */
+
+.sidebar{
+
+    position:fixed;
+
+    top:20px;
+
+    left:20px;
+
+    width:280px;
+
+    height:calc(100vh - 40px);
+
+    background:#0038A8;
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.18);
+
+    transition:.35s ease;
+
+    z-index:1000;
+}
+
+/* COLLAPSED */
+
+.sidebar.collapsed{
+
+    width:90px;
+}
+
+/* HEADER */
+
+.sidebar-top{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:24px 20px;
+}
+
+.menu-toggle{
+
+    border:none;
+
+    background:none;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+}
+
+.sidebar-logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+}
+
+/* the small logo beside "JeepSync" */
+.sidebar-logo-img{
+
+    width:34px;
+
+    height:34px;
+
+    flex-shrink:0;
+}
+
+/* About page: the logo box at the top is centered */
+.about-intro{
+    text-align:center;
+}
+
+/* "JeepSync" beside the logo, as big as on the Welcome page */
+.page-container .about-intro .brand-row h2{
+    margin:0;
+    font-size:40px;
+    line-height:1;
+}
+
+/* the long tagline under the name */
+.about-tagline{
+    font-weight:600;
+    color:#333;
+    margin:6px 0 8px;
+}
+
+.about-intro p{
+    color:#555;
+    line-height:1.6;
+}
+
+/* the small boxes for features and objectives (one column on phones) */
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+    gap:16px;
+}
+
+.about-item{
+    background:#F7F9FD;
+    border:1px solid var(--line, #E2E6EE);
+    border-radius:12px;
+    padding:18px;
+}
+
+.about-item h3{
+    margin:0 0 6px;
+    color:var(--red);
+    font-size:17px;
+}
+
+.about-item p{
+    margin:0;
+    color:#555;
+    line-height:1.5;
+}
+
+/* the line under a section title (LTFRB Official Hotline) */
+.about-lead{
+    color:#555;
+    line-height:1.6;
+    margin:0 0 16px;
+}
+
+/* a hotline number, big enough to tap on a phone */
+.about-contact{
+    display:inline-block;
+    margin:2px 0 6px;
+    color:var(--blue);
+    font-size:24px;
+    font-weight:700;
+    text-decoration:none;
+}
+
+.about-contact:hover{
+    text-decoration:underline;
+}
+
+/* the email is long, so it is smaller and may wrap */
+.about-contact.small{
+    font-size:17px;
+    overflow-wrap:anywhere;
+}
+
+/* small gray line under the hotline boxes */
+.about-note{
+    color:#8d8d8d;
+    font-size:14px;
+    margin:14px 0 0;
+}
+
+/* Download the app: the app icon beside the title and text */
+.about-install-head{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.about-install-icon{
+    flex:none;
+    width:64px;
+    height:64px;
+    padding:4px;
+    background:#EAF0FF;
+    border:1px solid var(--line);
+    border-radius:16px;
+}
+
+/* (the id wins over ".page-container .form-section h2") */
+#aboutInstall h2{
+    margin:0 0 4px;
+    font-size:20px;
+}
+
+.about-install .install-status{
+    color:#555;
+    line-height:1.5;
+}
+
+/* the rounded blue "Download app" button with its arrow */
+.about-install-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:18px;
+    padding:12px 24px;
+    border:none;
+    border-radius:999px;
+    background:var(--blue);
+    color:white;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 5px 12px rgba(0,56,168,.25);
+    transition:background .2s, transform .2s;
+}
+
+.about-install-btn:hover:not(:disabled){
+    background:#002A80;
+    transform:translateY(-2px);
+}
+
+.about-install-btn:disabled{
+    opacity:.75;
+    cursor:default;
+}
+
+.about-install-btn svg{
+    flex:none;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2.2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+/* the browser's install steps, or what happened, under the button */
+.about-install .install-help{
+    margin-top:14px;
+    padding:12px 14px;
+    color:#555;
+    line-height:1.5;
+    background:var(--light);
+    border:1px solid var(--line);
+    border-radius:12px;
+}
+
+/* the hidden attribute must win over the display set above */
+.about-install-btn[hidden],
+.about-install .install-help[hidden]{
+    display:none;
+}
+
+/* copyright line and the Privacy Policy link */
+.about-footer{
+    text-align:center;
+    color:#8d8d8d;
+    font-size:14px;
+    margin:10px 0 30px;
+}
+
+.about-footer a{
+    color:var(--blue);
+}
+
+/* ROUTE BADGE */
+
+.sidebar-route{
+
+    margin:0 15px 20px;
+
+    padding:14px 16px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.12);
+
+    color:#FCD116;
+
+    font-size:14px;
+
+    font-weight:600;
+}
+
+/* MENU */
+
+.sidebar-menu{
+
+    list-style:none;
+
+    padding:0 15px;
+}
+
+.sidebar-menu li{
+
+    margin-bottom:10px;
+}
+
+.sidebar-menu a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:15px 18px;
+
+    border-radius:18px;
+
+    color:white;
+
+    font-weight:500;
+
+    transition:.25s;
+}
+
+.sidebar-menu a:hover{
+
+    background:rgba(255,255,255,.12);
+}
+
+.sidebar-menu a.active{
+
+    background:#FCD116;
+
+    color:#0038A8;
+
+    font-weight:700;
+}
+
+/* ICONS */
+
+.icon{
+
+    min-width:22px;
+
+    text-align:center;
+
+    font-size:18px;
+}
+
+/* LABELS */
+
+.label{
+
+    white-space:nowrap;
+}
+
+/* COLLAPSED MODE */
+
+.sidebar.collapsed .label{
+
+    display:none;
+}
+
+.sidebar.collapsed .sidebar-logo{
+
+    display:none;
+}
+
+.sidebar.collapsed .sidebar-route{
+
+    display:none;
+}
+
+.sidebar.collapsed .sidebar-menu a{
+
+    justify-content:center;
+
+    padding:16px;
+}
+
+/* FOOTER */
+
+.sidebar-footer{
+
+    position:absolute;
+
+    bottom:15px;
+
+    left:15px;
+
+    right:15px;
+}
+
+.logout-btn{
+
+    width:100%;
+
+    border:none;
+
+    border-radius:18px;
+
+    padding:14px;
+
+    background:#CE1126;
+
+    color:white;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.logout-btn:hover{
+
+    background:#A30D1E;
+}
+
+/* MAIN CONTENT */
+
+.main-content{
+
+    margin-left:320px;
+
+    padding:30px;
+
+    transition:.35s ease;
+}
+
+.sidebar.collapsed + .main-content{
+
+    margin-left:130px;
+}
+
+/* ======================================
+   WELCOME PAGE
+====================================== */
+
+.welcome-page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+    background:white;
+}
+
+.welcome-container{
+
+    width:100%;
+
+    max-width:550px;
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:40px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.08);
+
+    border:1px solid var(--line, #E2E6EE);
+
+    text-align:center;
+}
+
+.welcome-header h1{
+
+    font-size:52px;
+
+    color:var(--blue);
+
+    margin-bottom:10px;
+}
+
+.welcome-header p{
+
+    color:#555;
+
+    line-height:1.6;
+}
+
+/* ======================================
+   BUTTONS
+====================================== */
+
+.welcome-buttons{
+
+    margin-top:25px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+}
+
+.welcome-btn,
+.btn-primary,
+.btn-secondary,
+.calculate-btn{
+
+    display:block;
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:14px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s ease;
+}
+
+.btn-primary,
+.welcome-btn.primary{
+
+    background:var(--blue);
+
+    color:white;
+
+    box-shadow:
+        0 5px 12px rgba(0,56,168,.25);
+}
+
+.btn-primary:hover,
+.welcome-btn.primary:hover{
+
+    transform:translateY(-3px);
+
+    background:#002A80;
+}
+
+.btn-secondary,
+.welcome-btn.secondary{
+
+    background:var(--yellow);
+
+    color:black;
+}
+
+.btn-secondary:hover,
+.welcome-btn.secondary:hover{
+
+    transform:translateY(-3px);
+
+    background:#E3BB00;
+}
+
+.calculate-btn{
+
+    background:var(--red);
+
+    color:white;
+}
+
+.calculate-btn:hover{
+
+    background:#A50D1E;
+
+    transform:translateY(-3px);
+}
+
+/* ======================================
+   SOCIAL BUTTONS
+====================================== */
+
+.social-buttons{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+}
+
+/* Google's own sign-in button, centered in the same space */
+.google-signin{
+
+    display:flex;
+
+    justify-content:center;
+
+    min-height:44px;
+}
+
+.google-signin .social-btn{
+
+    width:100%;
+}
+
+.google-message{
+
+    min-height:0;
+
+    text-align:center;
+}
+
+/* takes no space until there is something to say */
+.google-message:not(.info):not(.error):not(.success){
+
+    display:none;
+}
+
+/* first Google sign-in: Commuter / Driver / Owner */
+.role-choices{
+
+    display:grid;
+
+    gap:10px;
+
+    margin-top:18px;
+}
+
+.role-choices button{
+
+    padding:14px;
+
+    border:1px solid var(--line);
+
+    border-radius:12px;
+
+    background:#fff;
+
+    color:var(--blue);
+
+    font-family:inherit;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+.role-choices button:hover,
+.role-choices button:focus-visible{
+
+    border-color:var(--blue);
+
+    background:#EAF0FF;
+}
+
+/* JeepSync logo above the name (Welcome, Sign In, Create Account) */
+.brand-logo{
+
+    display:block;
+
+    width:112px;
+
+    height:112px;
+
+    margin:0 auto 6px;
+
+    object-fit:contain;
+}
+
+.brand-logo.small{
+
+    width:84px;
+
+    height:84px;
+}
+
+/* Welcome, Sign In, Create Account: the logo beside "JeepSync", one centred row */
+.brand-row{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:14px;
+
+    margin-bottom:10px;
+}
+
+/* the logo a little taller than the letters */
+.brand-row .brand-logo{
+
+    width:76px;
+
+    height:76px;
+
+    margin:0;
+
+    flex-shrink:0;
+}
+
+.brand-row .brand-logo.small{
+
+    width:60px;
+
+    height:60px;
+}
+
+/* the name sits on the logo's middle line */
+.brand-row h1{
+
+    margin:0;
+
+    line-height:1;
+}
+
+/* phones: a little smaller, still side by side */
+@media(max-width:600px){
+
+    .brand-row{
+        gap:10px;
+    }
+
+    .brand-row .brand-logo{
+        width:58px;
+        height:58px;
+    }
+
+    .brand-row .brand-logo.small{
+        width:50px;
+        height:50px;
+    }
+}
+
+/* very narrow phones (320 px): smaller name so the row still fits */
+@media(max-width:380px){
+
+    .welcome-header .brand-row h1,
+    .login-logo .brand-row h1,
+    .page-container .about-intro .brand-row h2{
+        font-size:31px;
+    }
+
+    .brand-row .brand-logo,
+    .brand-row .brand-logo.small{
+        width:46px;
+        height:46px;
+    }
+}
+
+/* "OR" between the sign-in choices on the Welcome page */
+.divider{
+
+    margin:18px 0;
+
+    text-align:center;
+
+    color:#555;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    text-transform:uppercase;
+}
+
+.social-btn{
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+}
+
+.google{
+
+    background:white;
+
+    border:1px solid #ddd;
+}
+
+.google:hover{
+
+    background:#f2f2f2;
+}
+
+.facebook{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    background:#1877F2;
+
+    color:white;
+
+    font-family:inherit;
+
+    font-size:15px;
+}
+
+/* Facebook's "f" logo on the button */
+.facebook-logo{
+
+    width:20px;
+
+    height:20px;
+
+    flex-shrink:0;
+}
+
+.facebook:hover{
+
+    background:#145FC9;
+}
+
+.guest-btn{
+
+    background:none;
+
+    border:none;
+
+    color:var(--blue);
+
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+/* small "Privacy Policy" link under the Welcome choices */
+.policy-link{
+
+    margin-top:22px;
+
+    font-size:13px;
+}
+
+.policy-link a,
+.policy-back a{
+
+    color:var(--gray);
+}
+
+/* ======================================
+   PRIVACY POLICY (privacy.html)
+   same white box as Welcome, wider, text on the left
+====================================== */
+
+.policy-container{
+
+    max-width:720px;
+
+    text-align:left;
+
+    color:#333;
+
+    line-height:1.65;
+}
+
+.policy-container .welcome-header{
+
+    text-align:center;
+
+    margin-bottom:24px;
+}
+
+.policy-container .welcome-header h1{
+
+    font-size:38px;
+}
+
+.policy-container h2{
+
+    font-size:19px;
+
+    color:var(--blue);
+
+    margin:26px 0 8px;
+}
+
+.policy-container ul{
+
+    padding-left:22px;
+}
+
+.policy-container li{
+
+    margin-bottom:6px;
+}
+
+.policy-back{
+
+    margin-top:30px;
+
+    text-align:center;
+
+    font-weight:600;
+}
+
+/* ======================================
+   LOGIN / REGISTER
+====================================== */
+
+.login-page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:white;
+
+    padding:25px;
+}
+
+.login-container{
+
+    width:100%;
+
+    max-width:550px;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    border:1px solid var(--line, #E2E6EE);
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.08);
+}
+
+.login-logo{
+
+    text-align:center;
+
+    margin-bottom:25px;
+}
+
+.login-logo h1{
+
+    color:var(--blue);
+
+    font-size:42px;
+}
+
+/* ======================================
+   FORM
+====================================== */
+
+.form-group{
+
+    margin-bottom:18px;
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+}
+
+.form-group input,
+.form-group select{
+
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    transition:.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+
+    border-color:var(--blue);
+
+    box-shadow:
+        0 0 10px rgba(0,56,168,.15);
+
+    outline:none;
+}
+
+/* ======================================
+   PASSWORD RULES
+====================================== */
+
+.password-rules{
+
+    background:#f8f9fa;
+
+    border:1px solid var(--line, #E2E6EE);
+
+    padding:15px;
+
+    border-radius:10px;
+
+    margin-bottom:20px;
+}
+
+.password-rules p{
+
+    font-weight:600;
+
+    margin-bottom:10px;
+}
+
+.password-rules ul{
+
+    list-style:none;
+
+    padding-left:0;
+}
+
+.password-rules li{
+
+    color:#CE1126;
+
+    margin-bottom:6px;
+
+    transition:.3s;
+}
+
+.valid{
+
+    color:#198754 !important;
+
+    font-weight:600;
+}
+
+/* ======================================
+   ERROR MESSAGE
+====================================== */
+
+.error-message{
+
+    color:var(--red);
+
+    font-size:12px;
+
+    margin-top:5px;
+
+    display:block;
+}
+
+/* "Sign in instead" after "This email address already has an account." */
+.error-message a{
+
+    color:var(--blue);
+
+    font-weight:600;
+
+    text-decoration:underline;
+}
+
+/* Create Account: messages about the email and its code
+   (js/email-check.js, js/email-code.js) */
+.email-status.is-info{
+    color:var(--blue);
+}
+
+.email-status.is-ok{
+    color:#198754;
+    font-weight:600;
+}
+
+/* "Sending the code…" with a small spinner */
+.email-status.is-checking{
+    color:var(--gray);
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.email-status.is-checking::before{
+    content:"";
+    flex:none;
+    width:11px;
+    height:11px;
+    border:2px solid #C9D2E3;
+    border-top-color:var(--blue);
+    border-radius:50%;
+    animation:email-spin .8s linear infinite;
+}
+
+@keyframes email-spin{
+    to{ transform:rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce){
+
+    .email-status.is-checking::before{
+        animation-duration:2.4s;
+    }
+}
+
+/* "Check your email": the code emailed before the account is made */
+.code-step-title{
+    color:var(--blue);
+    font-size:22px;
+    text-align:center;
+    margin-bottom:8px;
+}
+
+.code-step-text{
+    color:#555;
+    line-height:1.5;
+    text-align:center;
+    margin-bottom:20px;
+    overflow-wrap:anywhere;
+}
+
+.code-step-text strong{
+    color:#1D2C57;
+}
+
+.form-group input.code-input{
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:.3em;
+    text-align:center;
+}
+
+.form-group input.code-input::placeholder{
+    font-size:15px;
+    font-weight:400;
+    letter-spacing:normal;
+}
+
+.code-verify:disabled{
+    opacity:.65;
+    cursor:wait;
+    transform:none;
+}
+
+.code-step-links{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px 16px;
+    margin-top:18px;
+}
+
+.link-button{
+    padding:4px 0;
+    border:none;
+    background:none;
+    color:var(--blue);
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.link-button:hover:not(:disabled){
+    text-decoration:underline;
+}
+
+.link-button:disabled{
+    color:var(--gray);
+    cursor:default;
+}
+
+.link-button:focus-visible{
+    outline:3px solid var(--yellow);
+    outline-offset:2px;
+}
+
+/* the same step in a dialog (Profile: a new email) */
+.app-dialog .code-step-title{
+    color:#1D2C57;
+}
+
+.app-dialog .code-step-text{
+    white-space:normal;
+}
+
+/* ======================================
+   DASHBOARD
+====================================== */
+
+.dashboard-header{
+
+    text-align:center;
+
+    padding:40px 20px;
+}
+
+.dashboard-header h1{
+
+    color:var(--blue);
+
+    font-size:42px;
+}
+
+.user-info{
+
+    margin-top:20px;
+
+    display:inline-block;
+
+    padding:18px 25px;
+
+    background:white;
+
+    border:1px solid var(--line, #E2E6EE);
+
+    border-radius:12px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.08);
+}
+
+/* ======================================
+   CARDS
+====================================== */
+
+.dashboard-cards{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+    padding:20px 8%;
+}
+
+.dashboard-card{
+
+    background:white;
+
+    border:1px solid var(--line, #E2E6EE);
+
+    border-radius:15px;
+
+    padding:25px;
+
+    text-align:center;
+
+    transition:.3s;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.08);
+}
+
+/* hover deepens the shadow instead of lifting the card,
+   so cards in a row always stay level */
+.dashboard-card:hover{
+
+    box-shadow:
+        0 10px 24px rgba(0,0,0,.12);
+}
+
+.dashboard-card h2{
+
+    color:var(--red);
+}
+
+/* ======================================
+   CONTENT SECTIONS
+====================================== */
+
+.form-section,
+.result-card{
+
+    width:90%;
+
+    max-width:1000px;
+
+    margin:20px auto;
+
+    background:white;
+
+    border:1px solid var(--line, #E2E6EE);
+
+    border-radius:15px;
+
+    padding:25px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.08);
+}
+
+/* ===================================
+   ROUTE FARE MATRIX (Dashboard)
+   Same look as the other pages' tables:
+   blue header, white rows, light borders
+=================================== */
+
+.matrix-table td{
+
+    text-align:center;
+}
+
+/* Destination */
+
+.matrix-table td:nth-child(2){
+
+    text-align:left;
+}
+
+/* KM column stays narrow */
+
+.matrix-table th:first-child,
+.matrix-table td:first-child{
+
+    width:80px;
+}
+
+/* ======================================
+   PROFILE
+====================================== */
+
+.profile-avatar{
+
+    width:120px;
+
+    height:120px;
+
+    margin:0 auto 20px;
+
+    border-radius:50%;
+
+    background:var(--red);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:50px;
+}
+
+/* ======================================
+   PAGE HEADER
+====================================== */
+
+.page-header{
+
+    margin-bottom:30px;
+}
+
+.page-header h1{
+
+    color:#0038A8;
+
+    font-size:36px;
+
+    font-weight:700;
+}
+
+.page-header p{
+
+    color:#666;
+
+    margin-top:8px;
+}
+
+.sidebar-user{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    background:rgba(255,255,255,.12);
+
+    padding:12px;
+
+    border-radius:18px;
+
+    margin-bottom:15px;
+}
+
+/* same look as the Profile page avatar (.profile-avatar):
+   red circle with white initials */
+
+.sidebar-avatar{
+
+    flex-shrink:0;
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:50%;
+
+    background:var(--red);
+
+    color:#FFFFFF;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    text-transform:uppercase;
+}
+
+.sidebar-user-info{
+
+    color:white;
+}
+
+.sidebar-user-info div{
+
+    font-weight:700;
+}
+
+.sidebar-user-info small{
+
+    color:#dddddd;
+
+    text-transform:capitalize;
+}
+
+.sidebar.collapsed .sidebar-user-info{
+
+    display:none;
+}
+
+/* ======================================
+   TABLES
+====================================== */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+}
+
+table th{
+
+    background:var(--blue);
+
+    color:white;
+
+    padding:12px;
+
+    position:sticky;
+
+    top:0;
+}
+
+table td{
+
+    padding:12px;
+
+    border:1px solid #ddd;
+}
+
+table tr:hover{
+
+    background:#f5f9ff;
+}
+
+table button{
+
+    background:var(--red);
+
+    color:white;
+
+    border:none;
+
+    padding:8px 12px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+}
+
+/* ======================================
+   FOOTER
+====================================== */
+
+footer{
+
+    text-align:center;
+
+    padding:30px;
+
+    color:#666;
+}
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+
+@media(max-width:768px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:15px;
+    }
+
+    .nav-links{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+    }
+
+    .dashboard-cards{
+
+        grid-template-columns:1fr;
+    }
+
+    .welcome-container,
+    .login-container{
+
+        padding:25px;
+    }
+
+    .welcome-header h1,
+    .login-logo h1{
+
+        font-size:38px;
+    }
+}
+
+.switch-text{
+
+    text-align:center;
+
+    margin-top:25px;
+
+    color:#666;
+}
+
+.switch-text a{
+
+    margin-left:6px;
+
+    color:#0038A8;
+
+    font-weight:700;
+}
+
+/* ======================================
+   BACK BUTTON
+====================================== */
+
+.back-btn{
+
+        position:fixed;
+    top:20px;
+
+    left:20px;
+
+        z-index:9999;
+
+        background:#0038A8;
+
+    color:white;
+
+        border:none;
+
+    border-radius:50px;
+
+        padding:12px 18px;
+
+        cursor:pointer;
+
+    font-weight:600;
+
+        box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+    transition:.3s;
+}
+
+.back-btn:hover{
+
+    background:#002A80;
+
+    transform:translateY(-2px);
+}
+
+/* ======================================
+   EXPENSE VIEWER
+====================================== */
+
+.page-header h1{
+    color:#0b3ea8;
+    font-size:42px;
+    margin-bottom:5px;
+}
+
+.page-header p{
+    color:#757575;
+    margin:0;
+}
+
+.page-header small{
+    display:block;
+    margin-top:10px;
+    color:#8d8d8d;
+}
+
+.dashboard-cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    margin-top:25px;
+}
+
+.dashboard-card{
+    background:#fff;
+    border:1px solid var(--line, #E2E6EE);
+    border-radius:16px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.dashboard-card h3{
+    color:#666;
+}
+
+.dashboard-card h2{
+    color:#c01131;
+    font-size:38px;
+    margin:10px 0;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.action-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.yellow-btn{
+    background:#f3c300;
+    color:#003da5;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.blue-btn{
+    background:#003da5;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.filter-row{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.filter-row input{
+    flex:1;
+    height:42px;
+    border:1px solid #dcdcdc;
+    border-radius:8px;
+    padding:0 12px;
+}
+
+.filter-row select{
+    width:160px;
+    min-width:160px;
+    height:42px;
+    border:1px solid #dcdcdc;
+    border-radius:8px;
+    padding:0 12px;
+    background:white;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.4);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.modal-content{
+    width:700px;
+    max-width:95%;
+    background:white;
+    border-radius:18px;
+    padding:30px;
+}
+
+.modal-content h2{
+    margin-bottom:25px;
+    color:#0a3fa8;
+    font-size:36px;
+    font-weight:700;
+}
+
+.expense-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.full-width{
+    grid-column:1 / span 2;
+}
+
+.expense-grid label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#555;
+}
+
+.expense-grid input,
+.expense-grid select{
+    width:100%;
+    height:52px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:0 15px;
+    font-size:16px;
+}
+
+.modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    margin-top:30px;
+}
+
+.cancel-btn{
+    border:none;
+    background:#eef1f5;
+    color:#555;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.save-btn{
+    border:none;
+    background:#003da5;
+    color:white;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+#expenseTable{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+#expenseTable th,
+#expenseTable td{
+    padding:16px;
+    border:1px solid #d9d9d9;
+}
+
+#expenseTable th:last-child,
+#expenseTable td:last-child{
+    text-align:center;
+    width:170px;
+}
+
+#expenseTable td{
+    text-align:center;
+}
+
+#expenseTable td:nth-child(3){
+    text-align:left;
+}
+
+/* reference number under the description */
+.cell-note{
+    display:block;
+    margin-top:4px;
+    font-size:12px;
+    color:var(--gray);
+}
+
+.delete-btn{
+    background:#dc143c;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:10px 16px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.delete-btn:hover{
+    background:#b01030;
+}
+
+.field-error{
+    display:block;
+    color:#dc2626;
+    font-size:12px;
+    margin-top:6px;
+    min-height:16px;
+    font-weight:500;
+}
+
+.input-error{
+    border:1px solid #dc2626 !important;
+}
+
+.report-container{
+    max-width:1000px;
+    margin:0 auto;    
+}
+ 
+.report-container .form-section{
+    width:100%;
+    margin:20px 0;
+}
+
+.report-container .form-section h2{
+    color:var(--blue);           
+    margin-bottom:16px;
+}
+
+.report-container .dashboard-cards{
+    padding:0;
+    margin-bottom:10px;
+}
+
+.report-container .dashboard-card h3{
+    color:var(--gray);
+    font-size:15px;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.page-header .report-date{
+    margin-top:6px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--gray);
+}
+
+.card-note{
+    margin-top:6px;
+    font-size:13px;
+    color:var(--gray);
+}
+
+        .muted{
+
+            color:var(--gray);
+
+            font-size:14px;
+        }
+
+        .negative{
+
+            color:var(--red) !important;
+        }
+
+        /* TWO-COLUMN PANELS */
+
+        .report-grid{
+
+            display:grid;
+
+            grid-template-columns:1fr 1fr;
+
+            gap:20px;
+
+            margin:20px 0;
+        }
+
+        .report-grid .form-section{
+
+            margin:0;
+        }
+
+        /* SETTLEMENT BREAKDOWN */
+
+        .settlement-list{
+
+            list-style:none;
+
+            margin-bottom:16px;
+        }
+
+        .settlement-list li{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            gap:12px;
+
+            padding:10px 0;
+
+            border-bottom:1px dashed #ddd;
+        }
+
+        .settlement-list li.subtotal{
+
+            font-weight:600;
+        }
+
+        .settlement-list li.total{
+
+            border-bottom:none;
+
+            border-top:2px solid var(--line-strong, #C9D0DB);
+
+            color:var(--blue);
+
+            font-weight:700;
+
+            font-size:18px;
+        }
+
+        .status-badge{
+
+            display:inline-block;
+
+            padding:6px 16px;
+
+            border-radius:999px;
+
+            font-size:16px;
+
+            font-weight:700;
+
+            letter-spacing:.5px;
+        }
+
+        .status-settled{
+
+            background:#E7F6EC;
+
+            color:#198754;
+        }
+
+        .status-unsettled{
+
+            background:#FDECEE;
+
+            color:var(--red);
+        }
+
+        .settlement-note{
+
+            padding:12px 14px;
+
+            border-radius:10px;
+
+            background:var(--light);
+
+            border:1px solid var(--line, #E2E6EE);
+
+            font-size:14px;
+
+            line-height:1.5;
+
+            margin-bottom:18px;
+        }
+
+        .boundary-setting input:disabled{
+
+            background:#f1f3f6;
+
+            color:#555;
+        }
+
+        /* TABLES */
+
+        .report-table td{
+
+            text-align:center;
+        }
+
+        .report-table td:first-child{
+
+            text-align:left;
+
+            font-weight:600;
+        }
+
+        .report-table tfoot td{
+
+            font-weight:700;
+
+            background:var(--light);
+        }
+
+        .table-wrap{
+
+            overflow-x:auto;
+        }
+
+        /* SAVED REPORTS */
+
+        #historyTable th,
+        #historyTable td{
+
+            white-space:nowrap;
+        }
+
+        #historyTable .driver-cell{
+
+            min-width:180px;
+
+            text-align:left;
+        }
+
+        #historyTable .date-cell{
+
+            min-width:160px;
+
+            text-align:left;
+        }
+
+        table .view-btn{
+
+            background:var(--blue);
+        }
+
+        table .action-cell{
+
+            white-space:nowrap;
+        }
+
+        table .action-cell button + button{
+
+            margin-left:6px;
+        }
+
+        /* ==================================
+           RECEIPT (daily report document)
+        ================================== */
+
+
+        .receipt-launch{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            flex-wrap:wrap;
+
+            gap:20px;
+        }
+
+        .receipt-launch-info{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:16px;
+        }
+
+        .receipt-launch-icon{
+
+            width:52px;
+
+            height:52px;
+
+            flex-shrink:0;
+
+            border-radius:16px;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            background:#EAF0FF;
+
+            color:var(--blue);
+        }
+
+        .receipt-launch-icon svg{
+
+            width:26px;
+
+            height:26px;
+        }
+
+        .report-container .receipt-launch h2{
+
+            margin-bottom:4px;
+        }
+
+        .receipt-launch .receipt-btn{
+
+            flex:0 0 auto;
+
+            padding:14px 28px;
+        }
+
+        /* SAVED REPORT: simple summary.
+           Fills the whole box: labels on the left edge,
+           amounts on the right edge */
+
+        .report-preview{
+
+            background:var(--light);
+
+            border:1px solid #E3E8F0;
+
+            border-radius:12px;
+
+            padding:24px 28px;
+
+            font-family:Consolas,"Courier New",monospace;
+
+            font-size:15px;
+
+            line-height:1.6;
+
+            color:#1D2C57;
+        }
+
+        .summary-head{
+
+            text-align:center;
+
+            padding:4px 0;
+        }
+
+        .summary-head strong{
+
+            display:block;
+
+            font-size:17px;
+
+            letter-spacing:1px;
+        }
+
+        .summary-line{
+
+            border-top:1px dashed #9AA5B8;
+
+            margin:10px 0;
+        }
+
+        .summary-line.double{
+
+            border-top:4px double #1D2C57;
+        }
+
+        .summary-row{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            gap:16px;
+
+            padding:3px 0;
+        }
+
+        .summary-row span:first-child{
+
+            white-space:nowrap;
+        }
+
+        .summary-row span:last-child{
+
+            text-align:right;
+        }
+
+        .summary-row.bold{
+
+            font-weight:700;
+        }
+
+        /* RECEIPT POP-UP
+           (today's designed receipt, or a saved report's summary) */
+
+        .receipt-modal{
+
+            position:fixed;
+
+            inset:0;
+
+            z-index:10000;
+
+            display:flex;
+
+            padding:40px 20px;
+
+            overflow-y:auto;
+
+            background:rgba(15,25,50,.50);
+
+            backdrop-filter:blur(3px);
+        }
+
+        .receipt-dialog{
+
+            width:100%;
+
+            max-width:560px;
+
+            /* centered, but still scrolls when the receipt is taller than the screen */
+            margin:auto;
+
+            animation:receiptPop .25s ease;
+        }
+
+        @keyframes receiptPop{
+
+            from{
+                opacity:0;
+                transform:translateY(16px) scale(.98);
+            }
+
+            to{
+                opacity:1;
+                transform:none;
+            }
+        }
+
+        .section-head{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            gap:12px;
+
+            margin-bottom:14px;
+        }
+
+        .section-head h2{
+
+            color:#FFFFFF;
+
+            font-size:20px;
+        }
+
+        .modal-close{
+
+            width:40px;
+
+            height:40px;
+
+            flex-shrink:0;
+
+            border:none;
+
+            border-radius:50%;
+
+            background:#FFFFFF;
+
+            color:#1D2C57;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            cursor:pointer;
+
+            transition:.25s;
+        }
+
+        .modal-close:hover{
+
+            transform:rotate(90deg);
+        }
+
+        .modal-close svg{
+
+            width:20px;
+
+            height:20px;
+        }
+
+        .receipt{
+
+            background:#FFFFFF;
+
+            border:1px solid #EEF1F6;
+
+            border-radius:28px;
+
+            padding:28px 28px 26px;
+
+            box-shadow:
+                0 24px 50px rgba(15,35,80,.10),
+                0 2px 6px rgba(15,35,80,.04);
+
+            -webkit-print-color-adjust:exact;
+
+            print-color-adjust:exact;
+        }
+
+        .receipt-brand{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            font-size:13px;
+
+            color:#A0A8B5;
+
+            margin-bottom:26px;
+        }
+
+        .receipt-brand strong{
+
+            color:var(--blue);
+
+            font-size:16px;
+
+            font-weight:800;
+        }
+
+        .receipt-top{
+
+            text-align:center;
+
+            margin-bottom:26px;
+        }
+
+        .receipt-icon{
+
+            width:84px;
+
+            height:84px;
+
+            margin:0 auto 22px;
+
+            border-radius:50%;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            color:#FFFFFF;
+        }
+
+        .receipt-icon svg{
+
+            width:40px;
+
+            height:40px;
+        }
+
+        .receipt-icon.settled{
+
+            background:linear-gradient(145deg,#2BB673,#16935A);
+
+            box-shadow:
+                0 0 0 12px rgba(34,170,104,.10),
+                0 14px 30px rgba(22,147,90,.35);
+        }
+
+        .receipt-icon.unsettled{
+
+            background:linear-gradient(145deg,#E5394B,#B50E22);
+
+            box-shadow:
+                0 0 0 12px rgba(206,17,38,.08),
+                0 14px 30px rgba(206,17,38,.30);
+        }
+
+        .receipt-title{
+
+            font-size:26px;
+
+            font-weight:800;
+
+            color:#1D2C57;
+        }
+
+        .receipt-subtitle{
+
+            margin:6px auto 0;
+
+            max-width:380px;
+
+            font-size:14px;
+
+            line-height:1.5;
+
+            color:#8A93A3;
+        }
+
+        .receipt-amount{
+
+            margin-top:16px;
+
+            font-size:42px;
+
+            font-weight:800;
+
+            letter-spacing:-.5px;
+        }
+
+        .receipt-amount.settled{
+
+            color:#16935A;
+        }
+
+        .receipt-amount.unsettled{
+
+            color:var(--red);
+        }
+
+        .receipt-amount-label{
+
+            font-size:12px;
+
+            font-weight:700;
+
+            letter-spacing:1px;
+
+            text-transform:uppercase;
+
+            color:#A0A8B5;
+        }
+
+        .receipt-heading{
+
+            margin:22px 6px 8px;
+
+            font-size:12px;
+
+            font-weight:700;
+
+            letter-spacing:1px;
+
+            text-transform:uppercase;
+
+            color:#8A93A3;
+        }
+
+        .receipt-box{
+
+            border:1px solid #EEF1F6;
+
+            border-radius:18px;
+
+            padding:2px 18px;
+
+            background:#FFFFFF;
+        }
+
+        .receipt-row{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            gap:16px;
+
+            padding:12px 0;
+
+            border-bottom:1px solid #F2F4F8;
+
+            font-size:14px;
+        }
+
+        .receipt-row:last-child{
+
+            border-bottom:none;
+        }
+
+        .receipt-row span{
+
+            color:#8A93A3;
+        }
+
+        .receipt-row strong{
+
+            color:#1D2C57;
+
+            font-weight:600;
+
+            text-align:right;
+        }
+
+        .receipt-row.total{
+
+            border-top:1px dashed #D5DBE5;
+        }
+
+        .receipt-row.total span,
+        .receipt-row.total strong{
+
+            color:#1D2C57;
+
+            font-weight:800;
+
+            font-size:15px;
+        }
+
+        .receipt-row strong.good{
+
+            color:#16935A;
+        }
+
+        .receipt-row strong.bad{
+
+            color:var(--red);
+        }
+
+        .receipt-footer{
+
+            margin-top:24px;
+
+            padding-top:18px;
+
+            border-top:1px dashed #E1E5EC;
+
+            text-align:center;
+
+            font-size:12px;
+
+            line-height:1.6;
+
+            color:#A0A8B5;
+        }
+
+        /* RECEIPT BUTTONS */
+
+        .receipt-actions{
+
+            display:flex;
+
+            flex-wrap:wrap;
+
+            gap:12px;
+
+            margin-top:20px;
+        }
+
+        .receipt-btn{
+
+            flex:1 1 calc(50% - 6px);
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            gap:8px;
+
+            padding:14px;
+
+            border:1px solid #E3E8F0;
+
+            border-radius:14px;
+
+            background:#FFFFFF;
+
+            color:var(--blue);
+
+            font-family:inherit;
+
+            font-size:14px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:.25s;
+        }
+
+        .receipt-btn:hover{
+
+            border-color:var(--blue);
+
+            transform:translateY(-2px);
+        }
+
+        .receipt-btn.primary{
+
+            background:var(--blue);
+
+            border-color:var(--blue);
+
+            color:#FFFFFF;
+
+            box-shadow:0 8px 18px rgba(0,56,168,.25);
+        }
+
+        .receipt-btn.primary:hover{
+
+            background:#002A80;
+        }
+
+        .receipt-btn.danger{
+
+            color:var(--red);
+
+            border-color:#F5C6CC;
+        }
+
+        .receipt-btn.danger:hover{
+
+            border-color:var(--red);
+
+            background:#FFF5F6;
+        }
+
+        .receipt-btn svg{
+
+            width:18px;
+
+            height:18px;
+        }
+
+        .link-btn{
+
+            background:none;
+
+            border:none;
+
+            color:var(--blue);
+
+            font-weight:600;
+
+            cursor:pointer;
+        }
+
+        /* ACCESS DENIED */
+
+        .access-denied{
+
+            text-align:center;
+        }
+
+        .access-denied p{
+
+            margin:10px 0 20px;
+
+            color:#555;
+        }
+
+        .access-denied a{
+
+            display:inline-block;
+
+            width:auto;
+
+            padding:14px 30px;
+        }
+
+        .preview-buttons{
+
+            display:flex;
+
+            justify-content:center;
+
+            flex-wrap:wrap;
+
+            gap:12px;
+
+            margin:16px 0 20px;
+        }
+
+        .preview-buttons button{
+
+            width:auto;
+
+            padding:14px 30px;
+        }
+
+        /* SAMPLE DATA BANNER */
+
+        .demo-banner{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            flex-wrap:wrap;
+
+            gap:12px;
+
+            padding:12px 16px;
+
+            margin-bottom:20px;
+
+            border-radius:10px;
+
+            border:1px solid var(--line, #E2E6EE);
+
+            background:var(--light);
+
+            font-size:14px;
+        }
+
+        .demo-banner .link-btn{
+
+            font-size:14px;
+        }
+
+        [hidden]{
+
+            display:none !important;
+        }
+
+        @media(max-width:1100px){
+
+            .report-grid{
+
+                grid-template-columns:1fr;
+            }
+        }
+
+        /* PRINT ONLY THE REPORT DOCUMENT */
+
+        @media print{
+
+            .no-print{
+
+                display:none !important;
+            }
+
+            .report-preview{
+
+                border:none;
+
+                background:white;
+
+                padding:0;
+            }
+
+            /* print only the receipt in the pop-up */
+
+            body.receipt-open > :not(#receiptModal){
+
+                display:none !important;
+            }
+
+            .receipt-modal{
+
+                position:static;
+
+                display:block;
+
+                padding:0;
+
+                overflow:visible;
+
+                background:none;
+
+                backdrop-filter:none;
+            }
+
+            .receipt-dialog{
+
+                margin:0 auto;
+
+                animation:none;
+            }
+
+        .receipt{
+        box-shadow:none;
+    }
+}
+
+.preview{
+    margin-top:14px;
+    font-size:14px;
+    color:var(--gray);
+}
+
+.preview b{
+    color:var(--blue);
+}
+
+.toolbar{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+}
+
+.toolbar>*{
+    flex:1 1 180px;
+}
+
+.scroll{
+    overflow-x:auto;
+}
+
+.badge{
+    padding:4px 12px;
+    border-radius:99px;
+    font-size:12px;
+    font-weight:700;
+    background:#DBEAFE;
+    color:var(--blue);
+}
+
+.badge.disc{
+    background:#FEF3C7;
+    color:#92400E;
+}
+
+/* ======================================
+   PAGE CONTAINER
+   Keeps the header, cards and sections of a
+   page on the same width and the same edges
+====================================== */
+
+.page-container{
+    max-width:1000px;
+    margin:0 auto;
+}
+
+.page-container .page-header{
+    margin-bottom:0;
+}
+
+.page-container .dashboard-cards{
+    padding:0;
+    margin:25px 0 0;
+}
+
+.page-container .form-section,
+.page-container .result-card{
+    width:100%;
+    margin:20px 0;
+}
+
+.page-container .form-section h2,
+.page-container .result-card h2{
+    color:var(--blue);
+    margin-bottom:16px;
+}
+
+/* a title with a description and buttons beside it
+   (Expense Records) */
+.page-container .section-header h2{
+    margin-bottom:4px;
+}
+
+.page-container .section-header p{
+    color:var(--gray);
+}
+
+/* equal-width table columns, like the Expense table */
+.equal-columns{
+    table-layout:fixed;
+}
+
+.equal-columns th,
+.equal-columns td{
+    overflow-wrap:anywhere;
+}
+
+.delete-btn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.form-message{
+    min-height:20px;
+    margin-top:12px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.form-message.success{
+    color:#198754;
+}
+
+.form-message.error{
+    color:var(--red);
+}
+
+.form-message.info{
+    color:var(--gray);
+}
+
+/* ======================================
+   IN-PAGE CONFIRM DIALOG + TOAST
+   (replace confirm() / alert() pop-ups)
+====================================== */
+
+.app-dialog-overlay{
+    position:fixed;
+    inset:0;
+    z-index:20000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:rgba(15,25,50,.50);
+    backdrop-filter:blur(3px);
+}
+
+.app-dialog{
+    width:100%;
+    max-width:440px;
+    background:#FFFFFF;
+    border:1px solid var(--line, #E2E6EE);
+    border-radius:18px;
+    padding:28px;
+    box-shadow:0 24px 50px rgba(15,35,80,.25);
+    animation:appDialogPop .2s ease;
+}
+
+@keyframes appDialogPop{
+
+    from{
+        opacity:0;
+        transform:translateY(12px) scale(.98);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+.app-dialog h2{
+    margin-bottom:10px;
+    font-size:22px;
+    color:#1D2C57;
+}
+
+.app-dialog p{
+    color:#555;
+    line-height:1.5;
+    white-space:pre-line;
+}
+
+.app-dialog-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    margin-top:24px;
+}
+
+.app-dialog-actions button{
+    padding:12px 22px;
+    border:none;
+    border-radius:10px;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.app-dialog-cancel{
+    background:#EEF1F5;
+    color:#555;
+}
+
+.app-dialog-cancel:hover{
+    background:#E1E6EE;
+}
+
+.app-dialog-confirm{
+    background:var(--blue);
+    color:#FFFFFF;
+}
+
+.app-dialog-confirm:hover{
+    background:#002A80;
+}
+
+.app-dialog.danger .app-dialog-confirm{
+    background:var(--red);
+}
+
+.app-dialog.danger .app-dialog-confirm:hover{
+    background:#A50D1E;
+}
+
+.app-dialog-actions button:focus-visible{
+    outline:3px solid var(--yellow);
+    outline-offset:2px;
+}
+
+.app-toast{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:20001;
+    max-width:380px;
+    padding:14px 18px;
+    border-left:5px solid #198754;
+    border-radius:12px;
+    background:#1D2C57;
+    color:#FFFFFF;
+    font-size:14px;
+    font-weight:500;
+    line-height:1.4;
+    box-shadow:0 12px 30px rgba(15,35,80,.25);
+    opacity:0;
+    transform:translateY(12px);
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+}
+
+.app-toast.show{
+    opacity:1;
+    transform:none;
+}
+
+.app-toast.error{
+    border-left-color:var(--red);
+}
+
+.app-toast.info{
+    border-left-color:var(--yellow);
+}
+
+/* "Account created" message on the Sign In page */
+
+.flash-message{
+    margin-bottom:20px;
+    padding:12px 16px;
+    border-radius:10px;
+    border-left:4px solid #198754;
+    background:#E7F6EC;
+    color:#146C43;
+    font-size:14px;
+    font-weight:600;
+}
+
+/* ======================================
+   SHOW / HIDE PASSWORD
+====================================== */
+
+.password-field{
+    position:relative;
+}
+
+.form-group .password-field input{
+    padding-right:76px;
+}
+
+.toggle-password{
+    position:absolute;
+    top:50%;
+    right:8px;
+    transform:translateY(-50%);
+    padding:6px 10px;
+    border:none;
+    border-radius:8px;
+    background:none;
+    color:var(--blue);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.toggle-password:hover{
+    background:#EAF0FF;
+}
+
+.toggle-password:focus-visible{
+    outline:2px solid var(--blue);
+    outline-offset:1px;
+}
+
+/* ======================================
+   TRIP VIEWER
+====================================== */
+
+.trip-form-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+
+.trip-form-grid .form-group{
+    margin-bottom:0;
+}
+
+.fare-preview{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin:20px 0;
+    padding:16px 20px;
+    border-radius:12px;
+    background:var(--light);
+    border:1px solid var(--line, #E2E6EE);
+}
+
+.fare-preview-label{
+    display:block;
+    font-weight:600;
+    color:#1D2C57;
+}
+
+.fare-preview small{
+    display:block;
+    margin-top:4px;
+    font-size:13px;
+    color:var(--gray);
+}
+
+.fare-preview strong{
+    flex-shrink:0;
+    font-size:30px;
+    font-weight:800;
+    color:var(--blue);
+}
+
+#tripTable td{
+    text-align:center;
+}
+
+#tripTable td:nth-child(2),
+#tripTable td:nth-child(3){
+    text-align:left;
+}
+
+.empty-row{
+    text-align:center;
+    color:var(--gray);
+}
+
+/* Edit + Delete side by side in a table row */
+.row-actions{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:6px;
+}
+
+.row-actions button{
+    padding:8px 12px;
+}
+
+.edit-btn{
+    background:var(--blue);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:10px 16px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.edit-btn:hover{
+    background:#002A80;
+}
+
+/* edit forms shown in the same box as the confirm dialog */
+.app-form-dialog{
+    max-width:520px;
+    max-height:calc(100vh - 40px);
+    overflow-y:auto;
+}
+
+.app-form-dialog .form-group{
+    margin-bottom:14px;
+}
+
+.app-form-dialog .fare-preview{
+    margin:6px 0 0;
+}
+
+.app-form-dialog .field-error{
+    min-height:0;
+}
+
+.table-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-top:16px;
+}
+
+/* ======================================
+   REPORT VIEWER: RECORDS BETWEEN PHONES
+====================================== */
+
+.transfer-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:16px;
+}
+
+.transfer-actions button{
+    flex:1 1 180px;
+}
+
+.transfer-list{
+    list-style:none;
+    margin-top:12px;
+}
+
+.transfer-list li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    margin-top:10px;
+    border:1px solid var(--line);
+    border-radius:12px;
+}
+
+.transfer-list li small{
+    display:block;
+    margin-top:2px;
+    color:var(--gray);
+}
+
+/* ======================================
+   PROFILE PAGE
+====================================== */
+
+.profile-hero{
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.profile-hero .profile-avatar{
+    flex-shrink:0;
+    margin:0;
+    font-size:44px;
+    font-weight:700;
+    text-transform:uppercase;
+}
+
+.page-container .profile-hero h2{
+    margin-bottom:2px;
+    font-size:28px;
+}
+
+.role-badge{
+    display:inline-block;
+    margin-top:10px;
+    padding:4px 14px;
+    border-radius:999px;
+    background:var(--yellow);
+    color:var(--blue);
+    font-size:13px;
+    font-weight:700;
+    text-transform:capitalize;
+}
+
+.profile-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin:20px 0;
+}
+
+.page-container .profile-grid .form-section,
+.page-container .report-grid .form-section{
+    margin:0;
+}
+
+.profile-details{
+    list-style:none;
+}
+
+.profile-details li{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px dashed #ddd;
+}
+
+.profile-details li:last-child{
+    border-bottom:none;
+}
+
+.profile-details li span{
+    color:var(--gray);
+}
+
+.profile-details li strong{
+    color:#1D2C57;
+    text-align:right;
+    word-break:break-word;
+}
+
+.profile-subheading{
+    margin:20px 0 10px;
+    font-size:14px;
+    font-weight:700;
+    color:var(--gray);
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+.access-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.profile-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:20px;
+}
+
+.profile-actions a{
+    flex:1 1 160px;
+    text-align:center;
+}
+
+.password-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 20px;
+}
+
+.password-grid .full-width{
+    grid-column:1 / -1;
+}
+
+/* the sidebar takes 320px, so the three trip dropdowns
+   need a wider window than the other grids to fit side by side */
+@media(max-width:1100px){
+
+    .trip-form-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:900px){
+
+    .profile-grid,
+    .password-grid{
+        grid-template-columns:1fr;
+    }
+
+    .profile-hero{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+/* ======================================
+   INSTALL JEEPSYNC BAR (js/pwa.js)
+   bottom-right on a computer, across the
+   bottom on a phone
+====================================== */
+
+.install-bar{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:19000;
+    width:min(420px, calc(100vw - 24px));
+    padding:16px 18px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:#fff;
+    box-shadow:0 10px 30px rgba(15,35,80,.15);
+}
+
+.install-bar p{
+    margin:0;
+    color:#1D2C57;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.install-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:12px;
+}
+
+.install-actions button{
+    padding:10px 18px;
+    border:none;
+    border-radius:10px;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.install-later{
+    background:#EEF1F5;
+    color:#555;
+}
+
+.install-now{
+    background:var(--blue);
+    color:#fff;
+}
+
+@media(max-width:900px){
+
+    .install-bar{
+        left:12px;
+        right:12px;
+        bottom:12px;
+        width:auto;
+    }
+}
+
+/* ======================================
+   PHONES AND SMALL TABLETS
+   The sidebar keeps its look but slides in from
+   the left, opened from a top bar (added by
+   setupMobileMenu in js/app.js). Boxes stack
+   and wide tables scroll sideways.
+====================================== */
+
+.mobile-topbar,
+.sidebar-backdrop{
+    display:none;
+}
+
+@media(max-width:900px){
+
+    /* TOP BAR */
+
+    .mobile-topbar{
+        position:fixed;
+        top:0;
+        left:0;
+        right:0;
+        z-index:900;
+        display:flex;
+        align-items:center;
+        gap:12px;
+        height:60px;
+        padding:0 14px;
+        background:var(--blue);
+        box-shadow:0 4px 14px rgba(0,0,0,.15);
+    }
+
+    .menu-btn{
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        gap:5px;
+        width:42px;
+        height:42px;
+        flex-shrink:0;
+        border:none;
+        border-radius:12px;
+        background:rgba(255,255,255,.12);
+        cursor:pointer;
+    }
+
+    .menu-btn span{
+        display:block;
+        width:20px;
+        height:2px;
+        border-radius:2px;
+        background:#fff;
+    }
+
+    .menu-btn:focus-visible{
+        outline:3px solid var(--yellow);
+        outline-offset:2px;
+    }
+
+    .mobile-brand{
+        display:flex;
+        align-items:center;
+        gap:8px;
+        color:#fff;
+        font-size:20px;
+        font-weight:700;
+    }
+
+    .mobile-brand img{
+        width:30px;
+        height:30px;
+        object-fit:contain;
+    }
+
+    .mobile-page{
+        margin-left:auto;
+        overflow:hidden;
+        color:var(--yellow);
+        font-size:14px;
+        font-weight:600;
+        white-space:nowrap;
+        text-overflow:ellipsis;
+    }
+
+    /* SLIDE-IN SIDEBAR (same design as on a computer) */
+
+    .sidebar{
+        top:10px;
+        bottom:10px;
+        left:10px;
+        height:auto;
+        width:min(280px, calc(100vw - 60px));
+        display:flex;
+        flex-direction:column;
+        overflow-y:auto;
+        transform:translateX(calc(-100% - 20px));
+        visibility:hidden;
+        transition:transform .3s ease, visibility .3s;
+        z-index:1001;
+    }
+
+    .sidebar.open{
+        transform:none;
+        visibility:visible;
+    }
+
+    .sidebar-footer{
+        position:static;
+        margin:auto 15px 15px;
+        padding-top:10px;
+    }
+
+    .sidebar-backdrop{
+        display:block;
+        position:fixed;
+        inset:0;
+        z-index:1000;
+        background:rgba(15,25,50,.45);
+        opacity:0;
+        pointer-events:none;
+        transition:opacity .3s;
+    }
+
+    body.menu-open .sidebar-backdrop{
+        opacity:1;
+        pointer-events:auto;
+    }
+
+    body.menu-open{
+        overflow:hidden;
+    }
+
+    /* PAGE */
+
+    .main-content{
+        margin-left:0;
+        padding:80px 14px 28px;
+    }
+
+    .page-header h1{
+        font-size:30px;
+    }
+
+    .form-section,
+    .result-card{
+        width:100%;
+        padding:18px;
+    }
+
+    .dashboard-cards{
+        gap:14px;
+        padding:0;
+    }
+
+    .dashboard-card{
+        padding:18px;
+    }
+
+    .dashboard-card h2{
+        font-size:30px;
+    }
+
+    .section-header{
+        flex-wrap:wrap;
+        align-items:flex-start;
+        gap:14px;
+    }
+
+    .action-buttons{
+        flex-wrap:wrap;
+        width:100%;
+    }
+
+    .action-buttons button{
+        flex:1 1 140px;
+    }
+
+    .filter-row{
+        flex-wrap:wrap;
+    }
+
+    .filter-row input{
+        flex:1 1 100%;
+    }
+
+    .filter-row select{
+        flex:1 1 140px;
+        width:auto;
+        min-width:0;
+    }
+
+    .fare-preview,
+    .table-footer{
+        flex-wrap:wrap;
+    }
+
+    /* wide tables scroll sideways instead of squeezing */
+    .table-wrap{
+        overflow-x:auto;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    #tripTable,
+    #expenseTable{
+        min-width:600px;
+    }
+
+    /* grid boxes may shrink below their table's width
+       (the table then scrolls inside its box) */
+    .page-container .report-grid,
+    .page-container .profile-grid{
+        grid-template-columns:minmax(0, 1fr);
+    }
+
+    .page-container .report-grid > *,
+    .page-container .profile-grid > *{
+        min-width:0;
+    }
+
+    .matrix-table th,
+    .matrix-table td{
+        padding:10px 8px;
+    }
+
+    .matrix-table th:first-child,
+    .matrix-table td:first-child{
+        width:44px;
+    }
+
+    /* 16px stops phones from zooming in on a field */
+    input,
+    select,
+    textarea{
+        font-size:16px;
+    }
+
+    .app-dialog-overlay{
+        padding:12px;
+    }
+
+    .app-dialog{
+        padding:20px;
+    }
+
+    .app-toast{
+        left:12px;
+        right:12px;
+        bottom:12px;
+        max-width:none;
+    }
+}
+
+/* phones: each trip / expense row becomes a small card,
+   so Edit and Delete are reachable without scrolling sideways */
+@media(max-width:600px){
+
+    #tripTable,
+    #expenseTable{
+        min-width:0;
+    }
+
+    table.card-table,
+    table.card-table tbody,
+    table.card-table tr,
+    table.card-table td{
+        display:block;
+        width:100% !important;
+    }
+
+    table.card-table thead{
+        display:none;
+    }
+
+    table.card-table tr{
+        margin-bottom:12px;
+        padding:6px 14px;
+        border:1px solid var(--line, #E2E6EE);
+        border-radius:12px;
+        background:#fff;
+    }
+
+    table.card-table tr:hover{
+        background:#fff;
+    }
+
+    table.card-table td{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:12px;
+        padding:7px 0;
+        border:none;
+        text-align:right !important;
+    }
+
+    table.card-table td::before{
+        content:attr(data-label);
+        flex-shrink:0;
+        color:var(--gray);
+        font-weight:600;
+        text-align:left;
+    }
+
+    table.card-table td.action-cell{
+        justify-content:flex-end;
+        margin-top:4px;
+        padding-top:10px;
+        border-top:1px dashed #DDD;
+    }
+
+    table.card-table td.action-cell::before,
+    table.card-table td.empty-row::before{
+        content:none;
+    }
+
+    table.card-table td.empty-row{
+        display:block;
+        text-align:center !important;
+    }
+
+    table.card-table .row-actions button{
+        padding:10px 18px;
+    }
+
+    /* beat the desktop #expenseTable / #tripTable cell rules */
+    #tripTable.card-table td,
+    #expenseTable.card-table td{
+        padding:7px 0;
+        border:none;
+    }
+
+    #tripTable.card-table td.action-cell,
+    #expenseTable.card-table td.action-cell{
+        padding-top:10px;
+        border-top:1px dashed #DDD;
+    }
+}
+
+@media(max-width:480px){
+
+    .page-header h1{
+        font-size:26px;
+    }
+
+    .app-dialog-actions button{
+        flex:1;
+    }
+}
+
+</style>
+
+<style>
+/* ======================================================
+   MOCKUP ONLY
+   Layout: a slim mockup bar on top (not part of the app),
+   then the real JeepSync layout (sidebar + page) in a frame
+   that the tour overlay covers.
+   Palette: the app's own blue / red / yellow; the dim layer
+   is a deep version of the sidebar blue.
+====================================================== */
+:root{
+    color-scheme:light;
+    --tour-dim:rgba(6,18,46,.7);
+    --tour-ease:cubic-bezier(.4,0,.2,1);
+    --proto-bg:#EEF1F6;
+    --proto-line:#D3D9E4;
+    --proto-ink:#344054;
+}
+
+html,
+body{
+    height:100%;
+}
+
+body{
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    background:#ffffff;
+    color:#333;
+}
+
+/* ---------- mockup bar ---------- */
+.proto-bar{
+    flex:none;
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px 14px;
+    padding-block:9px;
+    padding-left:max(16px, env(safe-area-inset-left, 0px));
+    padding-right:max(16px, env(safe-area-inset-right, 0px));
+    background:var(--proto-bg);
+    border-bottom:1px solid var(--proto-line);
+    color:var(--proto-ink);
+    font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size:13px;
+}
+
+.proto-tag{
+    padding:3px 7px;
+    border-radius:6px;
+    background:var(--red);
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+}
+
+.proto-name{
+    font-weight:600;
+}
+
+.proto-group{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.proto-label{
+    color:#667085;
+}
+
+.proto-roles{
+    display:inline-flex;
+    gap:2px;
+    padding:3px;
+    background:#fff;
+    border:1px solid var(--line-strong);
+    border-radius:10px;
+}
+
+.proto-roles button{
+    padding:5px 11px;
+    border:0;
+    border-radius:7px;
+    background:transparent;
+    color:var(--proto-ink);
+    font:inherit;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.proto-roles button:hover{
+    background:#EAF0FF;
+}
+
+.proto-roles button[aria-checked="true"]{
+    background:var(--blue);
+    color:#fff;
+}
+
+.proto-status{
+    color:#667085;
+}
+
+.proto-spacer{
+    flex:1;
+}
+
+.proto-btn{
+    padding:6px 12px;
+    border:1px solid var(--blue);
+    border-radius:10px;
+    background:#fff;
+    color:var(--blue);
+    font:inherit;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.proto-btn:hover{
+    background:#EAF0FF;
+}
+
+.proto-bar button:focus-visible{
+    outline:3px solid var(--yellow);
+    outline-offset:1px;
+}
+
+@media(max-width:760px){
+    .proto-name,
+    .proto-status,
+    .proto-label{
+        display:none;
+    }
+    .proto-spacer{
+        display:none;
+    }
+}
+
+/* ---------- the app, inside a frame ---------- */
+/* transform: the app's fixed sidebar, top bar, dialogs and
+   toasts are placed inside this frame instead of the window */
+.app-frame{
+    position:relative;
+    flex:1 1 auto;
+    min-height:0;
+    overflow:hidden;
+    transform:translateZ(0);
+    background:#ffffff;
+}
+
+.app-frame .sidebar{
+    height:calc(100% - 40px);
+}
+
+.app-frame .main-content{
+    height:100%;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+}
+
+@media(max-width:900px){
+    .app-frame .sidebar{
+        height:auto;
+    }
+}
+
+.page-container.page-enter{
+    animation:pageEnter .3s ease both;
+}
+
+@keyframes pageEnter{
+    from{ opacity:0; }
+    to{ opacity:1; }
+}
+
+/* ---------- NEW: App Tour box on the Profile page ---------- */
+.tour-replay-head{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.tour-replay-icon{
+    flex:none;
+    display:grid;
+    place-items:center;
+    width:64px;
+    height:64px;
+    background:#EAF0FF;
+    border:1px solid var(--line);
+    border-radius:16px;
+    color:var(--blue);
+}
+
+.tour-replay-icon svg{
+    width:30px;
+    height:30px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+#tourSection h2{
+    margin:0 0 4px;
+    font-size:20px;
+}
+
+#tourSection p{
+    color:#555;
+    line-height:1.5;
+}
+
+/* ======================================================
+   NEW: THE ONBOARDING TOUR
+====================================================== */
+.tour{
+    position:absolute;
+    inset:0;
+    z-index:15000;
+}
+
+.tour.no-anim,
+.tour.no-anim *{
+    transition:none !important;
+}
+
+/* catches clicks so the page can't be used during the tour */
+.tour-blocker{
+    position:absolute;
+    inset:0;
+}
+
+/* full dim layer, used behind the Welcome and Finished cards */
+.tour-dim{
+    position:absolute;
+    inset:0;
+    background:var(--tour-dim);
+    opacity:0;
+    transition:opacity .35s ease;
+}
+
+.tour.show-card .tour-dim{
+    opacity:1;
+}
+
+/* the spotlight: a clear hole with a yellow glowing edge;
+   its huge shadow is the dark overlay around it */
+.tour-spot{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-radius:18px;
+    pointer-events:none;
+    opacity:0;
+    box-shadow:
+        0 0 0 3px var(--yellow),
+        0 0 0 200vmax var(--tour-dim);
+    transition:
+        top .5s var(--tour-ease),
+        left .5s var(--tour-ease),
+        width .5s var(--tour-ease),
+        height .5s var(--tour-ease),
+        border-radius .5s var(--tour-ease),
+        opacity .3s ease;
+}
+
+.tour.show-spot .tour-spot{
+    opacity:1;
+}
+
+.tour-spot::after{
+    content:"";
+    position:absolute;
+    inset:-3px;
+    border-radius:inherit;
+    box-shadow:0 0 22px 6px rgba(252,209,22,.6);
+    animation:tourGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes tourGlow{
+    0%, 100%{ opacity:.35; }
+    50%{ opacity:1; }
+}
+
+/* the animated pointer that travels to each part */
+.tour-pointer{
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:2;
+    width:34px;
+    height:34px;
+    pointer-events:none;
+    opacity:0;
+    filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));
+    transition:
+        transform .7s cubic-bezier(.65,0,.35,1),
+        opacity .3s ease;
+}
+
+.tour.show-spot .tour-pointer{
+    opacity:1;
+}
+
+.tour-pointer svg{
+    display:block;
+    width:34px;
+    height:34px;
+    transform-origin:5px 3px;
+}
+
+.tour-pointer.tap svg{
+    animation:tourPress .45s ease;
+}
+
+@keyframes tourPress{
+    40%{ transform:scale(.8); }
+}
+
+.tour-ripple{
+    position:absolute;
+    left:-13px;
+    top:-15px;
+    width:36px;
+    height:36px;
+    border:3px solid var(--yellow);
+    border-radius:50%;
+    opacity:0;
+}
+
+.tour-pointer.tap .tour-ripple{
+    animation:tourRipple .7s ease-out;
+}
+
+@keyframes tourRipple{
+    from{ transform:scale(.3); opacity:1; }
+    to{ transform:scale(1.7); opacity:0; }
+}
+
+/* the floating step box */
+.tour-tip{
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:3;
+    width:360px;
+    padding:18px 20px 16px;
+    background:#fff;
+    color:#333;
+    border-radius:20px;
+    box-shadow:0 24px 60px rgba(0,0,0,.35);
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(8px) scale(.98);
+    transition:opacity .25s ease, transform .25s ease;
+}
+
+.tour-tip.visible{
+    opacity:1;
+    pointer-events:auto;
+    transform:none;
+}
+
+.tour-caret{
+    position:absolute;
+    width:16px;
+    height:16px;
+    background:#fff;
+    border-radius:3px;
+    transform:rotate(45deg);
+}
+
+.tour-tip[data-side="bottom"] .tour-caret{ top:-7px; }
+.tour-tip[data-side="top"] .tour-caret{ bottom:-7px; }
+.tour-tip[data-side="right"] .tour-caret{ left:-7px; }
+.tour-tip[data-side="left"] .tour-caret{ right:-7px; left:auto; }
+.tour-tip[data-side="dock"] .tour-caret{ display:none; }
+
+.tour-tip-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:8px;
+}
+
+.tour-count{
+    color:var(--blue);
+    font-size:13px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+}
+
+.tour-role{
+    padding:2px 9px;
+    border-radius:999px;
+    background:#FFF6CC;
+    color:#7A5B00;
+    font-size:12px;
+    font-weight:600;
+}
+
+.tour-progress{
+    height:6px;
+    margin-bottom:14px;
+    overflow:hidden;
+    background:var(--line);
+    border-radius:999px;
+}
+
+.tour-progress span{
+    display:block;
+    width:0;
+    height:100%;
+    background:var(--blue);
+    border-radius:inherit;
+    transition:width .45s var(--tour-ease);
+}
+
+.tour-tip h2{
+    margin:0 0 6px;
+    color:var(--blue);
+    font-size:19px;
+    line-height:1.3;
+    text-wrap:balance;
+}
+
+.tour-tip p{
+    color:#555;
+    font-size:15px;
+    line-height:1.55;
+}
+
+.tour-actions{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:16px;
+}
+
+.tour-nav{
+    display:flex;
+    gap:8px;
+}
+
+.tour-skip{
+    padding:8px 2px;
+    border:0;
+    background:none;
+    color:var(--gray);
+    font:inherit;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.tour-skip:hover{
+    color:var(--red);
+}
+
+.tour-prev,
+.tour-next{
+    padding:10px 18px;
+    border-radius:12px;
+    font:inherit;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s, transform .2s;
+}
+
+.tour-prev{
+    border:1px solid var(--line-strong);
+    background:#fff;
+    color:var(--blue);
+}
+
+.tour-prev:hover:not(:disabled){
+    background:#EAF0FF;
+}
+
+.tour-prev:disabled{
+    opacity:.45;
+    cursor:default;
+}
+
+.tour-next{
+    border:0;
+    background:var(--blue);
+    color:#fff;
+    box-shadow:0 5px 12px rgba(0,56,168,.25);
+}
+
+.tour-next:hover{
+    background:#002A80;
+}
+
+.tour button:focus-visible{
+    outline:3px solid var(--yellow);
+    outline-offset:2px;
+}
+
+/* Welcome and Finished cards */
+.tour-card{
+    position:absolute;
+    left:50%;
+    top:50%;
+    z-index:3;
+    width:min(440px, calc(100% - 32px));
+    max-height:calc(100% - 32px);
+    overflow:auto;
+    padding:28px 26px 24px;
+    background:#fff;
+    border-radius:24px;
+    box-shadow:0 30px 80px rgba(0,0,0,.4);
+    text-align:center;
+    opacity:0;
+    transform:translate(-50%, -47%) scale(.97);
+    transition:opacity .3s ease, transform .3s ease;
+}
+
+.tour-card.visible{
+    opacity:1;
+    transform:translate(-50%, -50%);
+}
+
+.tour-card-icon{
+    display:block;
+    width:72px;
+    height:72px;
+    margin:0 auto 14px;
+    padding:6px;
+    background:#EAF0FF;
+    border:1px solid var(--line);
+    border-radius:20px;
+}
+
+.tour-eyebrow{
+    display:block;
+    margin-bottom:6px;
+    color:var(--red);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+}
+
+.tour-card h2{
+    margin-bottom:8px;
+    color:var(--blue);
+    font-size:24px;
+    line-height:1.25;
+    text-wrap:balance;
+}
+
+.tour-card p{
+    color:#555;
+    line-height:1.6;
+}
+
+.tour-pages{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:6px;
+    margin:16px 0 0;
+    padding:0;
+    list-style:none;
+}
+
+.tour-pages li{
+    padding:5px 11px;
+    border-radius:999px;
+    background:#EAF0FF;
+    color:var(--blue);
+    font-size:13px;
+    font-weight:600;
+}
+
+.tour-meta{
+    margin-top:12px;
+    color:var(--gray);
+    font-size:13px;
+}
+
+.tour-card-actions{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-top:20px;
+}
+
+.tour-card-actions .tour-prev,
+.tour-card-actions .tour-next{
+    padding:12px 22px;
+    font-size:15px;
+}
+
+.tour-check{
+    display:grid;
+    place-items:center;
+    width:72px;
+    height:72px;
+    margin:0 auto 14px;
+    border-radius:50%;
+    background:var(--yellow);
+    color:var(--blue);
+    box-shadow:0 8px 20px rgba(252,209,22,.45);
+}
+
+.tour-check svg{
+    width:38px;
+    height:38px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:30;
+    stroke-dashoffset:30;
+}
+
+.tour-card.visible .tour-check svg{
+    animation:tourDraw .5s .25s ease forwards;
+}
+
+@keyframes tourDraw{
+    to{ stroke-dashoffset:0; }
+}
+
+/* a small burst in the flag colours when the tour is finished */
+.tour-confetti{
+    position:absolute;
+    inset:0;
+    z-index:4;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.tour-confetti i{
+    position:absolute;
+    width:8px;
+    height:13px;
+    border-radius:2px;
+    opacity:0;
+    animation:tourBurst var(--t) cubic-bezier(.2,.7,.3,1) var(--delay) forwards;
+}
+
+@keyframes tourBurst{
+    0%{ opacity:1; transform:translate(0, 0) rotate(0); }
+    35%{ opacity:1; transform:translate(var(--ux), var(--uy)) rotate(calc(var(--r) * .4)); }
+    100%{ opacity:0; transform:translate(var(--fx), var(--fy)) rotate(var(--r)); }
+}
+
+.tour-sr{
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+}
+
+/* phones: the step box sits at the bottom edge (top for the
+   account box at the bottom of the menu); extra room under the
+   page so every part can scroll up above the step box */
+@media(max-width:600px){
+    .app-frame.tour-on .main-content{
+        padding-bottom:calc(28px + 45vh);
+        transition:none;   /* the room must be there before the first scroll */
+    }
+    .tour-tip{
+        padding:14px 16px 12px;
+        border-radius:18px;
+    }
+    .tour-tip-top{
+        margin-bottom:6px;
+    }
+    .tour-progress{
+        margin-bottom:10px;
+    }
+    .tour-tip h2{
+        margin-bottom:4px;
+        font-size:17px;
+    }
+    .tour-tip p{
+        font-size:14px;
+        line-height:1.5;
+    }
+    .tour-actions{
+        margin-top:12px;
+    }
+    .tour-prev,
+    .tour-next{
+        padding:10px 14px;
+    }
+    .tour-card{
+        padding:24px 18px 20px;
+    }
+    .tour-card h2{
+        font-size:21px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .tour-spot,
+    .tour-pointer,
+    .tour-tip,
+    .tour-card,
+    .tour-dim,
+    .tour-progress span{
+        transition:none !important;
+    }
+    .tour-spot::after,
+    .tour-pointer.tap svg,
+    .tour-pointer.tap .tour-ripple,
+    .page-container.page-enter{
+        animation:none !important;
+    }
+    .tour-check svg{
+        stroke-dashoffset:0;
+        animation:none !important;
+    }
+    .tour-confetti{
+        display:none;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- MOCKUP BAR (not part of the app) -->
+<div class="proto-bar" role="region" aria-label="Mockup controls">
+
+    <span class="proto-tag">Mockup</span>
+    <span class="proto-name">JeepSync onboarding tour</span>
+
+    <div class="proto-group">
+        <span class="proto-label">Sign in as</span>
+        <div class="proto-roles" role="radiogroup" aria-label="Sign in as">
+            <button type="button" role="radio" data-role="commuter" aria-checked="false">Commuter</button>
+            <button type="button" role="radio" data-role="driver" aria-checked="true">Driver</button>
+            <button type="button" role="radio" data-role="owner" aria-checked="false">Owner</button>
+        </div>
+    </div>
+
+    <span class="proto-status" id="protoStatus"></span>
+
+    <span class="proto-spacer"></span>
+
+    <button type="button" class="proto-btn" id="protoFirst">Simulate first sign-in</button>
+
+</div>
+
+<!-- THE APP -->
+<div class="app-frame" id="appFrame">
+
+    <!-- phone top bar (same as setupMobileMenu in js/app.js) -->
+    <header class="mobile-topbar" id="mobileTopbar">
+        <button type="button"
+                class="menu-btn"
+                id="menuBtn"
+                aria-label="Open menu"
+                aria-controls="sidebar"
+                aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <a class="mobile-brand" href="#" id="mobileBrand">
+            <img src="icons/logo.png" alt="" width="30" height="30">
+            JeepSync
+        </a>
+        <span class="mobile-page" id="mobilePage"></span>
+    </header>
+
+    <!-- SIDEBAR (same markup as every app page) -->
+    <div class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+            <div class="sidebar-logo">
+                <img class="sidebar-logo-img" src="icons/icon-192.png" alt="" width="34" height="34">
+                <span>JeepSync</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu" id="sidebarMenu"></ul>
+
+        <div class="sidebar-footer" id="sidebarFooter">
+
+            <div class="sidebar-user">
+                <div class="sidebar-avatar" id="sidebarAvatar"></div>
+                <div class="sidebar-user-info">
+                    <div id="displayUsername">User</div>
+                    <small id="displayRole">Guest</small>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="page-container" id="page"></div>
+    </div>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- NEW: the tour overlay -->
+    <div class="tour" id="tour" hidden>
+
+        <div class="tour-blocker" id="tourBlocker"></div>
+        <div class="tour-dim"></div>
+        <div class="tour-spot" id="tourSpot"></div>
+
+        <div class="tour-pointer" id="tourPointer" aria-hidden="true">
+            <span class="tour-ripple"></span>
+            <svg viewBox="0 0 32 32">
+                <path d="M5 3 L5 25.5 L11 20 L15.2 29 L19.4 27.1 L15.3 18.4 L23.5 18.4 Z"
+                      fill="#ffffff"
+                      stroke="#0038A8"
+                      stroke-width="2"
+                      stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <div class="tour-tip"
+             id="tourTip"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="tourTitle"
+             aria-describedby="tourText">
+
+            <span class="tour-caret" id="tourCaret"></span>
+
+            <div class="tour-tip-top">
+                <span class="tour-count" id="tourCount">Step 1 of 1</span>
+                <span class="tour-role" id="tourRole"></span>
+            </div>
+
+            <div class="tour-progress"
+                 id="tourProgress"
+                 role="progressbar"
+                 aria-label="Tour progress"
+                 aria-valuemin="0">
+                <span id="tourBar"></span>
+            </div>
+
+            <h2 id="tourTitle"></h2>
+            <p id="tourText"></p>
+
+            <div class="tour-actions">
+                <button type="button" class="tour-skip" id="tourSkip">Skip tour</button>
+                <div class="tour-nav">
+                    <button type="button" class="tour-prev" id="tourPrev">Previous</button>
+                    <button type="button" class="tour-next" id="tourNext">Next</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- shown after the first sign-in -->
+        <div class="tour-card"
+             id="tourWelcome"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="tourWelcomeTitle"
+             hidden>
+            <img class="tour-card-icon" src="icons/icon-192.png" alt="" width="72" height="72">
+            <span class="tour-eyebrow">Getting started</span>
+            <h2 id="tourWelcomeTitle"></h2>
+            <p id="tourWelcomeText"></p>
+            <ul class="tour-pages" id="tourWelcomePages"></ul>
+            <p class="tour-meta" id="tourWelcomeMeta"></p>
+            <div class="tour-card-actions">
+                <button type="button" class="tour-prev" id="tourWelcomeSkip">Skip for now</button>
+                <button type="button" class="tour-next" id="tourWelcomeStart">Start tour</button>
+            </div>
+        </div>
+
+        <!-- shown after the last step -->
+        <div class="tour-card"
+             id="tourDone"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="tourDoneTitle"
+             hidden>
+            <div class="tour-check" id="tourDoneIcon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </div>
+            <span class="tour-eyebrow">Tour complete</span>
+            <h2 id="tourDoneTitle"></h2>
+            <p id="tourDoneText"></p>
+            <div class="tour-card-actions">
+                <button type="button" class="tour-prev" id="tourRestart">Restart tour</button>
+                <button type="button" class="tour-next" id="tourHome">Go to Dashboard</button>
+            </div>
+        </div>
+
+        <div class="tour-confetti" id="tourConfetti"></div>
+
+        <p class="tour-sr" id="tourLive" aria-live="polite"></p>
+
+    </div>
+
+    <!-- the app's own Yes/No dialog (buildConfirmDialog in js/app.js) -->
+    <div class="app-dialog-overlay" id="skipDialog" hidden>
+        <div class="app-dialog"
+             role="alertdialog"
+             aria-modal="true"
+             aria-labelledby="skipTitle"
+             aria-describedby="skipMessage">
+            <h2 id="skipTitle">Skip the tour?</h2>
+            <p id="skipMessage">You can start it again any time from your Profile page.</p>
+            <div class="app-dialog-actions">
+                <button type="button" class="app-dialog-cancel" data-answer="no">Keep going</button>
+                <button type="button" class="app-dialog-confirm" data-answer="yes">Skip tour</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ======================================================
+   ELEMENTS + HELPERS
+====================================================== */
+const $ = id => document.getElementById(id);
+
+const frame = $("appFrame");
+const main = $("mainContent");
+const page = $("page");
+const sidebar = $("sidebar");
+const menuEl = $("sidebarMenu");
+const topbar = $("mobileTopbar");
+const menuBtn = $("menuBtn");
+const backdrop = $("sidebarBackdrop");
+
+const tour = $("tour");
+const spot = $("tourSpot");
+const pointer = $("tourPointer");
+const tip = $("tourTip");
+const welcome = $("tourWelcome");
+const done = $("tourDone");
+const confetti = $("tourConfetti");
+const dialog = $("skipDialog");
+
+const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const phoneQuery = window.matchMedia("(max-width: 900px)");
+const isPhone = () => phoneQuery.matches;
+
+const wait = ms => new Promise(resolve => setTimeout(resolve, motion ? ms : 0));
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(n, Math.max(lo, hi)));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ======================================================
+   APP DATA (same lists as js/app.js)
+====================================================== */
+const MENU_ITEMS = {
+    dashboard: "Dashboard",
+    fare:      "Fare Calculator",
+    trip:      "Trip Viewer",
+    expense:   "Expense Viewer",
+    report:    "Report Viewer",
+    profile:   "Profile",
+    about:     "About"
+};
+
+const ROLE_MENUS = {
+    commuter: ["dashboard", "fare", "profile", "about"],
+    driver:   ["dashboard", "fare", "trip", "expense", "report", "profile", "about"],
+    owner:    ["dashboard", "fare", "report", "profile", "about"]
+};
+
+/* sample accounts (examples, not real people) */
+const ACCOUNTS = {
+    commuter: { fullname: "Maria Santos",   username: "maria.santos",  email: "maria.santos@example.com" },
+    driver:   { fullname: "Juan Dela Cruz", username: "juan.delacruz", email: "juan.delacruz@example.com" },
+    owner:    { fullname: "Ramon Reyes",    username: "ramon.reyes",   email: "ramon.reyes@example.com" }
+};
+
+/* the Tanauan–Lipa fare matrix (Dashboard) */
+const ROUTE = [
+    "Lipa City", "Sabang", "City Hall", "Marawoy", "Balete Junction", "Inosluban School",
+    "Inosluban PKI", "Bugtong", "San Andres", "Payapa Burol", "Payapa Labac", "Luta Sur",
+    "Luta Norte", "Malvar Poblacion", "San Pioquinto", "Darasa Burol", "Darasa Labac", "Tanauan"
+];
+const REGULAR  = [0, 14, 14, 14, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40];
+const DISCOUNT = [0, 11.25, 11.25, 11.25, 11.25, 12.75, 14.5, 16, 17.5, 19.25, 20.75, 22.5, 24, 25.5, 27.25, 28.75, 30.5, 32];
+const STOPS = ROUTE.slice(1);
+
+const peso = n => "₱" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function fareFor(from, to, type) {
+    const a = ROUTE.indexOf(from), b = ROUTE.indexOf(to);
+    if (a < 0 || b < 0 || a === b) {
+        return null;
+    }
+    const km = Math.abs(b - a);
+    return { km, fare: type === "Regular" ? REGULAR[km] : DISCOUNT[km] };
+}
+
+const today = new Date();
+const longDate = today.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+const memberDate = today.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+const shortDate = today.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+
+function initials(name) {
+    const parts = name.trim().split(/\s+/);
+    return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+}
+
+const options = list => list.map(item => `<option>${item}</option>`).join("");
+
+/* ======================================================
+   PAGES (same markup and classes as the real pages,
+   filled with sample data)
+====================================================== */
+const MATRIX_HEAD =
+    `<thead><tr><th>KM</th><th>Destination</th><th>Regular</th><th>Senior/<wbr>Student/<wbr>PWD</th></tr></thead>`;
+
+function matrixRows(stops) {
+    return stops.map((stop, km) =>
+        `<tr><td>${km}</td><td>${stop}</td><td>${km ? REGULAR[km].toFixed(2) : "-"}</td><td>${km ? DISCOUNT[km].toFixed(2) : "-"}</td></tr>`
+    ).join("");
+}
+
+const PASSENGER_TYPES = ["Regular", "Student", "Senior Citizen", "PWD"];
+
+const SAMPLE_TRIPS = [
+    ["Sabang", "Malvar Poblacion", "Regular"],
+    ["City Hall", "Tanauan", "Student"],
+    ["Marawoy", "Bugtong", "Regular"],
+    ["Balete Junction", "Darasa Labac", "Senior Citizen"],
+    ["San Andres", "Tanauan", "PWD"]
+];
+
+const SAMPLE_EXPENSES = [
+    [shortDate, "Diesel", "EXP-0002", "Cash", 700],
+    [shortDate, "Jeepney wash", "EXP-0001", "GCash", 150]
+];
+
+const REPORTS = {
+    driver: {
+        passengers: 128, collection: 2856, expenses: 850, boundary: 1200, income: 806,
+        net: 2006, settled: true,
+        collectionNote: "Includes ₱162.00 in discounts",
+        boundaryNote: "Fixed daily, paid to Ramon Reyes",
+        statusNote: "Boundary fully covered",
+        boundaryLabel: "Less: Boundary Fee (to Owner)",
+        settlementNote: "<strong>Settled.</strong> Today's net collection covers the ₱1,200.00 boundary. The driver keeps ₱806.00.",
+        types: [["Regular", 92, 2208, 0], ["Student", 22, 396, 99], ["Senior Citizen", 9, 162, 40.5], ["PWD", 5, 90, 22.5]]
+    },
+    owner: {
+        passengers: 214, collection: 4692, expenses: 1630, boundary: 2400, income: 662,
+        net: 3062, settled: true,
+        collectionNote: "Includes ₱279.00 in discounts",
+        boundaryNote: "2 jeepneys × ₱1,200.00, paid to you",
+        statusNote: "1 of 2 jeepneys settled",
+        boundaryLabel: "Less: Boundary Fees (2 jeepneys)",
+        settlementNote: "<strong>Settled.</strong> Together, your 2 jeepneys cover the ₱2,400.00 in boundary fees.",
+        types: [["Regular", 152, 3576, 0], ["Student", 38, 684, 171], ["Senior Citizen", 15, 270, 67.5], ["PWD", 9, 162, 40.5]]
+    }
+};
+
+const JEEPNEYS = [
+    ["Juan Dela Cruz", 128, 2856, 850, 1200, 806, "SETTLED"],
+    ["Pedro Garcia", 86, 1836, 780, 1200, -144, "UNSETTLED"]
+];
+
+const card = (title, value, note) => `
+    <div class="dashboard-card">
+        <h3>${title}</h3>
+        <h2>${value}</h2>
+        ${note ? `<p class="card-note">${note}</p>` : ""}
+    </div>`;
+
+const PAGES = {
+
+    dashboard: acct => `
+        <header class="page-header">
+            <h1>Dashboard</h1>
+            <p>Welcome, ${acct.fullname}! Here are the official fares for the Tanauan–Lipa route.</p>
+        </header>
+        <section id="fareMatrixSection" class="form-section">
+            <h2>Route Fare Matrix</h2>
+            <div class="form-group" id="directionGroup">
+                <label for="routeDirection">Route Direction</label>
+                <select id="routeDirection">
+                    <option value="lipaTanauan">Lipa → Tanauan</option>
+                    <option value="tanauanLipa">Tanauan → Lipa</option>
+                </select>
+            </div>
+            <div id="lipaTanauanTable" class="table-wrap">
+                <table class="matrix-table">${MATRIX_HEAD}<tbody>${matrixRows(ROUTE)}</tbody></table>
+            </div>
+            <div id="tanauanLipaTable" class="table-wrap" hidden>
+                <table class="matrix-table">${MATRIX_HEAD}<tbody>${matrixRows(ROUTE.slice().reverse())}</tbody></table>
+            </div>
+        </section>`,
+
+    fare: () => `
+        <header class="page-header">
+            <h1>Fare Calculator</h1>
+            <p>Compute the fare between any two stops on the Tanauan–Lipa route.</p>
+        </header>
+        <section class="form-section" id="tripDetails">
+            <h2>Trip Details</h2>
+            <div class="form-group">
+                <label for="origin">From</label>
+                <select id="origin"><option value="" selected disabled>Select Current Location</option>${options(STOPS)}</select>
+            </div>
+            <div class="form-group">
+                <label for="destination">To</label>
+                <select id="destination"><option value="" selected disabled>Select Destination</option></select>
+            </div>
+            <div class="form-group">
+                <label for="passengerType">Passenger Type</label>
+                <select id="passengerType"><option value="" selected disabled>Select Passenger Type</option>${options(PASSENGER_TYPES)}</select>
+            </div>
+            <button type="button" class="calculate-btn" id="calcBtn">Calculate Fare</button>
+        </section>
+        <section class="result-card" id="fareResultCard">
+            <h2>Computed Fare</h2>
+            <h1 id="fareResult">₱0.00</h1>
+        </section>`,
+
+    trip: () => `
+        <header class="page-header">
+            <h1>Passenger Trip Records</h1>
+            <p>Track passenger trips and collections.</p>
+        </header>
+        <section class="dashboard-cards">
+            ${card("Total Passengers", "128", "Recorded trips")}
+            ${card("Total Collection", peso(2856), "Fares collected")}
+        </section>
+        <section class="form-section" id="recordTripSection">
+            <h2>Record Passenger Trip</h2>
+            <div class="trip-form-grid">
+                <div class="form-group">
+                    <label for="origin">Current Location</label>
+                    <select id="origin"><option value="" disabled selected>Select Current Location</option>${options(STOPS)}</select>
+                </div>
+                <div class="form-group">
+                    <label for="destination">Destination</label>
+                    <select id="destination"><option value="" disabled selected>Select Destination</option></select>
+                </div>
+                <div class="form-group">
+                    <label for="passengerType">Passenger Type</label>
+                    <select id="passengerType"><option value="" disabled selected>Select Passenger Type</option>${options(PASSENGER_TYPES)}</select>
+                </div>
+            </div>
+            <div class="fare-preview">
+                <div>
+                    <span class="fare-preview-label">Fare for this trip</span>
+                    <small id="fareDetail">Select a location, destination and passenger type.</small>
+                </div>
+                <strong id="fareAmount">₱0.00</strong>
+            </div>
+            <button type="button" id="recordBtn" class="calculate-btn">Record Trip</button>
+            <p class="form-message" role="status"></p>
+        </section>
+        <section class="form-section" id="tripRecordsSection">
+            <h2>Trip Records</h2>
+            <div class="filter-row">
+                <input type="search" id="search" placeholder="Search location or destination">
+                <select id="filterType" aria-label="Passenger type"><option value="">All passenger types</option>${options(PASSENGER_TYPES)}</select>
+                <select id="sortBy" aria-label="Sort by">
+                    <option selected>From (matrix order)</option><option>To (matrix order)</option>
+                    <option>Newest first</option><option>Oldest first</option>
+                    <option>Fare: high to low</option><option>Fare: low to high</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table id="tripTable" class="equal-columns card-table">
+                    <thead><tr><th>#</th><th>From</th><th>To</th><th>Passenger Type</th><th>Fare</th><th>Action</th></tr></thead>
+                    <tbody>${SAMPLE_TRIPS.map(([from, to, type], i) => `
+                        <tr>
+                            <td data-label="Trip #">${i + 1}</td>
+                            <td data-label="From">${from}</td>
+                            <td data-label="To">${to}</td>
+                            <td data-label="Passenger Type"><span class="badge ${type === "Regular" ? "" : "disc"}">${type}</span></td>
+                            <td data-label="Fare">${peso(fareFor(from, to, type).fare)}</td>
+                            <td class="action-cell"><div class="row-actions">
+                                <button type="button" class="edit-btn">Edit</button>
+                                <button type="button" class="delete-btn">Delete</button>
+                            </div></td>
+                        </tr>`).join("")}
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer">
+                <span class="muted">Showing 5 of 128 trips</span>
+                <button type="button" class="delete-btn">Clear all trips</button>
+            </div>
+        </section>`,
+
+    expense: () => `
+        <header class="page-header">
+            <h1>Expense Viewer</h1>
+            <p>View your daily operational expenses and monitor spending.</p>
+            <small>${longDate}</small>
+        </header>
+        <section class="dashboard-cards">
+            ${card("Total Expenses", peso(850), "Today " + peso(850))}
+            ${card("Total Transactions", "2", "Recorded expense entries")}
+        </section>
+        <section class="form-section" id="expenseRecords">
+            <div class="section-header" id="expenseHeader">
+                <div>
+                    <h2>Expense Records</h2>
+                    <p>Daily fuel, maintenance, and other operating expenses.</p>
+                </div>
+                <div class="action-buttons">
+                    <button type="button" class="yellow-btn" id="addExpenseBtn">+ Add Expense</button>
+                    <button type="button" class="blue-btn">Export CSV</button>
+                </div>
+            </div>
+            <div class="filter-row">
+                <input type="search" placeholder="Search description or reference no." aria-label="Search expenses">
+                <select aria-label="Sort by"><option>Newest first</option><option>Amount: high to low</option><option>Amount: low to high</option><option>Description A–Z</option></select>
+            </div>
+            <div class="table-wrap">
+                <table id="expenseTable" class="equal-columns card-table">
+                    <thead><tr><th>#</th><th>Date</th><th>Description</th><th>Payment</th><th>Amount</th><th>Action</th></tr></thead>
+                    <tbody>${SAMPLE_EXPENSES.map(([date, what, ref, pay, amount], i) => `
+                        <tr>
+                            <td data-label="No.">${i + 1}</td>
+                            <td data-label="Date">${date}</td>
+                            <td data-label="Description"><span>${what} <small class="cell-note">${ref}</small></span></td>
+                            <td data-label="Payment">${pay}</td>
+                            <td data-label="Amount">${peso(amount)}</td>
+                            <td class="action-cell"><div class="row-actions">
+                                <button type="button" class="edit-btn">Edit</button>
+                                <button type="button" class="delete-btn">Delete</button>
+                            </div></td>
+                        </tr>`).join("")}
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer"><span class="muted">Total 2 expenses</span></div>
+        </section>`,
+
+    report: (acct, role) => {
+        const owner = role === "owner";
+        const r = REPORTS[owner ? "owner" : "driver"];
+        const typeTotal = r.types.reduce((t, row) => [t[0] + row[1], t[1] + row[2], t[2] + row[3]], [0, 0, 0]);
+        return `
+        <header class="page-header">
+            <h1>Report Viewer</h1>
+            <p>Daily fare collection, operational expenses, and boundary settlement</p>
+            <p class="report-date">${longDate}</p>
+        </header>
+        <section class="dashboard-cards" id="reportCards">
+            ${card("Total Passengers", r.passengers)}
+            ${card("Total Collection", peso(r.collection), r.collectionNote)}
+            ${card("Operational Expenses", peso(r.expenses))}
+            ${card("Boundary Fee", peso(r.boundary), r.boundaryNote)}
+            ${card(owner ? "Drivers' Income" : "Driver Income", peso(r.income))}
+            <div class="dashboard-card">
+                <h3>Settlement Status</h3>
+                <h2><span class="status-badge ${r.settled ? "status-settled" : "status-unsettled"}">${r.settled ? "SETTLED" : "UNSETTLED"}</span></h2>
+                <p class="card-note">${r.statusNote}</p>
+            </div>
+        </section>
+        ${owner ? `
+        <section class="form-section" id="jeepneySection">
+            <h2>Today's Reports by Jeepney</h2>
+            <p class="muted" style="margin-bottom:16px;">Live figures from each of your 2 jeepneys, based on what each driver has recorded today.</p>
+            <div class="table-wrap">
+                <table class="report-table" id="jeepneyTable">
+                    <thead><tr><th class="driver-cell">Driver</th><th>Passengers</th><th>Collection</th><th>Expenses</th><th>Boundary</th><th>Driver Income</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>${JEEPNEYS.map(j => `
+                        <tr>
+                            <td class="driver-cell">${j[0]}</td>
+                            <td>${j[1]}</td>
+                            <td>${peso(j[2])}</td>
+                            <td>${peso(j[3])}</td>
+                            <td>${peso(j[4])}</td>
+                            <td class="${j[5] < 0 ? "negative" : ""}">${peso(j[5])}</td>
+                            <td><span class="status-badge ${j[6] === "SETTLED" ? "status-settled" : "status-unsettled"}" style="font-size:12px; padding:4px 10px;">${j[6]}</span></td>
+                            <td class="action-cell"><button class="view-btn" type="button">View</button></td>
+                        </tr>`).join("")}
+                    </tbody>
+                </table>
+            </div>
+        </section>` : ""}
+        <div class="report-grid">
+            <section class="form-section" id="settlementSection">
+                <h2>Boundary Settlement</h2>
+                <ul class="settlement-list">
+                    <li><span>Total Collection</span><strong>${peso(r.collection)}</strong></li>
+                    <li><span>Less: Operational Expenses</span><strong>- ${peso(r.expenses)}</strong></li>
+                    <li class="subtotal"><span>Net Collection</span><strong>${peso(r.net)}</strong></li>
+                    <li><span>${r.boundaryLabel}</span><strong>- ${peso(r.boundary)}</strong></li>
+                    <li class="total"><span>${owner ? "Drivers' Income" : "Driver Income"}</span><strong>${peso(r.income)}</strong></li>
+                </ul>
+                <div class="settlement-note">${r.settlementNote}</div>
+                ${owner ? "" : `
+                <div class="form-group" id="ownerPicker">
+                    <label for="ownerSelect">Jeepney Owner</label>
+                    <select id="ownerSelect"><option>Ramon Reyes (ramon.reyes)</option><option>No owner yet</option></select>
+                </div>`}
+                <div class="form-group boundary-setting">
+                    <label for="boundaryFeeInput">Fixed Daily Boundary Fee (₱)</label>
+                    <input type="number" id="boundaryFeeInput" value="1200" min="0" step="50" ${owner ? "" : "disabled"}>
+                    <small class="muted">${owner ? "Every driver who chose you pays this each day." : "Set by your jeepney owner."}</small>
+                </div>
+                ${owner ? `<button type="button" id="saveBoundaryBtn" class="btn-primary">Update Boundary Fee</button>` : ""}
+            </section>
+            <section class="form-section">
+                <h2>Collection by Passenger Type</h2>
+                <div class="table-wrap">
+                    <table class="report-table" id="typeTable">
+                        <thead><tr><th>Type</th><th>Passengers</th><th>Collected</th><th>Discount Given</th></tr></thead>
+                        <tbody>${r.types.map(t => `<tr><td>${t[0]}</td><td>${t[1]}</td><td>${peso(t[2])}</td><td>${peso(t[3])}</td></tr>`).join("")}</tbody>
+                        <tfoot><tr><td>Total</td><td>${typeTotal[0]}</td><td>${peso(typeTotal[1])}</td><td>${peso(typeTotal[2])}</td></tr></tfoot>
+                    </table>
+                </div>
+                <p class="muted" style="margin-top:12px;">Students, senior citizens, and PWDs pay the regulated discounted fare. Discount Given is the difference from the regular fare.</p>
+            </section>
+        </div>
+        <section class="form-section receipt-launch">
+            <div class="receipt-launch-info">
+                <div class="receipt-launch-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <div>
+                    <h2>Today's Receipt</h2>
+                    <p class="muted">${r.passengers} passengers · ${peso(r.collection)} collected</p>
+                </div>
+            </div>
+            <button class="receipt-btn primary" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                View Receipt
+            </button>
+        </section>
+        <section class="form-section" id="transferSection">
+            <h2>${owner ? "Drivers on Other Phones" : "Send Records to Your Owner"}</h2>
+            <p class="muted">${owner
+                ? "Records stay on each phone. When a driver sends you their records file (by Bluetooth, Messenger, email or USB cable), open it here and their jeepney shows in your reports. Send your owner file to your drivers so they can choose you as their owner."
+                : "Your records stay on this phone. Save them as a file and send it to your owner by Bluetooth, Messenger, email or USB cable; no signal is needed for Bluetooth or a cable. If your owner sent you their owner file, open it here."}</p>
+            <div class="transfer-actions">
+                <button type="button" class="yellow-btn" id="transferPrimaryBtn">${owner ? "Open Driver File" : "Save Records File"}</button>
+                <button type="button" class="blue-btn">${owner ? "Save Owner File" : "Open File"}</button>
+            </div>
+        </section>`;
+    },
+
+    profile: (acct, role) => `
+        <header class="page-header">
+            <h1>My Profile</h1>
+            <p>View and manage your JeepSync account.</p>
+        </header>
+        <section class="form-section profile-hero">
+            <div class="profile-avatar">${initials(acct.fullname)}</div>
+            <div>
+                <h2>${acct.fullname}</h2>
+                <p class="muted">@${acct.username}</p>
+                <span class="role-badge">${role}</span>
+            </div>
+        </section>
+        <div class="profile-grid">
+            <section class="form-section" id="accountInfo">
+                <h2>Account Information</h2>
+                <ul class="profile-details">
+                    <li><span>Full Name</span><strong>${acct.fullname}</strong></li>
+                    <li><span>Username</span><strong>${acct.username}</strong></li>
+                    <li><span>Email</span><strong>${acct.email}</strong></li>
+                    <li><span>Account Type</span><strong>${cap(role)}</strong></li>
+                    <li><span>Member Since</span><strong>${memberDate}</strong></li>
+                </ul>
+                <p class="profile-subheading">Pages you can access</p>
+                <div class="access-list">${ROLE_MENUS[role].map(k => `<span class="badge">${MENU_ITEMS[k]}</span>`).join("")}</div>
+            </section>
+            <section class="form-section">
+                <h2>Edit Profile</h2>
+                <div class="form-group">
+                    <label for="editFullname">Full Name</label>
+                    <input type="text" id="editFullname" value="${acct.fullname}">
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email Address</label>
+                    <input type="email" id="editEmail" value="${acct.email}">
+                </div>
+                <div class="form-group">
+                    <label for="editUsername">Username</label>
+                    <input type="text" id="editUsername" value="${acct.username}" disabled>
+                    <small class="muted">Your username can't be changed.</small>
+                </div>
+                <button type="button" class="btn-primary">Save Changes</button>
+            </section>
+        </div>
+        <!-- NEW: start the tour again -->
+        <section class="form-section" id="tourSection">
+            <div class="tour-replay-head">
+                <div class="tour-replay-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+                </div>
+                <div>
+                    <h2>App Tour</h2>
+                    <p>A step-by-step look at the pages in your ${role} account. It takes about a minute.</p>
+                </div>
+            </div>
+            <button type="button" class="about-install-btn" id="replayTourBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4.5v4h4"/></svg>
+                <span>Start the tour again</span>
+            </button>
+        </section>`,
+
+    about: () => `
+        <header class="page-header">
+            <h1>About</h1>
+            <p>What JeepSync is and who it is for.</p>
+        </header>
+        <section class="form-section about-intro">
+            <div class="brand-row">
+                <img class="brand-logo" src="icons/logo.png" alt="JeepSync logo" width="76" height="76">
+                <h2>JeepSync</h2>
+            </div>
+            <p class="about-tagline">Public Utility Jeepney Fare Calculation and Boundary-Based Management Platform</p>
+            <p>A web platform for commuters, drivers, and jeepney owners operating along the Tanauan–Lipa route.</p>
+        </section>
+        <section class="form-section" id="hotlineSection">
+            <h2>LTFRB Official Hotline</h2>
+            <p class="about-lead">For overcharging, refusal to take passengers, reckless driving or any other complaint about a jeepney, contact the Land Transportation Franchising and Regulatory Board (LTFRB). Have the plate number, route, date and time ready.</p>
+            <div class="about-grid" id="hotlineGrid">
+                <div class="about-item"><h3>24/7 Hotline</h3><span class="about-contact">1342</span><p>Call any time, day or night.</p></div>
+                <div class="about-item"><h3>Text or Viber</h3><span class="about-contact">0956 761 0739</span><p>Send photos or videos of what happened.</p></div>
+                <div class="about-item"><h3>Email</h3><span class="about-contact small">complaints@ltfrb.gov.ph</span><p>For a written complaint.</p></div>
+            </div>
+            <p class="about-note">If a number doesn't connect, check ltfrb.gov.ph for the latest contacts.</p>
+        </section>
+        <section class="form-section about-install" id="aboutInstall">
+            <div class="about-install-head">
+                <img src="icons/icon-192.png" alt="" class="about-install-icon" width="64" height="64">
+                <div>
+                    <h2>Download the app</h2>
+                    <p class="install-status">Install JeepSync on your phone. It opens like a normal app and works offline.</p>
+                </div>
+            </div>
+            <button type="button" class="about-install-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+                <span>Download app</span>
+            </button>
+        </section>
+        <p class="about-footer">JeepSync © 2026 · Tanauan–Lipa Route Management Platform · <a href="#">Privacy Policy</a></p>`
+};
+
+/* ======================================================
+   TOUR STEPS
+   page:    which page the step is on
+   target:  what the spotlight goes around (one or more parts)
+   point:   where the pointer taps (default: the target)
+   phone:   a smaller target for narrow screens
+   sidebar: the target is in the sidebar
+====================================================== */
+const S = {
+    menu: {
+        page: "dashboard", sidebar: true,
+        target: "#sidebarMenu", point: "#sidebarMenu a.active",
+        title: "Your menu",
+        text: (role, phone) =>
+            `Every page your ${role} account can open is listed here. The page you're on is shown in yellow.` +
+            (phone ? " On a phone, tap the menu button at the top to open this list." : "")
+    },
+    matrix: {
+        page: "dashboard",
+        target: ["#fareMatrixSection h2", "#directionGroup", "#fareMatrixSection .table-wrap:not([hidden]) tbody tr:nth-child(4)"],
+        phone: ["#fareMatrixSection h2", "#directionGroup", "#fareMatrixSection .table-wrap:not([hidden]) tbody tr:nth-child(2)"],
+        point: "#routeDirection",
+        title: "Route Fare Matrix",
+        text: "The official fares for every stop, from km 0 to km 17, for Regular and for Senior/Student/PWD passengers. Use Route Direction to switch between Lipa → Tanauan and Tanauan → Lipa."
+    },
+    fare: {
+        page: "fare", target: "#tripDetails", point: "#calcBtn",
+        phone: ["#tripDetails .form-group:nth-of-type(3)", "#calcBtn"],
+        title: "Fare Calculator",
+        text: "Choose where the trip starts (From), where it ends (To) and the passenger type, then tap Calculate Fare. The amount shows under Computed Fare."
+    },
+    recordTrip: {
+        page: "trip", target: "#recordTripSection", point: "#recordBtn",
+        phone: ["#recordTripSection .fare-preview", "#recordBtn"],
+        title: "Record a passenger trip",
+        text: "Pick the passenger's current location, destination and passenger type. The fare fills in by itself; tap Record Trip to save it."
+    },
+    tripRecords: {
+        page: "trip", target: ["#tripRecordsSection h2", "#tripRecordsSection .filter-row", "#tripTable tbody tr:nth-child(2)"],
+        phone: ["#tripRecordsSection h2", "#tripRecordsSection .filter-row"],
+        point: "#search",
+        title: "Your trip records",
+        text: "Every trip you've recorded. Search by place, filter by passenger type or change the order. Edit fixes a mistake; Delete removes a trip."
+    },
+    expenses: {
+        page: "expense", target: "#expenseHeader", point: "#addExpenseBtn",
+        title: "Add your expenses",
+        text: "Tap + Add Expense for fuel, maintenance and other costs of the day. Export CSV saves the list as a spreadsheet file."
+    },
+    reportCards: {
+        page: "report", target: "#reportCards",
+        phone: ["#reportCards .dashboard-card:nth-child(5)", "#reportCards .dashboard-card:nth-child(6)"],
+        title: "Today's report",
+        text: "Your day at a glance: passengers, collection, expenses, the boundary fee and your income. Settlement Status shows whether today's boundary is covered."
+    },
+    settlement: {
+        page: "report", target: "#settlementSection", point: "#ownerSelect",
+        phone: ["#settlementSection li.total", "#ownerPicker"],
+        title: "Boundary settlement",
+        text: "Choose the owner you drive for. Your expenses and the owner's boundary fee are taken from the collection; what's left is your income."
+    },
+    transfer: {
+        page: "report", target: "#transferSection", point: "#transferPrimaryBtn",
+        phone: ["#transferSection h2", "#transferSection .transfer-actions"],
+        title: "Send records to your owner",
+        text: "Your records stay on this phone. Tap Save Records File and send it to your owner. Use Open File for the owner file your owner sends you."
+    },
+    ownerCards: {
+        page: "report", target: "#reportCards",
+        phone: ["#reportCards .dashboard-card:nth-child(5)", "#reportCards .dashboard-card:nth-child(6)"],
+        title: "All your jeepneys today",
+        text: "Passengers, collection, expenses and boundary fees of every jeepney that drives for you, added together. Settlement Status shows how many have covered their boundary."
+    },
+    jeepneys: {
+        page: "report", target: "#jeepneySection", point: "#jeepneyTable .view-btn",
+        phone: ["#jeepneySection h2", "#jeepneyTable tbody tr:first-child"],
+        title: "Reports by jeepney",
+        text: "One row for each driver who chose you as their owner, with today's figures and status. Tap View to see that driver's full report."
+    },
+    ownerFee: {
+        page: "report", target: "#settlementSection", point: "#boundaryFeeInput",
+        phone: ["#settlementSection .boundary-setting", "#saveBoundaryBtn"],
+        title: "Your boundary fee",
+        text: "Set the fixed amount each driver pays you per day, then tap Update Boundary Fee."
+    },
+    ownerTransfer: {
+        page: "report", target: "#transferSection", point: "#transferPrimaryBtn",
+        phone: ["#transferSection h2", "#transferSection .transfer-actions"],
+        title: "Drivers on other phones",
+        text: "Records stay on each phone. Open Driver File adds a driver's records to your reports. Save Owner File makes the file your drivers need to choose you as their owner."
+    },
+    profile: {
+        page: "profile", target: "#accountInfo",
+        phone: ["#accountInfo .profile-subheading", "#accountInfo .access-list"],
+        title: "Your profile",
+        text: "Your account details and the pages you can open. Use Edit Profile to change your name or email address."
+    },
+    replay: {
+        page: "profile", target: "#tourSection", point: "#replayTourBtn",
+        title: "See this tour again",
+        text: "Forgot where something is? Tap Start the tour again here any time."
+    },
+    about: {
+        page: "about", target: ["#hotlineSection h2", "#hotlineGrid"],
+        phone: ["#hotlineSection h2", "#hotlineGrid .about-item:first-child"],
+        title: "About and the LTFRB hotline",
+        text: "Report overcharging or reckless driving to the LTFRB using the numbers here. This page also has the Download the app button."
+    },
+    account: {
+        page: "about", sidebar: true, target: "#sidebarFooter", point: "#logoutBtn",
+        title: "Your account",
+        text: "Your username and account type are shown here. Tap Logout when you're done, especially on a shared phone."
+    }
+};
+
+const STEPS = {
+    commuter: [S.menu, S.matrix, S.fare, S.profile, S.replay, S.about, S.account],
+    driver:   [S.menu, S.matrix, S.fare, S.recordTrip, S.tripRecords, S.expenses, S.reportCards,
+               S.settlement, S.transfer, S.profile, S.replay, S.about, S.account],
+    owner:    [S.menu, S.matrix, S.fare, S.ownerCards, S.jeepneys, S.ownerFee, S.ownerTransfer,
+               S.profile, S.replay, S.about, S.account]
+};
+
+/* ======================================================
+   STATE
+   done: which sample accounts finished (or skipped) the
+   tour; in the app this is saved per account
+====================================================== */
+const state = {
+    role: "driver",
+    page: "dashboard",
+    done: { commuter: false, driver: false, owner: false },
+    step: -1,
+    active: false,
+    run: 0,
+    tweening: false
+};
+
+const steps = () => STEPS[state.role];
+
+/* ======================================================
+   SIDEBAR, PAGES AND PHONE MENU
+====================================================== */
+function renderSidebar() {
+    const acct = ACCOUNTS[state.role];
+    menuEl.innerHTML = ROLE_MENUS[state.role].map(key => `
+        <li><a href="#" data-page="${key}"><span class="label">${MENU_ITEMS[key]}</span></a></li>`
+    ).join("");
+    $("sidebarAvatar").textContent = initials(acct.fullname);
+    $("sidebarAvatar").title = acct.fullname;
+    $("displayUsername").textContent = acct.username;
+    $("displayRole").textContent = state.role;
+}
+
+function renderPage(key) {
+    state.page = key;
+    page.innerHTML = PAGES[key](ACCOUNTS[state.role], state.role);
+    menuEl.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.page === key));
+    $("mobilePage").textContent = MENU_ITEMS[key];
+    main.scrollTop = 0;
+    if (motion) {
+        page.classList.remove("page-enter");
+        void page.offsetWidth;
+        page.classList.add("page-enter");
+    }
+}
+
+const menuIsOpen = () => sidebar.classList.contains("open");
+
+function setMenuOpen(open) {
+    sidebar.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+menuBtn.addEventListener("click", () => setMenuOpen(!menuIsOpen()));
+backdrop.addEventListener("click", () => setMenuOpen(false));
+$("mobileBrand").addEventListener("click", e => { e.preventDefault(); renderPage("dashboard"); });
+
+menuEl.addEventListener("click", e => {
+    const link = e.target.closest("a[data-page]");
+    if (!link) return;
+    e.preventDefault();
+    renderPage(link.dataset.page);
+    if (isPhone()) setMenuOpen(false);
+});
+
+$("logoutBtn").addEventListener("click", () => {
+    signIn(state.role, "Signed out and back in. The tour doesn't open again because this account already finished it.");
+});
+
+function toast(message, type = "success") {
+    const el = $("appToast");
+    el.textContent = message;
+    el.className = "app-toast " + type + " show";
+    clearTimeout(el.hideTimer);
+    el.hideTimer = setTimeout(() => el.classList.remove("show"), 4500);
+}
+
+/* the parts of each page that work in the mockup */
+function fillDestinations(origin) {
+    const select = $("destination");
+    select.innerHTML = `<option value="" selected disabled>Select Destination</option>` +
+        options(STOPS.filter(stop => stop !== origin));
+}
+
+page.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id === "routeDirection") {
+        $("lipaTanauanTable").hidden = t.value !== "lipaTanauan";
+        $("tanauanLipaTable").hidden = t.value !== "tanauanLipa";
+    }
+    if (t.id === "origin") {
+        fillDestinations(t.value);
+    }
+    if (state.page === "trip" && ["origin", "destination", "passengerType"].includes(t.id)) {
+        const result = fareFor($("origin").value, $("destination").value, $("passengerType").value);
+        const ready = result && $("passengerType").value;
+        $("fareAmount").textContent = ready ? peso(result.fare) : "₱0.00";
+        $("fareDetail").textContent = ready
+            ? `${result.km} km · ${$("passengerType").value}`
+            : "Select a location, destination and passenger type.";
+    }
+});
+
+page.addEventListener("click", e => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    if (button.id === "calcBtn") {
+        const type = $("passengerType").value;
+        const result = fareFor($("origin").value, $("destination").value, type);
+        if (!result || !type) {
+            toast("Choose From, To and Passenger Type first.", "error");
+            return;
+        }
+        $("fareResult").textContent = peso(result.fare);
+    } else if (button.id === "replayTourBtn") {
+        startTour(0);
+    } else {
+        toast("This button works in the real app. In the mockup, only the tour, Route Direction and Calculate Fare work.", "info");
+    }
+});
+
+/* ======================================================
+   MOCKUP BAR
+====================================================== */
+const roleButtons = document.querySelectorAll(".proto-roles button");
+
+roleButtons.forEach(button =>
+    button.addEventListener("click", () => signIn(button.dataset.role))
+);
+
+$("protoFirst").addEventListener("click", () => {
+    state.done[state.role] = false;
+    signIn(state.role);
+});
+
+function updateProto() {
+    roleButtons.forEach(b => b.setAttribute("aria-checked", String(b.dataset.role === state.role)));
+    $("protoStatus").textContent = state.done[state.role]
+        ? "This account already finished the tour"
+        : "First sign-in: the tour opens by itself";
+}
+
+/* a successful sign-in: the tour opens only if this account hasn't finished it */
+function signIn(role, message) {
+    closeDialog(false, true);
+    closeTour();
+    state.role = role;
+    renderSidebar();
+    renderPage("dashboard");
+    setMenuOpen(false);
+    updateProto();
+    if (!state.done[role]) {
+        showWelcome();
+    } else {
+        toast(message || `Signed in as ${ACCOUNTS[role].username}. The tour doesn't open again because this account already finished it.`, "info");
+    }
+}
+
+/* ======================================================
+   TOUR: OPEN, CLOSE, CARDS
+====================================================== */
+function setPageInert(on) {
+    [sidebar, main, topbar].forEach(el => { el.inert = on; });
+}
+
+function openTour() {
+    state.active = true;
+    tour.hidden = false;
+    frame.classList.add("tour-on");
+    setPageInert(true);
+}
+
+function closeTour() {
+    state.run++;
+    state.active = false;
+    state.step = -1;
+    tour.hidden = true;
+    frame.classList.remove("tour-on");
+    tour.classList.remove("show-spot", "show-card");
+    tip.classList.remove("visible");
+    [welcome, done].forEach(c => { c.hidden = true; c.classList.remove("visible"); });
+    confetti.innerHTML = "";
+    setPageInert(false);
+}
+
+async function showCard(cardEl, focusId) {
+    tour.classList.remove("show-spot");
+    tour.classList.add("show-card");
+    tip.classList.remove("visible");
+    [welcome, done].forEach(c => { if (c !== cardEl) { c.hidden = true; c.classList.remove("visible"); } });
+    cardEl.hidden = false;
+    void cardEl.offsetWidth;   /* lay it out first so it fades in */
+    cardEl.classList.add("visible");
+    $(focusId).focus({ preventScroll: true });
+}
+
+function hideCards() {
+    [welcome, done].forEach(c => { c.hidden = true; c.classList.remove("visible"); });
+}
+
+function showWelcome() {
+    openTour();
+    const acct = ACCOUNTS[state.role];
+    $("tourWelcomeTitle").textContent = `Welcome to JeepSync, ${acct.fullname.split(" ")[0]}!`;
+    $("tourWelcomeText").textContent =
+        `Here's a quick look at the pages in your ${state.role} account. It takes about a minute.`;
+    $("tourWelcomePages").innerHTML = ROLE_MENUS[state.role].map(k => `<li>${MENU_ITEMS[k]}</li>`).join("");
+    $("tourWelcomeMeta").textContent = `${steps().length} steps · You can skip at any time`;
+    $("tourLive").textContent = "";
+    showCard(welcome, "tourWelcomeStart");
+}
+
+function finish() {
+    state.run++;
+    state.done[state.role] = true;
+    updateProto();
+    if (isPhone()) setMenuOpen(false);
+    const acct = ACCOUNTS[state.role];
+    $("tourDoneTitle").textContent = `You're all set, ${acct.fullname.split(" ")[0]}!`;
+    $("tourDoneText").textContent =
+        `You've seen every page in your ${state.role} account. To see this tour again, open Profile and tap Start the tour again.`;
+    $("tourLive").textContent = "Tour complete.";
+    showCard(done, "tourHome").then(burst);
+}
+
+function burst() {
+    if (!motion) return;
+    confetti.innerHTML = "";
+    const fr = frame.getBoundingClientRect();
+    const icon = $("tourDoneIcon").getBoundingClientRect();
+    const x = icon.left - fr.left + icon.width / 2;
+    const y = icon.top - fr.top + icon.height / 2;
+    const colors = ["#0038A8", "#CE1126", "#FCD116"];
+    for (let i = 0; i < 44; i++) {
+        const bit = document.createElement("i");
+        const ux = (Math.random() - .5) * 340;
+        const uy = -60 - Math.random() * 160;
+        bit.style.left = x + "px";
+        bit.style.top = y + "px";
+        bit.style.background = colors[i % 3];
+        bit.style.setProperty("--ux", ux + "px");
+        bit.style.setProperty("--uy", uy + "px");
+        bit.style.setProperty("--fx", ux * 1.35 + "px");
+        bit.style.setProperty("--fy", uy + 260 + Math.random() * 200 + "px");
+        bit.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+        bit.style.setProperty("--t", 1.3 + Math.random() * .7 + "s");
+        bit.style.setProperty("--delay", Math.random() * .15 + "s");
+        confetti.appendChild(bit);
+    }
+    setTimeout(() => { confetti.innerHTML = ""; }, 2400);
+}
+
+/* ======================================================
+   TOUR: MEASURING AND PLACING
+====================================================== */
+const isNarrow = () => frame.clientWidth < 600;
+
+function targetsOf(step) {
+    const list = (isNarrow() && step.phone) || step.target;
+    return [].concat(list).map(q => document.querySelector(q)).filter(Boolean);
+}
+
+function pointElOf(step, els) {
+    return (step.point && document.querySelector(step.point)) || els[0];
+}
+
+/* highest the step box may go: under the phone top bar, unless the menu is open */
+function tipMinTop() {
+    return (isPhone() && !menuIsOpen()) ? 72 : 12;
+}
+
+/* narrow screens: the step box sits along the bottom edge, or along
+   the top edge for a part in the lower half of the open menu */
+function dockFor(step, els) {
+    if (!isNarrow()) return null;
+    if (!step.sidebar) return "bottom";
+    const fr = frame.getBoundingClientRect();
+    const rects = els.map(el => el.getBoundingClientRect());
+    const mid = (Math.min(...rects.map(r => r.top)) + Math.max(...rects.map(r => r.bottom))) / 2 - fr.top;
+    return mid > frame.clientHeight / 2 ? "top" : "bottom";
+}
+
+/* the band of the frame the spotlight may use (never under a docked step box) */
+function spotBounds(dock, th, inSidebar) {
+    const H = frame.clientHeight;
+    const bounds = { top: (!inSidebar && isPhone()) ? 64 : 6, bottom: H - 6 };
+    if (dock === "bottom") bounds.bottom = H - th - 22;
+    if (dock === "top") bounds.top = tipMinTop() + th + 10;
+    return bounds;
+}
+
+/* where the targets are, in frame pixels, after scrolling the page by "delta" */
+function spotRect(els, delta, bounds) {
+    const fr = frame.getBoundingClientRect();
+    const rects = els.map(el => el.getBoundingClientRect());
+    const pad = 8;
+    const W = frame.clientWidth, H = frame.clientHeight;
+    const b = bounds || { top: 6, bottom: H - 6 };
+    let top = Math.min(...rects.map(r => r.top)) - fr.top - delta - pad;
+    let bottom = Math.max(...rects.map(r => r.bottom)) - fr.top - delta + pad;
+    const left = Math.max(Math.min(...rects.map(r => r.left)) - fr.left - pad, 6);
+    const right = Math.min(Math.max(...rects.map(r => r.right)) - fr.left + pad, W - 6);
+    top = Math.max(top, b.top);
+    bottom = Math.max(Math.min(bottom, b.bottom), top + 24);
+    return { top, left, width: right - left, height: bottom - top };
+}
+
+function pointFor(step, els, delta, r) {
+    const fr = frame.getBoundingClientRect();
+    const b = pointElOf(step, els).getBoundingClientRect();
+    const x = b.left - fr.left + Math.min(b.width / 2, 56);
+    const y = b.top - fr.top - delta + Math.min(b.height / 2, 26);
+    return { x: clamp(x, r.left + 6, r.left + r.width - 10), y: clamp(y, r.top + 6, r.top + r.height - 10) };
+}
+
+function moveSpot(r, radius = 18) {
+    spot.style.top = r.top + "px";
+    spot.style.left = r.left + "px";
+    spot.style.width = r.width + "px";
+    spot.style.height = r.height + "px";
+    spot.style.borderRadius = radius + "px";
+}
+
+function movePointer(p) {
+    pointer.style.transform = `translate(${p.x - 5}px, ${p.y - 3}px)`;
+}
+
+function tapPointer() {
+    pointer.classList.remove("tap");
+    void pointer.offsetWidth;
+    pointer.classList.add("tap");
+}
+
+function tipWidth() {
+    const W = frame.clientWidth;
+    return W < 600 ? W - 24 : Math.min(360, W - 24);
+}
+
+/* floating beside the spotlight when there is room; on phones,
+   or when nothing fits, it sits along the bottom (or top) edge */
+function placeTip(r, p, inSidebar, dock) {
+    const W = frame.clientWidth, H = frame.clientHeight, m = 12, gap = 18;
+    const narrow = W < 600;
+    let tw = tipWidth();
+    tip.style.width = tw + "px";
+    let th = tip.offsetHeight;
+    const minTop = tipMinTop();
+    let pos = dock ? { side: "dock", top: dock === "bottom" ? H - th - m : minTop, left: m } : null;
+
+    /* beside the spotlight the box may be a little narrower (down to 280px),
+       e.g. over the dimmed sidebar next to a wide page section */
+    const sideways = room => {
+        const w = Math.min(360, room);
+        if (w < 280) return false;
+        tw = w;
+        tip.style.width = tw + "px";
+        th = tip.offsetHeight;
+        return true;
+    };
+
+    if (!pos && !narrow) {
+        const order = inSidebar ? ["right", "bottom", "top", "left"] : ["bottom", "top", "right", "left"];
+        for (const side of order) {
+            if (side === "bottom" && r.top + r.height + gap + th <= H - m) {
+                pos = { side, top: r.top + r.height + gap, left: clamp(p.x - 44, m, W - tw - m) };
+            } else if (side === "top" && r.top - gap - th >= minTop) {
+                pos = { side, top: r.top - gap - th, left: clamp(p.x - 44, m, W - tw - m) };
+            } else if (side === "right" && sideways(W - m - (r.left + r.width + gap))) {
+                pos = { side, left: r.left + r.width + gap, top: clamp(p.y - 44, minTop, H - th - m) };
+            } else if (side === "left" && sideways(r.left - gap - m)) {
+                pos = { side, left: r.left - gap - tw, top: clamp(p.y - 44, minTop, H - th - m) };
+            }
+            if (pos) break;
+        }
+    }
+
+    if (!pos) {
+        tw = tipWidth();
+        tip.style.width = tw + "px";
+        th = tip.offsetHeight;
+        const lower = r.top + r.height / 2 > H / 2;
+        pos = { side: "dock", top: lower ? minTop : H - th - m, left: narrow ? m : W - tw - 20 };
+    }
+
+    tip.dataset.side = pos.side;
+    tip.style.top = pos.top + "px";
+    tip.style.left = pos.left + "px";
+
+    const caret = $("tourCaret");
+    if (pos.side === "bottom" || pos.side === "top") {
+        caret.style.left = clamp(p.x - pos.left - 8, 20, tw - 36) + "px";
+        caret.style.top = "";
+    } else if (pos.side === "right" || pos.side === "left") {
+        caret.style.top = clamp(p.y - pos.top - 8, 20, th - 36) + "px";
+        caret.style.left = pos.side === "left" ? "auto" : "";
+    }
+}
+
+/* how far to scroll the page so the target (and the step box) are in view */
+function scrollDelta(els, tipH, dock, ptEl) {
+    const fr = frame.getBoundingClientRect();
+    const rects = els.map(el => el.getBoundingClientRect());
+    const top = Math.min(...rects.map(r => r.top)) - fr.top;
+    const h = Math.max(...rects.map(r => r.bottom)) - fr.top - top;
+    const H = frame.clientHeight;
+    const minTop = isPhone() ? 80 : 24;
+    const room = (dock ? H - tipH - 36 : H - 24) - minTop;
+    let want;
+    if (dock) {
+        /* centred in the space above the step box; if it's too tall,
+           its top goes first, but the part the pointer taps stays in view */
+        want = h <= room ? minTop + (room - h) / 2 : minTop;
+        const tapBottom = ptEl.getBoundingClientRect().bottom - fr.top - top + 16;
+        if (h > room && tapBottom > room) want = minTop - (tapBottom - room);
+    } else {
+        const pair = h + 26 + tipH;
+        want = pair <= room ? minTop + (room - pair) / 2
+             : h <= room ? minTop + (room - h) / 2
+             : minTop;
+    }
+    const max = main.scrollHeight - main.clientHeight;
+    return Math.round(clamp(top - want, -main.scrollTop, max - main.scrollTop));
+}
+
+function scrollPage(delta, ms) {
+    return new Promise(resolve => {
+        const start = main.scrollTop;
+        if (Math.abs(delta) < 2 || !motion) {
+            main.scrollTop = start + delta;
+            resolve();
+            return;
+        }
+        state.tweening = true;
+        const t0 = performance.now();
+        let ended = false;
+        const end = () => {
+            if (ended) return;
+            ended = true;
+            main.scrollTop = start + delta;
+            state.tweening = false;
+            resolve();
+        };
+        const tick = now => {
+            if (ended) return;
+            const p = Math.min(1, (now - t0) / ms);
+            const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+            main.scrollTop = start + delta * e;
+            if (p < 1) requestAnimationFrame(tick);
+            else end();
+        };
+        requestAnimationFrame(tick);
+        /* in case the browser skips frames (e.g. a hidden tab) */
+        setTimeout(end, ms + 200);
+    });
+}
+
+function fillTip(step, i, n) {
+    $("tourCount").textContent = `Step ${i + 1} of ${n}`;
+    $("tourRole").textContent = `${cap(state.role)} tour`;
+    $("tourBar").style.width = ((i + 1) / n * 100) + "%";
+    $("tourProgress").setAttribute("aria-valuemax", String(n));
+    $("tourProgress").setAttribute("aria-valuenow", String(i + 1));
+    $("tourTitle").textContent = step.title;
+    $("tourText").textContent = typeof step.text === "function" ? step.text(state.role, isPhone()) : step.text;
+    $("tourPrev").disabled = i === 0;
+    $("tourNext").textContent = i === n - 1 ? "Finish" : "Next";
+    $("tourLive").textContent = `Step ${i + 1} of ${n}: ${step.title}`;
+}
+
+/* ======================================================
+   TOUR: GOING TO A STEP
+====================================================== */
+function startTour(i) {
+    openTour();
+    hideCards();
+    tour.classList.remove("show-card");
+    /* the spotlight and pointer start in the middle */
+    tour.classList.add("no-anim");
+    const W = frame.clientWidth, H = frame.clientHeight;
+    moveSpot({ top: H / 2 - 30, left: W / 2 - 30, width: 60, height: 60 }, 30);
+    movePointer({ x: W / 2, y: H / 2 });
+    void tour.offsetWidth;
+    tour.classList.remove("no-anim");
+    goTo(i);
+}
+
+/* from one page to another: the pointer taps the page in the menu */
+async function hopTo(key, run) {
+    if (isPhone() && !menuIsOpen()) {
+        setMenuOpen(true);
+        await wait(330);
+        if (run !== state.run) return false;
+    }
+    const link = menuEl.querySelector(`a[data-page="${key}"]`);
+    if (link) {
+        const r = spotRect([link], 0);
+        moveSpot(r, 22);
+        movePointer(pointFor({}, [link], 0, r));
+        await wait(620);
+        if (run !== state.run) return false;
+        tapPointer();
+        await wait(240);
+        if (run !== state.run) return false;
+    }
+    renderPage(key);
+    if (isPhone()) {
+        setMenuOpen(false);
+        await wait(330);
+    }
+    return run === state.run;
+}
+
+async function goTo(i) {
+    const list = steps();
+    if (i < 0 || i >= list.length) return;
+    const run = ++state.run;
+    const step = list[i];
+    state.step = i;
+
+    tip.classList.remove("visible");
+    tour.classList.remove("show-card");
+    tour.classList.add("show-spot");
+
+    if (step.page !== state.page) {
+        if (!(await hopTo(step.page, run))) return;
+    }
+
+    const inSidebar = !!step.sidebar;
+
+    if (isPhone() && inSidebar !== menuIsOpen()) {
+        setMenuOpen(inSidebar);
+        await wait(330);
+        if (run !== state.run) return;
+    }
+
+    const els = targetsOf(step);
+    if (!els.length) return;
+
+    fillTip(step, i, list.length);
+    tip.style.width = tipWidth() + "px";
+    const th = tip.offsetHeight;
+    const dock = dockFor(step, els);
+    const delta = inSidebar ? 0 : scrollDelta(els, th, dock, pointElOf(step, els));
+    const r = spotRect(els, delta, spotBounds(dock, th, inSidebar));
+    const p = pointFor(step, els, delta, r);
+
+    moveSpot(r);
+    movePointer(p);
+    await Promise.all([scrollPage(delta, 500), wait(560)]);
+    if (run !== state.run) return;
+
+    tapPointer();
+    layoutStep(false);
+    tip.classList.add("visible");
+    $("tourNext").focus({ preventScroll: true });
+}
+
+/* put the spotlight, pointer and step box back on the current step */
+function layoutStep(animate) {
+    const step = steps()[state.step];
+    if (!state.active || !step || !tour.classList.contains("show-spot")) return;
+    const els = targetsOf(step);
+    if (!els.length) return;
+    if (!animate) tour.classList.add("no-anim");
+    tip.style.width = tipWidth() + "px";
+    const th = tip.offsetHeight;
+    const dock = dockFor(step, els);
+    const r = spotRect(els, 0, spotBounds(dock, th, !!step.sidebar));
+    const p = pointFor(step, els, 0, r);
+    moveSpot(r);
+    movePointer(p);
+    placeTip(r, p, !!step.sidebar, dock);
+    if (!animate) {
+        void tour.offsetWidth;
+        tour.classList.remove("no-anim");
+    }
+}
+
+/* the mouse wheel still scrolls the page under the tour */
+$("tourBlocker").addEventListener("wheel", e => {
+    e.preventDefault();
+    main.scrollTop += e.deltaY;
+}, { passive: false });
+
+main.addEventListener("scroll", () => {
+    if (state.active && !state.tweening && tip.classList.contains("visible")) {
+        layoutStep(false);
+    }
+});
+
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+        if (state.active && state.step >= 0 && tour.classList.contains("show-spot")) goTo(state.step);
+        if (!isPhone()) setMenuOpen(false);
+    }, 150);
+});
+
+/* ======================================================
+   TOUR BUTTONS, SKIP CONFIRMATION, KEYBOARD
+====================================================== */
+$("tourNext").addEventListener("click", () =>
+    state.step >= steps().length - 1 ? finish() : goTo(state.step + 1)
+);
+$("tourPrev").addEventListener("click", () => goTo(state.step - 1));
+$("tourSkip").addEventListener("click", askSkip);
+$("tourWelcomeSkip").addEventListener("click", askSkip);
+$("tourWelcomeStart").addEventListener("click", () => startTour(0));
+$("tourRestart").addEventListener("click", () => startTour(0));
+$("tourHome").addEventListener("click", () => {
+    closeTour();
+    renderPage("dashboard");
+    setMenuOpen(false);
+});
+
+let dialogFocus = null;
+
+function askSkip() {
+    dialogFocus = document.activeElement;
+    dialog.hidden = false;
+    dialog.querySelector(".app-dialog-cancel").focus();
+}
+
+function closeDialog(skip, silent) {
+    if (dialog.hidden) return;
+    dialog.hidden = true;
+    if (silent) return;
+    if (skip) {
+        state.done[state.role] = true;
+        updateProto();
+        closeTour();
+        if (isPhone()) setMenuOpen(false);
+        toast("Tour skipped. You can start it again from your Profile page.", "info");
+    } else if (dialogFocus && dialogFocus.focus) {
+        dialogFocus.focus({ preventScroll: true });
+    }
+}
+
+dialog.addEventListener("click", e => {
+    const button = e.target.closest("[data-answer]");
+    if (button) closeDialog(button.dataset.answer === "yes");
+    else if (e.target === dialog) closeDialog(false);
+});
+
+function trapTab(e, box) {
+    const buttons = [...box.querySelectorAll("button")].filter(b => !b.disabled && b.offsetParent !== null);
+    if (!buttons.length) return;
+    const i = buttons.indexOf(document.activeElement);
+    e.preventDefault();
+    buttons[e.shiftKey ? (i <= 0 ? buttons.length - 1 : i - 1) : (i + 1) % buttons.length].focus();
+}
+
+document.addEventListener("keydown", e => {
+    if (!dialog.hidden) {
+        if (e.key === "Escape") {
+            e.preventDefault();
+            closeDialog(false);
+        } else if (e.key === "Tab") {
+            trapTab(e, dialog);
+        }
+        return;
+    }
+    if (!state.active) {
+        if (e.key === "Escape" && menuIsOpen()) setMenuOpen(false);
+        return;
+    }
+    if (document.activeElement && document.activeElement.closest(".proto-bar")) return;
+    const box = !welcome.hidden ? welcome : !done.hidden ? done : tip;
+    if (e.key === "Escape") {
+        e.preventDefault();
+        if (done.hidden) askSkip();
+    } else if (e.key === "Tab") {
+        trapTab(e, box);
+    } else if (box === tip && tip.classList.contains("visible")) {
+        if (e.key === "ArrowRight") $("tourNext").click();
+        if (e.key === "ArrowLeft" && !$("tourPrev").disabled) $("tourPrev").click();
+    }
+});
+
+/* ======================================================
+   START: the driver has just signed in for the first time
+====================================================== */
+signIn("driver");
+
+})();
+</script>
+</body>
+</html>

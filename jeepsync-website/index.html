@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JeepSync</title>
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0038A8">
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <!-- where the app opens from the home screen or the bare web address:
+         the page that was open last (saved by js/pwa.js), if it still fits;
+         otherwise signed in -> Dashboard, not signed in -> Welcome -->
+    <script>
+        (function () {
+
+            /* the pages of a signed-in account (or a guest) */
+            const appPages = [
+                "dashboard.html", "fare-calculator.html", "trip-viewer.html",
+                "expense-viewer.html", "report-viewer.html", "profile.html", "about.html"
+            ];
+
+            /* the pages before signing in */
+            const startPages = ["welcome.html", "login.html", "register.html", "privacy.html"];
+
+            let last = "";
+            let signedIn = false;
+
+            try {
+                last = localStorage.getItem("jeepsync:lastPage") || "";
+                signedIn = !!localStorage.getItem("username");
+            } catch (error) {
+                /* storage blocked: the usual start page */
+            }
+
+            const pages = signedIn ? appPages : startPages;
+
+            location.replace(
+                pages.includes(last) ? last : (signedIn ? "dashboard.html" : "welcome.html")
+            );
+        })();
+    </script>
+
+    <noscript>
+        <meta http-equiv="refresh" content="0; url=welcome.html">
+    </noscript>
+
+</head>
+
+<body>
+
+    <p>
+        Opening JeepSync&hellip;
+        <a href="welcome.html">Continue</a>
+    </p>
+
+</body>
+
+</html>

@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Trip Viewer | JeepSync</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <!-- installable app + works offline (manifest.webmanifest, sw.js) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0038A8">
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script src="js/pwa.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-top">
+        <div class="sidebar-logo">
+            <img class="sidebar-logo-img" src="icons/icon-192.png" alt="" width="34" height="34">
+            <span>JeepSync</span>
+        </div>
+    </div>
+
+    <!-- Menu items are filled in by setupSidebar() (js/app.js) based on the user's role -->
+    <ul class="sidebar-menu" id="sidebarMenu"></ul>
+
+    <div class="sidebar-footer">
+
+        <div class="sidebar-user">
+
+            <div class="sidebar-avatar"></div>
+
+            <div class="sidebar-user-info">
+                <div id="displayUsername">User</div>
+                <small id="displayRole">Guest</small>
+            </div>
+
+        </div>
+
+        <button class="logout-btn"
+                onclick="logoutUser()">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+    <!-- every box below shares the same width and left/right edges -->
+
+    <div class="page-container">
+
+        <header class="page-header">
+
+            <h1>
+                Passenger Trip Records
+            </h1>
+
+            <p>
+                Track passenger trips and collections.
+            </p>
+
+        </header>
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Total Passengers
+                </h3>
+
+                <h2 id="totalPassengers">
+                    0
+                </h2>
+
+                <p class="card-note">
+                    Recorded trips
+                </p>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Total Collection
+                </h3>
+
+                <h2 id="totalCollection">
+                    ₱0.00
+                </h2>
+
+                <p class="card-note">
+                    Fares collected
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- RECORD A TRIP -->
+
+        <section class="form-section">
+
+            <h2>
+                Record Passenger Trip
+            </h2>
+
+            <div class="trip-form-grid">
+
+                <div class="form-group">
+
+                    <label for="origin">
+                        Current Location
+                    </label>
+
+                    <select id="origin">
+                        <option value="" disabled selected>Select Current Location</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="destination">
+                        Destination
+                    </label>
+
+                    <select id="destination">
+                        <option value="" disabled selected>Select Destination</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="passengerType">
+                        Passenger Type
+                    </label>
+
+                    <select id="passengerType">
+                        <option value="" disabled selected>Select Passenger Type</option>
+                        <option>Regular</option>
+                        <option>Student</option>
+                        <option>Senior Citizen</option>
+                        <option>PWD</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="fare-preview">
+
+                <div>
+
+                    <span class="fare-preview-label">
+                        Fare for this trip
+                    </span>
+
+                    <small id="fareDetail">
+                        Select a location, destination and passenger type.
+                    </small>
+
+                </div>
+
+                <strong id="fareAmount">
+                    ₱0.00
+                </strong>
+
+            </div>
+
+            <button
+                type="button"
+                id="recordBtn"
+                class="calculate-btn">
+
+                Record Trip
+
+            </button>
+
+            <p class="form-message"
+               id="tripMessage"
+               role="status">
+            </p>
+
+        </section>
+
+        <!-- TRIP RECORDS -->
+
+        <section class="form-section">
+
+            <h2>
+                Trip Records
+            </h2>
+
+            <div class="filter-row">
+
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Search location or destination">
+
+                <select id="filterType"
+                        aria-label="Passenger type">
+                    <option value="">All passenger types</option>
+                    <option>Regular</option>
+                    <option>Student</option>
+                    <option>Senior Citizen</option>
+                    <option>PWD</option>
+                </select>
+
+                <!-- the records start in fare matrix order (From, then To), not A–Z -->
+                <select id="sortBy"
+                        aria-label="Sort by">
+                    <option value="fromMatrix" selected>From (matrix order)</option>
+                    <option value="toMatrix">To (matrix order)</option>
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="fareHigh">Fare: high to low</option>
+                    <option value="fareLow">Fare: low to high</option>
+                </select>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table id="tripTable"
+                       class="equal-columns card-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Passenger Type</th>
+                            <th>Fare</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+
+                <span class="muted"
+                      id="countLabel">
+                </span>
+
+                <button
+                    type="button"
+                    class="delete-btn"
+                    id="clearBtn">
+
+                    Clear all trips
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<!-- EDIT TRIP (opened by a row's Edit button) -->
+
+<div class="app-dialog-overlay app-modal"
+     id="tripModal"
+     hidden>
+
+    <form class="app-dialog app-form-dialog"
+          id="tripEditForm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="tripModalTitle"
+          novalidate>
+
+        <h2 id="tripModalTitle">
+            Edit Trip
+        </h2>
+
+        <div class="form-group">
+
+            <label for="editOrigin">
+                Current Location
+            </label>
+
+            <select id="editOrigin"></select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="editDestination">
+                Destination
+            </label>
+
+            <select id="editDestination"></select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="editPassengerType">
+                Passenger Type
+            </label>
+
+            <select id="editPassengerType">
+                <option>Regular</option>
+                <option>Student</option>
+                <option>Senior Citizen</option>
+                <option>PWD</option>
+            </select>
+
+        </div>
+
+        <div class="fare-preview">
+
+            <div>
+
+                <span class="fare-preview-label">
+                    New fare
+                </span>
+
+                <small id="editFareDetail"></small>
+
+            </div>
+
+            <strong id="editFareAmount">
+                ₱0.00
+            </strong>
+
+        </div>
+
+        <p class="form-message"
+           id="editTripMessage"
+           role="status">
+        </p>
+
+        <div class="app-dialog-actions">
+
+            <button type="button"
+                    class="app-dialog-cancel"
+                    data-close-modal>
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="app-dialog-confirm">
+                Save Changes
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- shared app: sidebar, page access, trip storage, fare matrix -->
+<script src="js/app.js"></script>
+
+<script>
+
+/* the From / To choices, in fare matrix order (same list as the Fare Calculator, js/app.js) */
+const TRIP_STOPS = STOP_CHOICES;
+
+const $ = (id) => document.getElementById(id);
+
+/* An amount in pesos */
+function peso(value) {
+    return "₱" + Number(value).toFixed(2);
+}
+
+/* Makes text safe to put in the page */
+function escapeText(text) {
+
+    const div = document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+}
+
+/* Fills a stop drop-down (keeps the stop already chosen) */
+function fillStops(select, placeholder, skip) {
+
+    const current = select.value;
+
+    select.innerHTML =
+        `<option value="" disabled selected>${placeholder}</option>`;
+
+    TRIP_STOPS.forEach(stop => {
+
+        if (stop === skip) {
+            return;
+        }
+
+        const option = document.createElement("option");
+
+        option.value = stop;
+        option.textContent = stop;
+
+        select.appendChild(option);
+    });
+
+    /* keep the chosen destination if it is still valid */
+    if (current && current !== skip) {
+        select.value = current;
+    }
+}
+
+/* Shows a message under the form */
+function showMessage(text, type, id = "tripMessage") {
+
+    const message = $(id);
+
+    message.textContent = text;
+
+    message.className = "form-message " + (type || "");
+}
+
+/* the Record form and the Edit form use the same fields */
+const RECORD_FIELDS = {
+    origin: "origin",
+    destination: "destination",
+    type: "passengerType",
+    amount: "fareAmount",
+    detail: "fareDetail"
+};
+
+const EDIT_FIELDS = {
+    origin: "editOrigin",
+    destination: "editDestination",
+    type: "editPassengerType",
+    amount: "editFareAmount",
+    detail: "editFareDetail"
+};
+
+/* ==================================
+   FARE PREVIEW
+================================== */
+
+function getSelectedTrip(fields = RECORD_FIELDS) {
+
+    const origin = $(fields.origin).value;
+    const destination = $(fields.destination).value;
+    const passengerType = $(fields.type).value;
+
+    const result =
+        origin && destination && passengerType
+        ? calculateTripFare(origin, destination, passengerType)
+        : null;
+
+    return { origin, destination, passengerType, result };
+}
+
+/* Shows the fare before recording */
+function updatePreview(fields = RECORD_FIELDS) {
+
+    const trip = getSelectedTrip(fields);
+
+    if (!trip.result) {
+
+        $(fields.amount).textContent = peso(0);
+
+        $(fields.detail).textContent =
+            !trip.origin ? "Select a location, destination and passenger type." :
+            !trip.destination ? "Select a destination." :
+            "Select a passenger type.";
+
+        return;
+    }
+
+    const km =
+        getTripDistance(trip.origin, trip.destination);
+
+    $(fields.amount).textContent = peso(trip.result.fare);
+
+    $(fields.detail).textContent =
+        `${trip.origin} → ${trip.destination} · ${km} km · ` +
+        (trip.passengerType === "Regular" ? "Regular fare" : "Discounted fare");
+}
+
+/* a trip can't end where it starts */
+function watchTripFields(fields) {
+
+    $(fields.origin).addEventListener("change", () => {
+
+        fillStops($(fields.destination), "Select Destination", $(fields.origin).value);
+
+        updatePreview(fields);
+    });
+
+    $(fields.destination).addEventListener("change", () => updatePreview(fields));
+
+    $(fields.type).addEventListener("change", () => updatePreview(fields));
+}
+
+/* ==================================
+   RECORD TRIP
+================================== */
+
+function addTripRecord() {
+
+    const trip = getSelectedTrip();
+
+    if (!trip.origin || !trip.destination || !trip.passengerType) {
+
+        showMessage("Please complete all fields.", "error");
+
+        return;
+    }
+
+    if (!trip.result) {
+
+        showMessage("No fare found for this route.", "error");
+
+        return;
+    }
+
+    addTrip({
+        origin: trip.origin,
+        destination: trip.destination,
+        passengerType: trip.passengerType,
+        fare: trip.result.fare,
+        regularFare: trip.result.regular
+    });
+
+    updateTable();
+
+    /* reset the form for the next passenger */
+    $("origin").selectedIndex = 0;
+
+    fillStops($("destination"), "Select Destination");
+
+    $("passengerType").selectedIndex = 0;
+
+    updatePreview();
+
+    showMessage(
+        `Trip recorded: ${trip.origin} → ${trip.destination}, ` +
+        `${trip.passengerType}, ${peso(trip.result.fare)}.`,
+        "success"
+    );
+}
+
+/* ==================================
+   TRIP TABLE
+================================== */
+
+/* a stop's place in the fare matrix (Sabang first, Tanauan last);
+   a stop that isn't in the matrix goes after all of them */
+function stopOrder(stop) {
+
+    const place = TRIP_STOPS.indexOf(stop);
+
+    return place === -1 ? TRIP_STOPS.length : place;
+}
+
+/* passenger types in the same order as the form's list */
+const PASSENGER_ORDER = ["Regular", "Student", "Senior Citizen", "PWD"];
+
+/* a passenger type's place in that list (unknown ones last) */
+function passengerOrder(type) {
+
+    const place = PASSENGER_ORDER.indexOf(type);
+
+    return place === -1 ? PASSENGER_ORDER.length : place;
+}
+
+/* trips are saved in the order they were recorded,
+   so the list position tells newest from oldest */
+const TRIP_SORTS = {
+
+    /* the first choice: From in matrix order, then To, then passenger type */
+    fromMatrix: (a, b) =>
+        stopOrder(a.trip.origin) - stopOrder(b.trip.origin) ||
+        stopOrder(a.trip.destination) - stopOrder(b.trip.destination) ||
+        passengerOrder(a.trip.passengerType) - passengerOrder(b.trip.passengerType) ||
+        a.index - b.index,
+
+    newest: (a, b) => b.index - a.index,
+
+    oldest: (a, b) => a.index - b.index,
+
+    fareHigh: (a, b) =>
+        (Number(b.trip.fare) || 0) - (Number(a.trip.fare) || 0) || b.index - a.index,
+
+    fareLow: (a, b) =>
+        (Number(a.trip.fare) || 0) - (Number(b.trip.fare) || 0) || b.index - a.index,
+
+    /* To in matrix order, then From */
+    toMatrix: (a, b) =>
+        stopOrder(a.trip.destination) - stopOrder(b.trip.destination) ||
+        stopOrder(a.trip.origin) - stopOrder(b.trip.origin) ||
+        a.index - b.index
+};
+
+/* Redraws the trip table with the search, filter and sort */
+function updateTable() {
+
+    const trips = getTrips();
+
+    const search = $("search").value.trim().toLowerCase();
+    const type = $("filterType").value;
+    const sort = TRIP_SORTS[$("sortBy").value] || TRIP_SORTS.fromMatrix;
+
+    const tbody = document.querySelector("#tripTable tbody");
+
+    let totalFare = 0;
+
+    trips.forEach(trip => {
+        totalFare += Number(trip.fare) || 0;
+    });
+
+    /* "#" stays the trip's record number in any sort order */
+    const shown =
+        trips
+            .map((trip, index) => ({ trip, index }))
+            .filter(({ trip }) =>
+                (!type || trip.passengerType === type) &&
+                (
+                    !search ||
+                    String(trip.origin || "").toLowerCase().includes(search) ||
+                    String(trip.destination || "").toLowerCase().includes(search)
+                )
+            )
+            .sort(sort);
+
+    if (shown.length === 0) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-row">
+                    ${trips.length === 0 ? "No trips recorded yet." : "No trips match your search."}
+                </td>
+            </tr>
+        `;
+
+    } else {
+
+        tbody.innerHTML =
+            shown.map(({ trip, index }) => `
+                <tr>
+                    <td data-label="Trip #">${index + 1}</td>
+                    <td data-label="From">${escapeText(trip.origin || "-")}</td>
+                    <td data-label="To">${escapeText(trip.destination || "-")}</td>
+                    <td data-label="Passenger Type">
+                        <span class="badge ${trip.passengerType === "Regular" ? "" : "disc"}">
+                            ${escapeText(trip.passengerType || "-")}
+                        </span>
+                    </td>
+                    <td data-label="Fare">${peso(trip.fare)}</td>
+                    <td class="action-cell">
+                        <div class="row-actions">
+                            <button type="button"
+                                    class="edit-btn"
+                                    data-edit="${escapeText(trip.id)}"
+                                    aria-label="Edit trip ${index + 1}">
+                                Edit
+                            </button>
+                            <button type="button"
+                                    class="delete-btn"
+                                    data-delete="${escapeText(trip.id)}"
+                                    aria-label="Delete trip ${index + 1}">
+                                Delete
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join("");
+    }
+
+    $("totalPassengers").textContent = trips.length;
+
+    $("totalCollection").textContent = peso(totalFare);
+
+    $("countLabel").textContent =
+        shown.length === trips.length
+        ? `Total ${trips.length} trip${trips.length === 1 ? "" : "s"}`
+        : `Showing ${shown.length} of ${trips.length} trips`;
+
+    $("clearBtn").disabled = trips.length === 0;
+}
+
+/* ==================================
+   EDIT AND DELETE
+================================== */
+
+let editingTripId = null;
+
+/* The trip with this id */
+function findTrip(id) {
+
+    return getTrips().find(trip => trip.id === id);
+}
+
+/* Short text for a trip, e.g. From → To */
+function tripLabel(trip) {
+
+    return `${trip.origin} → ${trip.destination} ` +
+        `(${trip.passengerType}, ${peso(trip.fare)})`;
+}
+
+/* Opens the Edit Trip pop-up */
+function openTripEditor(id) {
+
+    const trip = findTrip(id);
+
+    if (!trip) {
+        updateTable();
+        return;
+    }
+
+    editingTripId = id;
+
+    fillStops($("editOrigin"), "Select Current Location");
+    $("editOrigin").value = trip.origin;
+
+    fillStops($("editDestination"), "Select Destination", trip.origin);
+    $("editDestination").value = trip.destination;
+
+    $("editPassengerType").value = trip.passengerType;
+
+    showMessage("", "", "editTripMessage");
+
+    updatePreview(EDIT_FIELDS);
+
+    openModal("tripModal");
+}
+
+/* Saves the edited trip */
+function saveTripEdit(event) {
+
+    event.preventDefault();
+
+    const trip = getSelectedTrip(EDIT_FIELDS);
+
+    if (!trip.origin || !trip.destination || !trip.passengerType) {
+
+        showMessage("Please complete all fields.", "error", "editTripMessage");
+
+        return;
+    }
+
+    if (!trip.result) {
+
+        showMessage("No fare found for this route.", "error", "editTripMessage");
+
+        return;
+    }
+
+    const saved =
+        updateTrip(editingTripId, {
+            origin: trip.origin,
+            destination: trip.destination,
+            passengerType: trip.passengerType,
+            fare: trip.result.fare,
+            regularFare: trip.result.regular
+        });
+
+    closeModal("tripModal");
+
+    updateTable();
+
+    showToast(saved ? "Trip updated." : "That trip no longer exists.", saved ? "success" : "error");
+}
+
+/* Asks, then deletes the trip */
+async function removeTrip(id) {
+
+    const trip = findTrip(id);
+
+    if (!trip) {
+        updateTable();
+        return;
+    }
+
+    const confirmed =
+        await confirmDialog({
+            title: "Delete trip?",
+            message: `Delete the trip ${tripLabel(trip)}? This cannot be undone.`,
+            confirmLabel: "Delete Trip",
+            danger: true
+        });
+
+    if (!confirmed) {
+        return;
+    }
+
+    deleteTrip(id);
+
+    updateTable();
+
+    showToast("Trip deleted.");
+}
+
+/* ==================================
+   EVENTS
+================================== */
+
+watchTripFields(RECORD_FIELDS);
+
+watchTripFields(EDIT_FIELDS);
+
+$("recordBtn").addEventListener("click", addTripRecord);
+
+$("tripEditForm").addEventListener("submit", saveTripEdit);
+
+$("search").addEventListener("input", updateTable);
+
+$("filterType").addEventListener("change", updateTable);
+
+$("sortBy").addEventListener("change", updateTable);
+
+document
+    .querySelector("#tripTable tbody")
+    .addEventListener("click", event => {
+
+        const edit = event.target.closest("button[data-edit]");
+        const remove = event.target.closest("button[data-delete]");
+
+        if (edit) {
+            openTripEditor(edit.dataset.edit);
+        } else if (remove) {
+            removeTrip(remove.dataset.delete);
+        }
+    });
+
+$("clearBtn").addEventListener("click", async () => {
+
+    const count = getTrips().length;
+
+    const confirmed =
+        await confirmDialog({
+            title: "Clear all trips?",
+            message:
+                `This deletes all ${count} trip record${count === 1 ? "" : "s"} ` +
+                "and resets the totals. This cannot be undone.",
+            confirmLabel: "Clear All Trips",
+            danger: true
+        });
+
+    if (!confirmed) {
+        return;
+    }
+
+    saveTrips([]);
+
+    updateTable();
+
+    showMessage("", "");
+
+    showToast("All trip records cleared.");
+});
+
+/* ==================================
+   START
+================================== */
+
+/* trips saved before ids existed get one now */
+(function () {
+
+    const trips = getTrips();
+
+    if (giveRecordsIds(trips)) {
+        saveTrips(trips);
+    }
+})();
+
+fillStops($("origin"), "Select Current Location");
+
+fillStops($("destination"), "Select Destination");
+
+updatePreview();
+
+updateTable();
+
+</script>
+
+<!-- app tour: opens after the first sign-in; About -> Start the tour again -->
+<script src="js/tutorial.js"></script>
+
+</body>
+</html>

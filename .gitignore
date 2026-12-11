@@ -1,0 +1,12 @@
+# Excluded workspace folders and archives
+PUJ - Copy/
+not-for-submission/
+JeepSync.zip
+
+# IDE and tool configs
+.claude/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
