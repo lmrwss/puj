@@ -1,0 +1,5 @@
+{
+  "summary":  "Part F Database and Data Persistence guide covering SQLite schema, Table enum SQL generation, JDBC PreparedStatement binding, auto-migration, fallback TextFileStore, transactional import, and limitations",
+  "updatedAt":  "2026-12-13T12:49:10.874362100Z",
+  "userFacing":  true
+}

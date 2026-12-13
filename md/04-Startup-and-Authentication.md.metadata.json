@@ -1,0 +1,5 @@
+{
+  "summary":  "Part D Startup and Authentication guide tracing the 10-step boot-to-dashboard flow, registration validation, Damerau-Levenshtein email typo checks, Supabase OTP threading, guest sessions, and password hashing",
+  "updatedAt":  "2026-12-13T12:45:43.725436300Z",
+  "userFacing":  true
+}

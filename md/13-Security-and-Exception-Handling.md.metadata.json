@@ -1,0 +1,5 @@
+{
+  "summary":  "Part M Security and Exception Handling guide evaluating SHA-256 hashing limitations honestly, PreparedStatement SQLi defense, input validation, custom exception hierarchy, data integrity rollbacks, and categorized security matrix",
+  "updatedAt":  "2026-12-13T12:52:02.915016600Z",
+  "userFacing":  true
+}

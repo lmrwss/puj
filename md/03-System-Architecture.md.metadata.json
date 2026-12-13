@@ -1,0 +1,5 @@
+{
+  "summary":  "Part C System Architecture guide explaining JeepSync's 3-layer + cross-cutting package structure, component responsibilities, dependency rules, and architectural diagrams",
+  "updatedAt":  "2026-12-13T12:45:43.584571100Z",
+  "userFacing":  true
+}

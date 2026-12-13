@@ -1,0 +1,5 @@
+{
+  "summary":  "Part J Expense Management guide covering Expense model, reference generation, legacy category handling, ExpenseManager validation, daily vs total expenses, CSV export, and end-to-end trace",
+  "updatedAt":  "2026-12-13T12:52:02.226562700Z",
+  "userFacing":  true
+}

@@ -1,0 +1,5 @@
+{
+  "summary":  "Part I Trip Management guide covering TripRecord IDs, RecordManager generic persistence and rollback, TripManager CRUD, linear search, matrix-order Comparator sorting, and full UI-to-SQLite trace",
+  "updatedAt":  "2026-12-13T12:49:11.299431Z",
+  "userFacing":  true
+}
