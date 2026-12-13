@@ -1,0 +1,5 @@
+{
+  "summary":  "Execution flow and ER/class diagram of JeepSync data persistence across RecordManager, Storable, Table, DatabaseStore (SQLite JDBC), and TextFileStore",
+  "updatedAt":  "2026-12-13T12:43:00.292378400Z",
+  "userFacing":  true
+}
