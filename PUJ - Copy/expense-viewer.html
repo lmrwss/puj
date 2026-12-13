@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Expense Viewer | JeepSync
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <!-- installable app + works offline (manifest.webmanifest, sw.js) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0038A8">
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script src="js/pwa.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-top">
+        <div class="sidebar-logo">
+            <img class="sidebar-logo-img" src="icons/icon-192.png" alt="" width="34" height="34">
+            <span>JeepSync</span>
+        </div>
+    </div>
+
+    <!-- Menu items are filled in by setupSidebar() (js/app.js) based on the user's role -->
+    <ul class="sidebar-menu" id="sidebarMenu"></ul>
+
+    <div class="sidebar-footer">
+
+        <div class="sidebar-user">
+
+            <div class="sidebar-avatar"></div>
+
+            <div class="sidebar-user-info">
+                <div id="displayUsername">User</div>
+                <small id="displayRole">Guest</small>
+            </div>
+
+        </div>
+
+        <button class="logout-btn"
+                onclick="logoutUser()">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+    <!-- every box below shares the same width and left/right edges -->
+
+    <div class="page-container">
+
+        <header class="page-header">
+
+            <h1>
+                Expense Viewer
+            </h1>
+
+            <p>
+                View your daily operational expenses
+                and monitor spending.
+            </p>
+
+            <small id="currentDate"></small>
+
+        </header>
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Total Expenses
+                </h3>
+
+                <h2 id="totalExpenses">
+                    ₱0.00
+                </h2>
+
+                <p class="card-note"
+                   id="expenseToday">
+                    Today ₱0.00
+                </p>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Total Transactions
+                </h3>
+
+                <h2 id="expenseCount">
+                    0
+                </h2>
+
+                <p class="card-note">
+                    Recorded expense entries
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- EXPENSE RECORDS -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Expense Records
+                    </h2>
+
+                    <p>
+                        Daily fuel, maintenance,
+                        and other operating expenses.
+                    </p>
+
+                </div>
+
+                <div class="action-buttons">
+
+                    <button type="button"
+                            class="yellow-btn"
+                            id="addExpenseBtn">
+                        + Add Expense
+                    </button>
+
+                    <button type="button"
+                            class="blue-btn"
+                            id="exportBtn">
+                        Export CSV
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="filter-row">
+
+                <input
+                    type="search"
+                    id="searchExpense"
+                    placeholder="Search description or reference no.">
+
+                <select id="sortBy"
+                        aria-label="Sort by">
+                    <option value="newest">Newest first</option>
+                    <option value="amountHigh">Amount: high to low</option>
+                    <option value="amountLow">Amount: low to high</option>
+                    <option value="description">Description A–Z</option>
+                </select>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table id="expenseTable"
+                       class="equal-columns card-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Payment</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+
+                <span class="muted"
+                      id="countLabel">
+                </span>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<!-- ADD / EDIT EXPENSE -->
+
+<div class="app-dialog-overlay app-modal"
+     id="expenseModal"
+     hidden>
+
+    <form class="app-dialog app-form-dialog"
+          id="expenseForm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="expenseModalTitle"
+          novalidate>
+
+        <h2 id="expenseModalTitle">
+            Add New Expense
+        </h2>
+
+        <div class="form-group">
+
+            <label for="expenseDate">
+                Date
+            </label>
+
+            <input
+                type="text"
+                id="expenseDate"
+                readonly>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="expenseDescription">
+                Expense Description
+            </label>
+
+            <input
+                type="text"
+                id="expenseDescription"
+                maxlength="80"
+                placeholder="e.g. Diesel refueling">
+
+            <small
+                id="expenseDescriptionError"
+                class="field-error">
+            </small>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="paymentMethod">
+                Payment Method
+            </label>
+
+            <select id="paymentMethod"></select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="expenseAmount">
+                Amount (PHP)
+            </label>
+
+            <input
+                type="text"
+                id="expenseAmount"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="0.00">
+
+            <small
+                id="expenseAmountError"
+                class="field-error">
+            </small>
+
+        </div>
+
+        <div class="app-dialog-actions">
+
+            <button type="button"
+                    class="app-dialog-cancel"
+                    data-close-modal>
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="app-dialog-confirm"
+                    id="saveExpenseBtn">
+                Save Expense
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- shared app: sidebar, page access, expense storage -->
+<script src="js/app.js"></script>
+
+<script>
+
+const $ = (id) => document.getElementById(id);
+
+/* An amount in pesos */
+function peso(value) {
+    return "₱" + (Number(value) || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+/* Makes text safe to put in the page */
+function escapeText(text) {
+
+    const div = document.createElement("div");
+
+    div.textContent = text == null ? "" : text;
+
+    return div.innerHTML;
+}
+
+/* A date written out, e.g. November 20, 2026 */
+function longDate(date) {
+
+    return date.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
+}
+
+/* Fills a drop-down with these values */
+function fillOptions(select, values, firstOption) {
+
+    select.innerHTML =
+        (firstOption ? `<option value="">${firstOption}</option>` : "") +
+        values.map(value => `<option>${value}</option>`).join("");
+}
+
+/* ==================================
+   ADD AND EDIT FORM
+================================== */
+
+/* null = adding a new expense, otherwise the id being edited */
+let editingExpenseId = null;
+
+/* Shows an error under a field */
+function setFieldError(fieldId, message) {
+
+    $(fieldId + "Error").textContent = message;
+
+    $(fieldId).classList.toggle("input-error", !!message);
+}
+
+/* Opens the expense form (empty to add, filled in to edit) */
+function openExpenseForm(id) {
+
+    const expense =
+        id ? getExpenses().find(item => item.id === id) : null;
+
+    if (id && !expense) {
+        updateExpenseTable();
+        return;
+    }
+
+    editingExpenseId = expense ? expense.id : null;
+
+    $("expenseModalTitle").textContent =
+        expense ? "Edit Expense" : "Add New Expense";
+
+    $("saveExpenseBtn").textContent =
+        expense ? "Save Changes" : "Save Expense";
+
+    $("expenseDate").value =
+        expense ? expense.date : longDate(new Date());
+
+    $("expenseDescription").value =
+        expense ? expense.description : "";
+
+    $("paymentMethod").value =
+        expense && PAYMENT_METHODS.includes(expense.paymentMethod)
+        ? expense.paymentMethod
+        : PAYMENT_METHODS[0];
+
+    $("expenseAmount").value =
+        expense ? Number(expense.amount).toFixed(2) : "";
+
+    setFieldError("expenseDescription", "");
+    setFieldError("expenseAmount", "");
+
+    openModal("expenseModal");
+}
+
+/* "250", "250.5", "1,250.50" -> number; anything else -> an error message */
+function readAmount(text) {
+
+    const value = text.trim().replace(/,/g, "");
+
+    if (value === "") {
+        return { error: "Amount is required." };
+    }
+
+    if (!/^\d+(\.\d{1,2})?$/.test(value)) {
+        return { error: "Invalid amount. Use numbers only, e.g. 250.50." };
+    }
+
+    const amount = parseFloat(value);
+
+    if (amount <= 0) {
+        return { error: "Amount must be greater than zero." };
+    }
+
+    return { amount };
+}
+
+/* Checks and saves the expense form */
+function saveExpenseForm(event) {
+
+    event.preventDefault();
+
+    const description = $("expenseDescription").value.trim();
+    const amount = readAmount($("expenseAmount").value);
+
+    setFieldError("expenseDescription",
+        description ? "" : "Expense description is required.");
+
+    setFieldError("expenseAmount", amount.error || "");
+
+    if (!description || amount.error) {
+
+        (description ? $("expenseAmount") : $("expenseDescription")).focus();
+
+        return;
+    }
+
+    const details = {
+        description,
+        paymentMethod: $("paymentMethod").value,
+        amount: amount.amount
+    };
+
+    let message;
+
+    if (editingExpenseId) {
+
+        message =
+            updateExpense(editingExpenseId, details)
+            ? "Expense updated."
+            : "That expense no longer exists.";
+
+    } else {
+
+        const saved =
+            addExpense({ date: $("expenseDate").value, ...details });
+
+        message = `Expense ${saved.referenceNo} recorded: ${peso(saved.amount)}.`;
+    }
+
+    closeModal("expenseModal");
+
+    updateExpenseTable();
+
+    showToast(message);
+}
+
+/* ==================================
+   DELETE
+================================== */
+
+async function removeExpense(id) {
+
+    const expense =
+        getExpenses().find(item => item.id === id);
+
+    if (!expense) {
+        updateExpenseTable();
+        return;
+    }
+
+    const confirmed =
+        await confirmDialog({
+            title: "Delete expense?",
+            message:
+                `Delete ${expense.referenceNo} "${expense.description}" ` +
+                `(${peso(expense.amount)})? This cannot be undone.`,
+            confirmLabel: "Delete Expense",
+            danger: true
+        });
+
+    if (!confirmed) {
+        return;
+    }
+
+    deleteExpense(id);
+
+    updateExpenseTable();
+
+    showToast("Expense deleted.");
+}
+
+/* ==================================
+   EXPENSE TABLE
+================================== */
+
+const byText = (a, b) =>
+    String(a || "").localeCompare(String(b || ""), undefined, { sensitivity: "base" });
+
+/* expenses are saved in the order they were recorded,
+   so the list position tells newest from oldest */
+const EXPENSE_SORTS = {
+
+    newest: (a, b) => b.index - a.index,
+
+    amountHigh: (a, b) =>
+        (Number(b.expense.amount) || 0) - (Number(a.expense.amount) || 0) || b.index - a.index,
+
+    amountLow: (a, b) =>
+        (Number(a.expense.amount) || 0) - (Number(b.expense.amount) || 0) || b.index - a.index,
+
+    description: (a, b) =>
+        byText(a.expense.description, b.expense.description) || b.index - a.index
+};
+
+/* Redraws the expense table */
+function updateExpenseTable() {
+
+    const expenses = getExpenses();
+
+    const search = $("searchExpense").value.trim().toLowerCase();
+    const sort = EXPENSE_SORTS[$("sortBy").value] || EXPENSE_SORTS.newest;
+
+    const tbody = document.querySelector("#expenseTable tbody");
+
+    /* the cards count every expense, not only the ones shown */
+    const todayText = longDate(new Date());
+
+    let total = 0;
+    let today = 0;
+
+    expenses.forEach(expense => {
+
+        const amount = Number(expense.amount) || 0;
+
+        total += amount;
+
+        if (expense.date === todayText) {
+            today += amount;
+        }
+    });
+
+    const shown =
+        expenses
+            .map((expense, index) => ({ expense, index }))
+            .filter(({ expense }) =>
+                !search ||
+                String(expense.description || "").toLowerCase().includes(search) ||
+                String(expense.referenceNo || "").toLowerCase().includes(search)
+            )
+            .sort(sort);
+
+    if (shown.length === 0) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-row">
+                    ${expenses.length === 0 ? "No expenses recorded yet." : "No expenses match your search."}
+                </td>
+            </tr>
+        `;
+
+    } else {
+
+        tbody.innerHTML =
+            shown.map(({ expense, index }) => `
+                <tr>
+                    <td data-label="No.">${index + 1}</td>
+                    <td data-label="Date">${escapeText(expense.date || "-")}</td>
+                    <td data-label="Description">
+                        <span>
+                            ${escapeText(expense.description || "-")}
+                            <small class="cell-note">${escapeText(expense.referenceNo)}</small>
+                        </span>
+                    </td>
+                    <td data-label="Payment">${escapeText(expense.paymentMethod || "-")}</td>
+                    <td data-label="Amount">${peso(expense.amount)}</td>
+                    <td class="action-cell">
+                        <div class="row-actions">
+                            <button type="button"
+                                    class="edit-btn"
+                                    data-edit="${escapeText(expense.id)}"
+                                    aria-label="Edit ${escapeText(expense.referenceNo)}">
+                                Edit
+                            </button>
+                            <button type="button"
+                                    class="delete-btn"
+                                    data-delete="${escapeText(expense.id)}"
+                                    aria-label="Delete ${escapeText(expense.referenceNo)}">
+                                Delete
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join("");
+    }
+
+    $("totalExpenses").textContent = peso(total);
+
+    $("expenseToday").textContent =
+        `Today ${peso(today)}`;
+
+    $("expenseCount").textContent = expenses.length;
+
+    $("countLabel").textContent =
+        shown.length === expenses.length
+        ? `Total ${expenses.length} expense${expenses.length === 1 ? "" : "s"}`
+        : `Showing ${shown.length} of ${expenses.length} expenses`;
+}
+
+/* ==================================
+   EXPORT (opens in Excel)
+================================== */
+
+function csvValue(value) {
+
+    return '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
+}
+
+/* Downloads the expenses as a CSV file */
+function exportExpenses() {
+
+    const expenses = getExpenses();
+
+    if (expenses.length === 0) {
+
+        showToast("No expenses available to export.", "info");
+
+        return;
+    }
+
+    const rows =
+        expenses.map(expense => [
+            csvValue(expense.date),
+            csvValue(expense.description),
+            csvValue(expense.paymentMethod),
+            csvValue(expense.referenceNo),
+            (Number(expense.amount) || 0).toFixed(2),
+            csvValue(expense.status || "Recorded")
+        ].join(","));
+
+    const csv =
+        "\uFEFF" +
+        "Date,Description,Payment Method,Reference No.,Amount,Status\n" +
+        rows.join("\n") + "\n";
+
+    const url =
+        URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Expense_Records.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    showToast(`Exported ${expenses.length} expense${expenses.length === 1 ? "" : "s"} to Expense_Records.csv.`);
+}
+
+/* ==================================
+   EVENTS
+================================== */
+
+$("addExpenseBtn").addEventListener("click", () => openExpenseForm(null));
+
+$("exportBtn").addEventListener("click", exportExpenses);
+
+$("expenseForm").addEventListener("submit", saveExpenseForm);
+
+$("searchExpense").addEventListener("input", updateExpenseTable);
+
+$("sortBy").addEventListener("change", updateExpenseTable);
+
+document
+    .querySelector("#expenseTable tbody")
+    .addEventListener("click", event => {
+
+        const edit = event.target.closest("button[data-edit]");
+        const remove = event.target.closest("button[data-delete]");
+
+        if (edit) {
+            openExpenseForm(edit.dataset.edit);
+        } else if (remove) {
+            removeExpense(remove.dataset.delete);
+        }
+    });
+
+/* ==================================
+   START
+================================== */
+
+/* older expenses get an id and reference number,
+   and lose the category they used to have */
+(function () {
+
+    const expenses = getExpenses();
+
+    if (normalizeExpenses(expenses)) {
+        saveExpenses(expenses);
+    }
+})();
+
+$("currentDate").textContent = "Today is " + longDate(new Date());
+
+fillOptions($("paymentMethod"), PAYMENT_METHODS);
+
+updateExpenseTable();
+
+</script>
+
+<!-- app tour: opens after the first sign-in; About -> Start the tour again -->
+<script src="js/tutorial.js"></script>
+
+</body>
+</html>

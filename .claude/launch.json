@@ -1,0 +1,49 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jeepsync",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const h=require('http'),f=require('fs'),p=require('path');const root=p.resolve(process.argv[1]||'.'),port=+(process.argv[2]||5500);const t={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.ico':'image/x-icon','.webmanifest':'application/manifest+json','.json':'application/json'};h.createServer((q,s)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')u='/welcome.html';const file=p.join(root,u);if(!file.startsWith(root)){s.writeHead(403);return s.end();}f.readFile(file,(e,d)=>{if(e){s.writeHead(404);return s.end('Not found');}s.writeHead(200,{'Content-Type':t[p.extname(file).toLowerCase()]||'application/octet-stream','Cache-Control':'no-store'});s.end(d);});}).listen(port,'127.0.0.1',()=>console.log('JeepSync running on http://localhost:'+port));",
+        "C:\\Users\\Windows 10\\Downloads\\puj\\PUJ - Copy",
+        "5500"
+      ],
+      "port": 5500
+    },
+    {
+      "name": "jeepsync-upload",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const h=require('http'),f=require('fs'),p=require('path');const root=p.resolve(process.argv[1]||'.'),port=+(process.argv[2]||5501);const t={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.webmanifest':'application/manifest+json'};h.createServer((q,s)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')u='/index.html';const file=p.join(root,u);if(!file.startsWith(root)){s.writeHead(403);return s.end();}f.readFile(file,(e,d)=>{if(e){s.writeHead(404);return s.end('Not found');}s.writeHead(200,{'Content-Type':t[p.extname(file).toLowerCase()]||'application/octet-stream'});s.end(d);});}).listen(port,'127.0.0.1',()=>console.log('Upload folder on http://localhost:'+port));",
+        "C:\\Users\\Windows 10\\Downloads\\puj\\jeepsync-website",
+        "5501"
+      ],
+      "port": 5501
+    },
+    {
+      "name": "jeepsync-phone",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const h=require('http'),f=require('fs'),p=require('path');const root=p.resolve(process.argv[1]||'.'),port=+(process.argv[2]||8080);const t={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.webmanifest':'application/manifest+json'};h.createServer((q,s)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')u='/index.html';const file=p.join(root,u);if(!file.startsWith(root)){s.writeHead(403);return s.end();}f.readFile(file,(e,d)=>{if(e){s.writeHead(404);return s.end('Not found');}s.writeHead(200,{'Content-Type':t[p.extname(file).toLowerCase()]||'application/octet-stream','Cache-Control':'no-store'});s.end(d);});}).listen(port,'0.0.0.0',()=>console.log('JeepSync for phones on port '+port));",
+        "C:\\Users\\Windows 10\\Downloads\\puj\\jeepsync-website",
+        "8080"
+      ],
+      "port": 8080
+    },
+    {
+      "name": "tutorial-mockup",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const h=require('http'),f=require('fs'),p=require('path');const root=p.resolve(process.argv[1]||'.'),port=+(process.argv[2]||5510);const t={'.html':'text/html; charset=utf-8','.png':'image/png'};h.createServer((q,s)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')u='/index.html';const file=p.join(root,u);if(!file.startsWith(root)){s.writeHead(403);return s.end();}f.readFile(file,(e,d)=>{if(e){s.writeHead(404);return s.end('Not found');}s.writeHead(200,{'Content-Type':t[p.extname(file).toLowerCase()]||'application/octet-stream','Cache-Control':'no-store'});s.end(d);});}).listen(port,'127.0.0.1',()=>console.log('Tutorial mockup on http://localhost:'+port));",
+        "C:\\Users\\Windows 10\\AppData\\Local\\Temp\\claude\\7dd35223a77584c1\\33777346-59e9-4e8e-b27b-af8dba3c19f6\\scratchpad\\tutorial-mockup\\site",
+        "5510"
+      ],
+      "port": 5510
+    }
+  ]
+}

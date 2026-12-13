@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>About | JeepSync</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <!-- installable app + works offline (manifest.webmanifest, sw.js) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0038A8">
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script src="js/pwa.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR (same as every other page) -->
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-top">
+        <div class="sidebar-logo">
+            <img class="sidebar-logo-img" src="icons/icon-192.png" alt="" width="34" height="34">
+            <span>JeepSync</span>
+        </div>
+    </div>
+
+    <!-- Menu items are filled in by setupSidebar() (js/app.js) based on the user's role -->
+    <ul class="sidebar-menu" id="sidebarMenu"></ul>
+
+    <div class="sidebar-footer">
+
+        <div class="sidebar-user">
+
+            <div class="sidebar-avatar"></div>
+
+            <div class="sidebar-user-info">
+                <div id="displayUsername">User</div>
+                <small id="displayRole">Guest</small>
+            </div>
+
+        </div>
+
+        <button class="logout-btn"
+                onclick="logoutUser()">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+<!-- every box below shares the same width and left/right edges -->
+<div class="page-container">
+
+    <header class="page-header">
+
+        <h1>
+            About
+        </h1>
+
+        <p>
+            What JeepSync is and who it is for.
+        </p>
+
+    </header>
+
+    <!-- the logo beside the name, then the tagline -->
+    <section class="form-section about-intro">
+
+        <div class="brand-row">
+            <img class="brand-logo" src="icons/logo.png" alt="JeepSync logo" width="76" height="76">
+            <h2>JeepSync</h2>
+        </div>
+
+        <p class="about-tagline">
+            Public Utility Jeepney Fare Calculation
+            and Boundary-Based Management Platform
+        </p>
+
+        <p>
+            A web platform for commuters, drivers, and jeepney owners
+            operating along the Tanauan–Lipa route.
+        </p>
+
+    </section>
+
+    <!-- where to report a jeepney (numbers from LTFRB announcements, 2026);
+         on a phone, tapping a number calls or texts it -->
+    <section class="form-section">
+
+        <h2>
+            LTFRB Official Hotline
+        </h2>
+
+        <p class="about-lead">
+            For overcharging, refusal to take passengers, reckless driving or any other
+            complaint about a jeepney, contact the Land Transportation Franchising and
+            Regulatory Board (LTFRB). Have the plate number, route, date and time ready.
+        </p>
+
+        <div class="about-grid">
+
+            <div class="about-item">
+                <h3>24/7 Hotline</h3>
+                <a class="about-contact" href="tel:1342">1342</a>
+                <p>Call any time, day or night.</p>
+            </div>
+
+            <div class="about-item">
+                <h3>Text or Viber</h3>
+                <a class="about-contact" href="tel:+639567610739">0956 761 0739</a>
+                <p>Send photos or videos of what happened.</p>
+            </div>
+
+            <div class="about-item">
+                <h3>Email</h3>
+                <a class="about-contact small" href="mailto:complaints@ltfrb.gov.ph">complaints@ltfrb.gov.ph</a>
+                <p>For a written complaint.</p>
+            </div>
+
+        </div>
+
+        <p class="about-note">
+            If a number doesn't connect, check ltfrb.gov.ph for the latest contacts.
+        </p>
+
+    </section>
+
+    <!-- who it is for -->
+    <section class="form-section"
+             id="aboutObjectives">
+
+        <h2>
+            Platform Objectives
+        </h2>
+
+        <div class="about-grid">
+
+            <div class="about-item">
+                <h3>Commuters</h3>
+                <p>Quick and accurate fare computation based on route distance and passenger category.</p>
+            </div>
+
+            <div class="about-item">
+                <h3>Drivers</h3>
+                <p>Record passenger collections and operational fuel expenses.</p>
+            </div>
+
+            <div class="about-item">
+                <h3>Owners</h3>
+                <p>Monitor boundary settlements, trip records, and financial reports.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- what the app can do -->
+    <section class="form-section"
+             id="aboutFeatures">
+
+        <h2>
+            Core Features
+        </h2>
+
+        <div class="about-grid">
+
+            <div class="about-item">
+                <h3>Fare Calculator</h3>
+                <p>Instantly calculate jeepney fares using the Tanauan–Lipa fare matrix.</p>
+            </div>
+
+            <div class="about-item">
+                <h3>Driver Dashboard</h3>
+                <p>Monitor collections, expenses, and daily earnings.</p>
+            </div>
+
+            <div class="about-item">
+                <h3>Owner Dashboard</h3>
+                <p>Track driver performance, collections, and settlements.</p>
+            </div>
+
+            <div class="about-item">
+                <h3>Financial Reports</h3>
+                <p>Generate daily operational and boundary settlement reports.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- App Tour: see the step-by-step tour again (js/tutorial.js;
+         the text says which account's pages it shows) -->
+    <section class="form-section"
+             id="tourSection">
+
+        <div class="tour-replay-head">
+
+            <div class="tour-replay-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+            </div>
+
+            <div>
+
+                <h2>
+                    App Tour
+                </h2>
+
+                <p id="tourSectionText">
+                    A step-by-step look at the pages in your account.
+                    It takes a few minutes.
+                </p>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+                class="about-install-btn"
+                id="replayTourBtn">
+
+            <!-- start-again arrow -->
+            <svg viewBox="0 0 24 24"
+                 width="18"
+                 height="18"
+                 aria-hidden="true"
+                 focusable="false">
+                <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4.5v4h4"/>
+            </svg>
+
+            <span>Start the tour again</span>
+
+        </button>
+
+    </section>
+
+    <!-- Download the app: install JeepSync on this phone or computer.
+         The app icon on the left, the text beside it, then the button;
+         js/pwa.js (setupAboutInstall) makes the button work -->
+    <section class="form-section about-install" id="aboutInstall">
+
+        <div class="about-install-head">
+
+            <img src="icons/icon-192.png"
+                 alt=""
+                 class="about-install-icon"
+                 width="64"
+                 height="64">
+
+            <div>
+
+                <h2>
+                    Download the app
+                </h2>
+
+                <p class="install-status">
+                    Install JeepSync on your phone. It opens like a
+                    normal app and works offline.
+                </p>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+                class="about-install-btn">
+
+            <!-- download arrow -->
+            <svg viewBox="0 0 24 24"
+                 width="18"
+                 height="18"
+                 aria-hidden="true"
+                 focusable="false">
+                <path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>
+            </svg>
+
+            <span class="install-label">Download app</span>
+
+        </button>
+
+        <!-- what happened, or how to install from this browser's menu -->
+        <p class="install-help" aria-live="polite" hidden></p>
+
+    </section>
+
+    <!-- small print -->
+    <p class="about-footer">
+        JeepSync © 2026 · Tanauan–Lipa Route Management Platform ·
+        <a href="privacy.html">Privacy Policy</a>
+    </p>
+
+</div>
+
+</div>
+
+<!-- sidebar menu + page access (every role can open About) -->
+<script src="js/app.js"></script>
+
+<!-- app tour: opens after the first sign-in; About -> Start the tour again -->
+<script src="js/tutorial.js"></script>
+
+</body>
+</html>

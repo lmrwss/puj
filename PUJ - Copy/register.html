@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | JeepSync</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- installable app + works offline (manifest.webmanifest, sw.js) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0038A8">
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script src="js/pwa.js" defer></script>
+
+</head>
+
+<body>
+    <!-- BACK BUTTON: to Sign In or Welcome (whichever opened this page),
+         otherwise to the Welcome page -->
+
+    <button
+        type="button"
+        class="back-btn"
+        onclick="goBackTo(['welcome.html', 'login.html'])">
+
+        ← Back
+
+    </button>
+
+    <script>
+        /* Back: a step back when the page before was one of "pages" on this
+           site (so Back / Forward stay tidy), otherwise open the Welcome page */
+        function goBackTo(pages) {
+
+            let from = null;
+
+            try {
+                from = document.referrer ? new URL(document.referrer) : null;
+            } catch (error) {
+                from = null;
+            }
+
+            const cameFrom =
+                from && from.origin === location.origin &&
+                pages.some(page => from.pathname.endsWith("/" + page) ||
+                                   from.pathname.endsWith("/" + page.replace(".html", "")));
+
+            if (cameFrom && history.length > 1) {
+                history.back();
+            } else {
+                location.replace("welcome.html");
+            }
+        }
+    </script>
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-logo">
+
+            <!-- the logo beside the name, in one row -->
+            <div class="brand-row">
+
+                <img src="icons/logo.png"
+                     alt=""
+                     class="brand-logo small"
+                     width="60"
+                     height="60">
+
+                <h1>JeepSync</h1>
+
+            </div>
+
+            <p>Create Account</p>
+
+        </div>
+
+        <form id="registerForm">
+
+            <!-- NAME: last, first, middle initial (optional) -->
+
+            <div class="name-fields">
+
+                <div class="name-row">
+
+                    <div class="form-group">
+
+                        <label for="lastName">
+                            Last Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="lastName"
+                            placeholder="e.g. Dela Cruz"
+                            autocomplete="family-name"
+                            maxlength="60"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="firstName">
+                            First Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="firstName"
+                            placeholder="e.g. Juan"
+                            autocomplete="given-name"
+                            maxlength="60"
+                            required>
+
+                    </div>
+
+                    <div class="form-group name-initial">
+
+                        <label for="middleInitial">
+                            Middle Initial <span class="label-note">(Optional)</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="middleInitial"
+                            placeholder="e.g. S"
+                            autocomplete="off"
+                            maxlength="3"
+                            size="3">
+
+                    </div>
+
+                </div>
+
+                <small id="nameError" class="error-message" aria-live="polite"></small>
+
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter email address"
+                    autocomplete="email"
+                    required>
+
+                <!-- filled while typing: misspellings, an email that already has an account,
+                     and Gmail's rules (js/email-check.js) -->
+                <small
+                    id="emailError"
+                    class="error-message email-status"
+                    aria-live="polite">
+                </small>
+
+            </div>
+
+            <!-- USERNAME -->
+
+            <div class="form-group">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Choose a username"
+                    required>
+
+                <small
+                    id="usernameError"
+                    class="error-message">
+                </small>
+
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="password-field">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create password"
+                        autocomplete="new-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="password"
+                        aria-label="Show password"
+                        aria-pressed="false">
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <div class="password-field">
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm password"
+                        autocomplete="new-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="confirmPassword"
+                        aria-label="Show password"
+                        aria-pressed="false">
+                        Show
+                    </button>
+
+                </div>
+
+                <small
+                    id="passwordMatchError"
+                    class="error-message">
+                </small>
+
+            </div>
+
+            <!-- PASSWORD RULES -->
+
+            <div class="password-rules">
+
+                <p>
+                    Password Requirements
+                </p>
+
+                <ul>
+
+                    <li id="lengthRule">
+                        ❌ At least 8 characters
+                    </li>
+
+                    <li id="upperRule">
+                        ❌ Uppercase letter
+                    </li>
+
+                    <li id="lowerRule">
+                        ❌ Lowercase letter
+                    </li>
+
+                    <li id="numberRule">
+                        ❌ Number
+                    </li>
+
+                    <li id="specialRule">
+                        ❌ Special character
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- ROLE -->
+
+            <div class="form-group">
+
+                <label for="role">
+                    Register As
+                </label>
+
+                <select id="role" required>
+
+                    <option value="" selected disabled>
+                        Select User Type
+                    </option>
+
+                    <option value="commuter">
+                        Commuter
+                    </option>
+
+                    <option value="driver">
+                        Driver
+                    </option>
+
+                    <option value="owner">
+                        Owner
+                    </option>
+
+                </select>
+
+                <small
+                    id="roleError"
+                    class="error-message">
+                </small>
+
+            </div>
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="calculate-btn">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+        <!-- after Create Account: "Check your email" and the code (js/email-code.js) -->
+        <div id="codeStep" hidden></div>
+
+        <p class="switch-text" id="signInLink">
+
+            Already have an account?
+
+            <a href="login.html">
+                Sign In
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- password hashing + Show/Hide buttons (js/auth.js), email checks (js/email-check.js),
+     the code emailed before the account is made (js/email-code.js),
+     last name / first name / middle initial (js/names.js) -->
+<script src="js/names.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/email-check.js"></script>
+<script src="js/email-code.js"></script>
+
+<script>
+
+/* ==========================
+   PASSWORD RULES
+========================== */
+
+const passwordInput =
+document.getElementById("password");
+
+passwordInput.addEventListener(
+"input",
+function(){
+
+    const password =
+        passwordInput.value;
+
+    updateRule(
+        "lengthRule",
+        password.length >= 8,
+        "At least 8 characters"
+    );
+
+    updateRule(
+        "upperRule",
+        /[A-Z]/.test(password),
+        "Uppercase letter"
+    );
+
+    updateRule(
+        "lowerRule",
+        /[a-z]/.test(password),
+        "Lowercase letter"
+    );
+
+    updateRule(
+        "numberRule",
+        /\d/.test(password),
+        "Number"
+    );
+
+    updateRule(
+        "specialRule",
+        /[@$!%*?&]/.test(password),
+        "Special character"
+    );
+
+});
+
+/* Shows one password rule as passed or not */
+function updateRule(
+    id,
+    passed,
+    label
+){
+
+    const element =
+        document.getElementById(id);
+
+    if(passed){
+
+        element.classList.add(
+            "valid"
+        );
+
+        element.innerHTML =
+            "✅ " + label;
+    }
+
+    else{
+
+        element.classList.remove(
+            "valid"
+        );
+
+        element.innerHTML =
+            "❌ " + label;
+    }
+}
+
+/* ==========================
+   EMAIL (checked while typing, see js/email-check.js):
+   misspellings, already has an account, Gmail's rules
+========================== */
+
+const emailInput =
+document.getElementById("email");
+
+const emailCheck =
+setupSignUpEmail({
+    input: emailInput,
+    message: document.getElementById("emailError")
+});
+
+/* ==========================
+   REGISTER ACCOUNT
+   1. the form is checked
+   2. a code is emailed to the address ("Check your email")
+   3. the right code is typed: the account is saved
+   (no code while email codes are not set up, see js/email-code.js)
+========================== */
+
+const registerForm =
+document.getElementById("registerForm");
+
+const codeStep =
+document.getElementById("codeStep");
+
+const signInLink =
+document.getElementById("signInLink");
+
+let emailCodeStep = null;
+
+registerForm
+.addEventListener(
+"submit",
+function(event){
+
+    event.preventDefault();
+
+    document.getElementById(
+        "usernameError"
+    ).textContent = "";
+
+    document.getElementById(
+        "passwordMatchError"
+    ).textContent = "";
+
+    document.getElementById(
+        "roleError"
+    ).textContent = "";
+
+    showNameError(null);
+
+    const name = {
+
+        lastName:
+            document.getElementById("lastName").value,
+
+        firstName:
+            document.getElementById("firstName").value,
+
+        middleInitial:
+            document.getElementById("middleInitial").value
+    };
+
+    const email =
+        document.getElementById(
+            "email"
+        ).value.trim();
+
+    const username =
+        document.getElementById(
+            "username"
+        ).value.trim();
+
+    const password =
+        document.getElementById(
+            "password"
+        ).value;
+
+    const confirmPassword =
+        document.getElementById(
+            "confirmPassword"
+        ).value;
+
+    const role =
+        document.getElementById(
+            "role"
+        ).value;
+
+    /* NAME: last and first name; the middle initial is optional */
+
+    const nameProblem =
+        checkNameParts(name);
+
+    if(nameProblem){
+
+        showNameError(nameProblem);
+
+        return;
+    }
+
+    /* EMAIL: no account yet, no misspelling, Gmail's rules */
+
+    if(!emailCheck.isReady()){
+
+        emailInput.focus();
+
+        return;
+    }
+
+    /* ROLE */
+
+    if(role === ""){
+
+        document.getElementById(
+            "roleError"
+        ).textContent =
+        "Please select your role.";
+
+        return;
+    }
+
+    let users =
+        JSON.parse(
+            localStorage.getItem(
+                "users"
+            )
+        ) || [];
+
+    /* UNIQUE USERNAME */
+
+    const usernameExists =
+        users.some(user =>
+            user.username.toLowerCase()
+            === username.toLowerCase()
+        );
+
+    if(usernameExists){
+
+        document.getElementById(
+            "usernameError"
+        ).textContent =
+        "Username already exists.";
+
+        return;
+    }
+
+    /* PASSWORD VALIDATION */
+
+    const passwordRegex =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    if(!passwordRegex.test(password)){
+
+        document.getElementById(
+            "password"
+        ).focus();
+
+        return;
+    }
+
+    /* PASSWORD MATCH */
+
+    if(password !== confirmPassword){
+
+        document.getElementById(
+            "passwordMatchError"
+        ).textContent =
+        "Passwords do not match.";
+
+        return;
+    }
+
+    /* THE ACCOUNT (the password is kept as a hash, see js/auth.js) */
+
+    /* the name's parts, and the full name built from them
+       ("Juan D. Dela Cruz"), see js/names.js */
+    const account = setNameParts({
+
+        email,
+        username,
+        role,
+
+        createdAt:
+            new Date()
+            .toLocaleDateString()
+
+    }, name);
+
+    setUserPassword(account, password);
+
+    if(!emailCodesReady()){
+
+        saveAccount(account);
+
+        return;
+    }
+
+    showCodeStep(account);
+
+});
+
+/* The message under the name boxes (null clears it);
+   the box to fix gets a red border and the focus */
+function showNameError(problem){
+
+    ["lastName", "firstName", "middleInitial"].forEach(id => {
+
+        document.getElementById(id).classList.toggle(
+            "input-error",
+            !!problem && problem.field === id
+        );
+    });
+
+    document.getElementById(
+        "nameError"
+    ).textContent =
+        problem ? problem.message : "";
+
+    if(problem){
+
+        document.getElementById(
+            problem.field
+        ).focus();
+    }
+}
+
+/* the red border goes once the box is changed */
+["lastName", "firstName", "middleInitial"].forEach(id => {
+
+    document.getElementById(id).addEventListener(
+        "input",
+        function(){
+
+            if(this.classList.contains("input-error")){
+                showNameError(null);
+            }
+        }
+    );
+});
+
+/* "Check your email": the account is saved after the right code */
+function showCodeStep(account){
+
+    registerForm.hidden = true;
+    signInLink.hidden = true;
+    codeStep.hidden = false;
+
+    emailCodeStep =
+    startEmailCodeStep({
+
+        container: codeStep,
+        email: account.email,
+        purpose: "create your account",
+        verifyLabel: "Verify & Create Account",
+        backLabel: "Use a different email",
+
+        onVerified: () => saveAccount(account),
+
+        onBack: showForm
+    });
+}
+
+/* Shows the Create Account form */
+function showForm(){
+
+    if(emailCodeStep){
+        emailCodeStep.stop();
+    }
+
+    codeStep.hidden = true;
+    codeStep.innerHTML = "";
+    registerForm.hidden = false;
+    signInLink.hidden = false;
+
+    emailInput.focus();
+}
+
+/* Saves the new account in this browser */
+function saveAccount(account){
+
+    let users =
+        JSON.parse(
+            localStorage.getItem(
+                "users"
+            )
+        ) || [];
+
+    /* made in another tab meanwhile */
+    const usernameTaken =
+        users.some(user =>
+            user.username.toLowerCase()
+            === account.username.toLowerCase()
+        );
+
+    if(usernameTaken || findAccountWithEmail(account.email, users)){
+
+        showForm();
+
+        if(usernameTaken){
+
+            document.getElementById(
+                "usernameError"
+            ).textContent =
+            "Username already exists.";
+
+        } else {
+
+            emailCheck.recheck();
+        }
+
+        return;
+    }
+
+    users.push(account);
+
+    localStorage.setItem(
+        "users",
+        JSON.stringify(users)
+    );
+
+    /* shown on the Sign In page (pop-ups are blocked in some browsers) */
+    sessionStorage.setItem(
+        "flashMessage",
+        "Account created successfully! You can now sign in."
+    );
+
+    sessionStorage.setItem(
+        "prefillUsername",
+        account.username
+    );
+
+    /* "replace": Back on the Sign In page then goes to the Welcome
+       page, not to this finished form */
+    window.location.replace(
+        "login.html"
+    );
+}
+
+</script>
+
+</body>
+</html>

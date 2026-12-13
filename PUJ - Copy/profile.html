@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Profile | JeepSync</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <!-- installable app + works offline (manifest.webmanifest, sw.js) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0038A8">
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script src="js/pwa.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-top">
+        <div class="sidebar-logo">
+            <img class="sidebar-logo-img" src="icons/icon-192.png" alt="" width="34" height="34">
+            <span>JeepSync</span>
+        </div>
+    </div>
+
+    <!-- Menu items are filled in by setupSidebar() (js/app.js) based on the user's role -->
+    <ul class="sidebar-menu" id="sidebarMenu"></ul>
+
+    <div class="sidebar-footer">
+
+        <div class="sidebar-user">
+
+            <div class="sidebar-avatar"></div>
+
+            <div class="sidebar-user-info">
+                <div id="displayUsername">User</div>
+                <small id="displayRole">Guest</small>
+            </div>
+
+        </div>
+
+        <button class="logout-btn"
+                onclick="logoutUser()">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+    <div class="page-container">
+
+        <header class="page-header">
+
+            <h1>
+                My Profile
+            </h1>
+
+            <p>
+                View and manage your JeepSync account.
+            </p>
+
+        </header>
+
+        <!-- PROFILE SUMMARY -->
+
+        <section class="form-section profile-hero">
+
+            <div class="profile-avatar"
+                 id="profileAvatar">
+                G
+            </div>
+
+            <div>
+
+                <h2 id="profileName">
+                    Guest User
+                </h2>
+
+                <p class="muted"
+                   id="profileUsername">
+                </p>
+
+                <span class="role-badge"
+                      id="profileRole">
+                    guest
+                </span>
+
+            </div>
+
+        </section>
+
+        <div class="profile-grid">
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <section class="form-section">
+
+                <h2>
+                    Account Information
+                </h2>
+
+                <ul class="profile-details">
+
+                    <li>
+                        <span>Full Name</span>
+                        <strong id="infoFullname">-</strong>
+                    </li>
+
+                    <li>
+                        <span>Username</span>
+                        <strong id="infoUsername">-</strong>
+                    </li>
+
+                    <li>
+                        <span>Email</span>
+                        <strong id="infoEmail">-</strong>
+                    </li>
+
+                    <li>
+                        <span>Account Type</span>
+                        <strong id="infoRole">-</strong>
+                    </li>
+
+                    <li>
+                        <span>Member Since</span>
+                        <strong id="infoCreated">-</strong>
+                    </li>
+
+                </ul>
+
+                <p class="profile-subheading">
+                    Pages you can access
+                </p>
+
+                <div class="access-list"
+                     id="accessList">
+                </div>
+
+            </section>
+
+            <!-- EDIT PROFILE (registered accounts) -->
+
+            <section class="form-section"
+                     id="editSection"
+                     hidden>
+
+                <h2>
+                    Edit Profile
+                </h2>
+
+                <form id="profileForm"
+                      novalidate>
+
+                    <!-- last name, first name, middle initial (optional) -->
+                    <div class="name-fields">
+
+                        <div class="name-row">
+
+                            <div class="form-group">
+
+                                <label for="editLastName">
+                                    Last Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="editLastName"
+                                    maxlength="60">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="editFirstName">
+                                    First Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="editFirstName"
+                                    maxlength="60">
+
+                            </div>
+
+                            <div class="form-group name-initial">
+
+                                <label for="editMiddleInitial">
+                                    Middle Initial <span class="label-note">(Optional)</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="editMiddleInitial"
+                                    autocomplete="off"
+                                    maxlength="3"
+                                    size="3">
+
+                            </div>
+
+                        </div>
+
+                        <small class="field-error" id="editNameError" aria-live="polite"></small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="editEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="editEmail"
+                            placeholder="Enter email address">
+
+                        <small class="field-error"
+                               id="editEmailError">
+                        </small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="editUsername">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editUsername"
+                            disabled>
+
+                        <small class="muted">
+                            Your username can't be changed.
+                        </small>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn-primary">
+
+                        Save Changes
+
+                    </button>
+
+                    <p class="form-message"
+                       id="profileMessage"
+                       role="status">
+                    </p>
+
+                </form>
+
+            </section>
+
+            <!-- GUEST / SOCIAL SIGN-IN -->
+
+            <section class="form-section"
+                     id="noAccountSection"
+                     hidden>
+
+                <h2 id="noAccountTitle">
+                    You're browsing as a guest
+                </h2>
+
+                <p class="muted"
+                   id="noAccountText">
+                    Create a JeepSync account to save your profile
+                    details and keep your records under your name.
+                </p>
+
+                <div class="profile-actions">
+
+                    <a href="register.html"
+                       class="btn-primary">
+                        Create Account
+                    </a>
+
+                    <a href="login.html"
+                       class="btn-secondary">
+                        Sign In
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- CHANGE PASSWORD (registered accounts) -->
+
+        <section class="form-section"
+                 id="passwordSection"
+                 hidden>
+
+            <h2 id="passwordTitle">
+                Change Password
+            </h2>
+
+            <!-- accounts made with Google or Facebook have no password yet
+                 (the text names which one, see renderProfile) -->
+            <p class="muted"
+               id="passwordNote"
+               style="margin-bottom:16px;"
+               hidden>
+                You signed up with Google. Set a password to also sign in with your
+                username and password, for example when you have no internet.
+            </p>
+
+            <form id="passwordForm"
+                  novalidate>
+
+                <div class="password-grid">
+
+                    <div class="form-group full-width"
+                         id="currentPasswordGroup">
+
+                        <label for="currentPassword">
+                            Current Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input
+                                type="password"
+                                id="currentPassword"
+                                autocomplete="current-password"
+                                placeholder="Enter current password">
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    data-target="currentPassword"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+                                Show
+                            </button>
+
+                        </div>
+
+                        <small class="field-error"
+                               id="currentPasswordError">
+                        </small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="newPassword">
+                            New Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input
+                                type="password"
+                                id="newPassword"
+                                autocomplete="new-password"
+                                placeholder="Create new password">
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    data-target="newPassword"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+                                Show
+                            </button>
+
+                        </div>
+
+                        <small class="field-error"
+                               id="newPasswordError">
+                        </small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="confirmNewPassword">
+                            Confirm New Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input
+                                type="password"
+                                id="confirmNewPassword"
+                                autocomplete="new-password"
+                                placeholder="Confirm new password">
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    data-target="confirmNewPassword"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+                                Show
+                            </button>
+
+                        </div>
+
+                        <small class="field-error"
+                               id="confirmNewPasswordError">
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <!-- same rules as register.html -->
+
+                <div class="password-rules">
+
+                    <p>
+                        Password Requirements
+                    </p>
+
+                    <ul>
+                        <li id="lengthRule">❌ At least 8 characters</li>
+                        <li id="upperRule">❌ Uppercase letter</li>
+                        <li id="lowerRule">❌ Lowercase letter</li>
+                        <li id="numberRule">❌ Number</li>
+                        <li id="specialRule">❌ Special character</li>
+                    </ul>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn-primary">
+
+                    Update Password
+
+                </button>
+
+                <p class="form-message"
+                   id="passwordMessage"
+                   role="status">
+                </p>
+
+            </form>
+
+        </section>
+
+        <!-- DELETE ACCOUNT (registered accounts) -->
+
+        <!-- data-no-keep: a refresh never brings back what was typed here -->
+        <section class="form-section"
+                 id="deleteSection"
+                 data-no-keep
+                 hidden>
+
+            <h2>
+                Delete Account
+            </h2>
+
+            <!-- filled in by renderProfile() for the account's role -->
+            <p class="muted"
+               id="deleteNote"
+               style="margin-bottom:16px;">
+            </p>
+
+            <form id="deleteForm"
+                  novalidate>
+
+                <!-- accounts with a password confirm with it -->
+                <div class="form-group"
+                     id="deletePasswordGroup">
+
+                    <label for="deletePassword">
+                        Enter Your Password to Confirm
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="deletePassword"
+                            autocomplete="current-password"
+                            placeholder="Enter your password">
+
+                        <button type="button"
+                                class="toggle-password"
+                                data-target="deletePassword"
+                                aria-label="Show password"
+                                aria-pressed="false">
+                            Show
+                        </button>
+
+                    </div>
+
+                    <small class="field-error"
+                           id="deletePasswordError">
+                    </small>
+
+                </div>
+
+                <!-- Google accounts with no password type their username -->
+                <div class="form-group"
+                     id="deleteUsernameGroup"
+                     hidden>
+
+                    <label for="deleteUsername">
+                        Type Your Username to Confirm
+                    </label>
+
+                    <input
+                        type="text"
+                        id="deleteUsername"
+                        autocomplete="off"
+                        spellcheck="false">
+
+                    <small class="field-error"
+                           id="deleteUsernameError">
+                    </small>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="delete-btn">
+
+                    Delete My Account
+
+                </button>
+
+                <p class="form-message"
+                   id="deleteMessage"
+                   role="status">
+                </p>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+<!-- a new email is confirmed with a code before it is saved (js/email-code.js) -->
+<div class="app-dialog-overlay app-modal"
+     id="emailCodeModal"
+     hidden>
+
+    <div class="app-dialog app-form-dialog"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Confirm your new email"
+         id="emailCodeStep">
+    </div>
+
+</div>
+
+<!-- shared app: sidebar, page access -->
+<script src="js/app.js"></script>
+
+<!-- password hashing + Show/Hide buttons -->
+<script src="js/auth.js"></script>
+
+<!-- last name / first name / middle initial -->
+<script src="js/names.js"></script>
+
+<!-- the code emailed to a new address -->
+<script src="js/email-code.js"></script>
+
+<script>
+
+/* ==================================
+   CURRENT ACCOUNT
+================================== */
+
+const PASSWORD_PATTERN =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+const EMAIL_PATTERN =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/* The accounts saved in this browser */
+function getUsers() {
+
+    return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+/* Saves the accounts */
+function saveUsers(users) {
+
+    localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* the logged-in user's record in "users" (registered accounts only) */
+function findCurrentUser() {
+
+    if (isGuestUser()) {
+        return null;
+    }
+
+    const username = localStorage.getItem("username");
+
+    return getUsers().find(user => user.username === username) || null;
+}
+
+/* "11/17/2026" -> "November 17, 2026" */
+function formatMemberSince(value) {
+
+    if (!value) {
+        return "N/A";
+    }
+
+    const date = new Date(value);
+
+    if (isNaN(date)) {
+        return value;
+    }
+
+    return date.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
+}
+
+/* getInitials() and getDisplayName() are in js/app.js,
+   shared with the sidebar avatar */
+
+function setText(id, value) {
+
+    document.getElementById(id).textContent = value;
+}
+
+/* ==================================
+   SHOW PROFILE
+================================== */
+
+function renderProfile() {
+
+    const user = findCurrentUser();
+    const roleKey = getRoleKey();
+    const guest = roleKey === "guest";
+
+    const fullname =
+        getDisplayName();
+
+    const username =
+        user ? user.username :
+        guest ? "Guest" :
+        getUsername();
+
+    setText("profileAvatar", getInitials(fullname));
+    setText("profileName", fullname);
+    setText("profileUsername", "@" + username);
+    setText("profileRole", roleKey);
+
+    setText("infoFullname", fullname);
+    setText("infoUsername", username);
+    setText("infoEmail", user && user.email ? user.email : "Not provided");
+    setText("infoRole", roleKey.charAt(0).toUpperCase() + roleKey.slice(1));
+    setText("infoCreated", user ? formatMemberSince(user.createdAt) : "N/A");
+
+    /* same list as the sidebar */
+    document.getElementById("accessList").innerHTML =
+        getMenuForRole(roleKey)
+            .map(item => `<span class="badge">${item.label}</span>`)
+            .join("");
+
+    /* registered accounts can edit their details and password */
+    document.getElementById("editSection").hidden = !user;
+    document.getElementById("passwordSection").hidden = !user;
+    document.getElementById("deleteSection").hidden = !user;
+    document.getElementById("noAccountSection").hidden = !!user;
+
+    if (user) {
+
+        /* an older account has only a full name: it is split (js/names.js) */
+        const name = nameParts(user);
+
+        document.getElementById("editLastName").value = name.lastName;
+        document.getElementById("editFirstName").value = name.firstName;
+        document.getElementById("editMiddleInitial").value = name.middleInitial;
+        document.getElementById("editEmail").value = user.email || "";
+        document.getElementById("editUsername").value = user.username;
+
+        /* signed up with Google: "Set a Password", no current password */
+        const hasPassword = accountHasPassword(user);
+
+        setText("passwordTitle", hasPassword ? "Change Password" : "Set a Password");
+        document.getElementById("passwordNote").hidden = hasPassword;
+
+        setText(
+            "passwordNote",
+            "You signed up with " + (user.signInWith || "Google") + ". Set a password to " +
+            "also sign in with your username and password, for example when you have no internet."
+        );
+        document.getElementById("currentPasswordGroup").hidden = !hasPassword;
+
+        /* delete: confirm with the password, or the username if there is none */
+        setText("deleteNote", deleteAccountNote(roleKey));
+        document.getElementById("deletePasswordGroup").hidden = !hasPassword;
+        document.getElementById("deleteUsernameGroup").hidden = hasPassword;
+        document.getElementById("deleteUsername").placeholder = user.username;
+
+    } else if (!guest) {
+
+        /* an old social sign-in session with no JeepSync account record */
+        setText("noAccountTitle", "Signed in with a social account");
+
+        setText(
+            "noAccountText",
+            "Your profile details come from the account you signed in with. " +
+            "Create a JeepSync account to edit your details and set a password."
+        );
+    }
+}
+
+/* ==================================
+   FIELD ERRORS
+================================== */
+
+function setFieldError(inputId, message) {
+
+    const input = document.getElementById(inputId);
+
+    document.getElementById(inputId + "Error").textContent = message;
+
+    input.classList.toggle("input-error", message !== "");
+}
+
+/* Shows a message under a form */
+function showFormMessage(id, text, type) {
+
+    const message = document.getElementById(id);
+
+    message.textContent = text;
+
+    message.className = "form-message " + type;
+}
+
+/* ==================================
+   EDIT PROFILE
+================================== */
+
+document
+    .getElementById("profileForm")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const name = {
+            lastName: document.getElementById("editLastName").value,
+            firstName: document.getElementById("editFirstName").value,
+            middleInitial: document.getElementById("editMiddleInitial").value
+        };
+
+        const email =
+            document.getElementById("editEmail").value.trim();
+
+        showNameError(null);
+        setFieldError("editEmail", "");
+        showFormMessage("profileMessage", "", "");
+
+        let valid = true;
+
+        /* last and first name; the middle initial is optional */
+        const nameProblem = checkNameParts(name);
+
+        if (nameProblem) {
+            showNameError(nameProblem);
+            valid = false;
+        }
+
+        if (email === "") {
+            setFieldError("editEmail", "Email address is required.");
+            valid = false;
+        } else if (!EMAIL_PATTERN.test(email)) {
+            setFieldError("editEmail", "Enter a valid email address.");
+            valid = false;
+        }
+
+        if (!valid) {
+            return;
+        }
+
+        const users = getUsers();
+
+        const index =
+            users.findIndex(user =>
+                user.username === localStorage.getItem("username")
+            );
+
+        if (index === -1) {
+            showFormMessage("profileMessage", "Account not found.", "error");
+            return;
+        }
+
+        /* one account per email address, as on Create Account */
+        const emailTaken =
+            users.some((user, i) =>
+                i !== index &&
+                (user.email || "").trim().toLowerCase() === email.toLowerCase()
+            );
+
+        if (emailTaken) {
+            setFieldError("editEmail", "Another account already uses this email address.");
+            return;
+        }
+
+        const emailChanged =
+            (users[index].email || "").trim().toLowerCase() !== email.toLowerCase();
+
+        /* a new email is saved only after the code sent to it is typed */
+        if (emailChanged && emailCodesReady()) {
+            confirmNewEmail(name, email);
+            return;
+        }
+
+        saveProfile(name, email, "Profile updated.");
+    });
+
+/* The message under the name boxes (null clears it);
+   the box to fix gets a red border and the focus */
+const NAME_INPUTS = {
+    lastName: "editLastName",
+    firstName: "editFirstName",
+    middleInitial: "editMiddleInitial"
+};
+
+function showNameError(problem) {
+
+    Object.keys(NAME_INPUTS).forEach(field => {
+
+        document.getElementById(NAME_INPUTS[field]).classList.toggle(
+            "input-error",
+            !!problem && problem.field === field
+        );
+    });
+
+    setText("editNameError", problem ? problem.message : "");
+
+    if (problem) {
+        document.getElementById(NAME_INPUTS[problem.field]).focus();
+    }
+}
+
+/* Saves the new name (its three parts) and email */
+function saveProfile(name, email, doneMessage) {
+
+    const users = getUsers();
+
+    const index =
+        users.findIndex(user =>
+            user.username === localStorage.getItem("username")
+        );
+
+    if (index === -1) {
+        showFormMessage("profileMessage", "Account not found.", "error");
+        return;
+    }
+
+    /* also its full name, "Juan D. Dela Cruz" (js/names.js) */
+    setNameParts(users[index], name);
+    users[index].email = email;
+
+    saveUsers(users);
+
+    /* the Report Viewer uses this as "Prepared By" */
+    localStorage.setItem("fullname", users[index].fullname);
+
+    renderProfile();
+
+    /* new initials in the sidebar avatar too */
+    setupSidebar();
+
+    showFormMessage("profileMessage", doneMessage, "success");
+}
+
+/* "Check your email" in a dialog; the new email is saved after the right code */
+let emailCodeStep = null;
+
+/* Asks for the code sent to the new email */
+function confirmNewEmail(name, email) {
+
+    const modal = document.getElementById("emailCodeModal");
+
+    if (emailCodeStep) {
+        emailCodeStep.stop();
+    }
+
+    emailCodeStep = startEmailCodeStep({
+
+        container: document.getElementById("emailCodeStep"),
+        email,
+        purpose: "save your new email",
+        verifyLabel: "Verify & Save",
+        backLabel: "Cancel",
+        buttonClass: "btn-primary",
+
+        onVerified: () => {
+
+            /* closed (Esc or the dark backdrop) while the code was checked */
+            if (modal.hidden) {
+                return;
+            }
+
+            closeModal("emailCodeModal");
+
+            saveProfile(name, email, "Profile updated. Your new email is confirmed.");
+        },
+
+        onBack: () => {
+
+            closeModal("emailCodeModal");
+
+            showFormMessage("profileMessage", "Your email wasn't changed.", "error");
+
+            document.getElementById("editEmail").focus();
+        }
+    });
+
+    /* after the step is drawn, so the code box gets the focus */
+    openModal("emailCodeModal");
+}
+
+/* ==================================
+   CHANGE PASSWORD
+================================== */
+
+const PASSWORD_RULES = [
+    { id: "lengthRule",  label: "At least 8 characters", test: p => p.length >= 8 },
+    { id: "upperRule",   label: "Uppercase letter",      test: p => /[A-Z]/.test(p) },
+    { id: "lowerRule",   label: "Lowercase letter",      test: p => /[a-z]/.test(p) },
+    { id: "numberRule",  label: "Number",                test: p => /\d/.test(p) },
+    { id: "specialRule", label: "Special character",     test: p => /[@$!%*?&]/.test(p) }
+];
+
+/* Turns each password rule green when it is met */
+function updatePasswordRules() {
+
+    const password =
+        document.getElementById("newPassword").value;
+
+    PASSWORD_RULES.forEach(rule => {
+
+        const passed = rule.test(password);
+
+        const item = document.getElementById(rule.id);
+
+        item.classList.toggle("valid", passed);
+
+        item.textContent = (passed ? "✅ " : "❌ ") + rule.label;
+    });
+}
+
+document
+    .getElementById("newPassword")
+    .addEventListener("input", updatePasswordRules);
+
+document
+    .getElementById("passwordForm")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const current =
+            document.getElementById("currentPassword").value;
+
+        const next =
+            document.getElementById("newPassword").value;
+
+        const confirmNext =
+            document.getElementById("confirmNewPassword").value;
+
+        setFieldError("currentPassword", "");
+        setFieldError("newPassword", "");
+        setFieldError("confirmNewPassword", "");
+        showFormMessage("passwordMessage", "", "");
+
+        const users = getUsers();
+
+        const index =
+            users.findIndex(user =>
+                user.username === localStorage.getItem("username")
+            );
+
+        if (index === -1) {
+            showFormMessage("passwordMessage", "Account not found.", "error");
+            return;
+        }
+
+        let valid = true;
+
+        /* a Google account setting its first password has none to confirm */
+        const hasPassword = accountHasPassword(users[index]);
+
+        if (hasPassword && current === "") {
+            setFieldError("currentPassword", "Current password is required.");
+            valid = false;
+        } else if (hasPassword && !passwordMatches(users[index], current)) {
+            setFieldError("currentPassword", "Incorrect password.");
+            valid = false;
+        }
+
+        if (!PASSWORD_PATTERN.test(next)) {
+            setFieldError("newPassword", "New password does not meet the requirements.");
+            valid = false;
+        } else if (hasPassword && next === current) {
+            setFieldError("newPassword", "New password must be different from the current one.");
+            valid = false;
+        }
+
+        if (confirmNext !== next) {
+            setFieldError("confirmNewPassword", "Passwords do not match.");
+            valid = false;
+        }
+
+        if (!valid) {
+            return;
+        }
+
+        setUserPassword(users[index], next);
+
+        saveUsers(users);
+
+        document.getElementById("passwordForm").reset();
+
+        /* hide the passwords again */
+        document
+            .querySelectorAll("#passwordForm .toggle-password[aria-pressed='true']")
+            .forEach(button => {
+                document.getElementById(button.dataset.target).type = "password";
+                button.textContent = "Show";
+                button.setAttribute("aria-pressed", "false");
+                button.setAttribute("aria-label", "Show password");
+            });
+
+        updatePasswordRules();
+
+        /* a Google account that just set its first password now sees "Change Password" */
+        renderProfile();
+
+        showFormMessage(
+            "passwordMessage",
+            hasPassword
+                ? "Password updated."
+                : "Password set. You can now also sign in with your username and password.",
+            "success"
+        );
+    });
+
+/* ==================================
+   DELETE ACCOUNT
+================================== */
+
+function deleteAccountNote(roleKey) {
+
+    let what = "This permanently deletes your account from this device";
+
+    if (roleKey === "owner") {
+        what += ". Drivers who chose you will have no owner until they choose a new one;" +
+                " the reports they saved stay with them. Drivers you added from files" +
+                " are removed from this phone.";
+    } else if (roleKey === "driver") {
+        what += ", your trips, your expenses and the daily reports you saved.";
+    } else {
+        what += ".";
+    }
+
+    return what + " This cannot be undone.";
+}
+
+/* Reads a saved value (the fallback if missing) */
+function readSaved(key, fallback) {
+
+    try {
+        return JSON.parse(localStorage.getItem(key)) || fallback;
+    } catch (error) {
+        return fallback;
+    }
+}
+
+/* Saves a value as JSON */
+function writeSaved(key, value) {
+
+    localStorage.setItem(key, JSON.stringify(value));
+}
+
+/* Removes the account and everything saved under it here, like the
+   Java app: its records go first, so a new account with the same
+   username never finds them. Reports drivers saved with a deleted
+   owner stay with the drivers, without a link to the owner. */
+function removeAccount(username, roleKey) {
+
+    const transferKey = DATA_PREFIX + "transfers";
+    const log = readSaved(transferKey, {});
+    let users = getUsers().filter(user => user.username !== username);
+
+    /* an owner's copies of drivers added from files go too */
+    const removedCopies = [];
+
+    if (roleKey === "owner") {
+
+        Object.keys(log)
+            .filter(driver => log[driver] && log[driver].owner === username)
+            .forEach(driver => {
+
+                const copy = users.find(user => user.username === driver);
+
+                if (copy && copy.addedFromFile) {
+                    users = users.filter(user => user !== copy);
+                    removedCopies.push(driver);
+                }
+
+                delete log[driver];
+            });
+    }
+
+    delete log[username];
+    writeSaved(transferKey, log);
+
+    /* trips, expenses and anything else saved under these usernames */
+    [username, ...removedCopies].forEach(name => {
+
+        const prefix = DATA_PREFIX + name + ":";
+
+        Object.keys(localStorage)
+            .filter(key => key.startsWith(prefix))
+            .forEach(key => localStorage.removeItem(key));
+    });
+
+    /* daily reports: the account's own go; ones made out to it are unlinked */
+    const gone = [username, ...removedCopies];
+
+    const reports = readSaved("dailyReports", [])
+        .filter(report => !gone.includes(report.driverUsername))
+        .map(report => {
+
+            if (report.ownerUsername !== username) {
+                return report;
+            }
+
+            const unlinked = { ...report, ownerUsername: "" };
+
+            if (unlinked.data && unlinked.data.ownerUsername === username) {
+                unlinked.data = { ...unlinked.data, ownerUsername: "" };
+            }
+
+            return unlinked;
+        });
+
+    writeSaved("dailyReports", reports);
+
+    /* the driver's owner choice, and drivers who chose this owner */
+    const choices = readSaved("driverOwners", {});
+
+    Object.keys(choices).forEach(driver => {
+
+        if (gone.includes(driver) || (choices[driver] && choices[driver].owner === username)) {
+            delete choices[driver];
+        }
+    });
+
+    writeSaved("driverOwners", choices);
+
+    /* the owner's boundary fee */
+    const fees = readSaved("ownerBoundaryFees", {});
+
+    delete fees[username];
+    writeSaved("ownerBoundaryFees", fees);
+
+    /* the account itself, last */
+    saveUsers(users);
+}
+
+document
+    .getElementById("deleteForm")
+    .addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        setFieldError("deletePassword", "");
+        setFieldError("deleteUsername", "");
+        showFormMessage("deleteMessage", "", "");
+
+        const user = findCurrentUser();
+
+        if (!user) {
+            showFormMessage("deleteMessage", "Account not found.", "error");
+            return;
+        }
+
+        /* a wrong password is shown here, before asking "are you sure?" */
+        if (accountHasPassword(user)) {
+
+            const password = document.getElementById("deletePassword").value;
+
+            if (password === "") {
+                setFieldError("deletePassword", "Enter your password to delete your account.");
+                return;
+            }
+
+            if (!passwordMatches(user, password)) {
+                setFieldError("deletePassword", "Incorrect password.");
+                return;
+            }
+
+        } else {
+
+            const typed = document.getElementById("deleteUsername").value.trim();
+
+            if (typed === "") {
+                setFieldError("deleteUsername", "Type your username to delete your account.");
+                return;
+            }
+
+            if (typed !== user.username) {
+                setFieldError("deleteUsername", "That is not your username.");
+                return;
+            }
+        }
+
+        const sure = await confirmDialog({
+            title: "Delete your account?",
+            message: "Delete the account @" + user.username + " for good? This cannot be undone.",
+            confirmLabel: "Delete Account",
+            danger: true
+        });
+
+        if (!sure) {
+            return;
+        }
+
+        try {
+            removeAccount(user.username, getRoleKey());
+        } catch (error) {
+            showFormMessage("deleteMessage",
+                "Your account could not be deleted. " + error.message, "error");
+            return;
+        }
+
+        /* signed out, back to the Welcome page (same as Logout) */
+        localStorage.removeItem("username");
+        localStorage.removeItem("fullname");
+        localStorage.removeItem("role");
+
+        sessionStorage.setItem("flashMessage", "Your account was deleted.");
+
+        window.location.replace("welcome.html");
+    });
+
+/* ==================================
+   START
+================================== */
+
+renderProfile();
+
+</script>
+
+<!-- app tour: opens after the first sign-in; About -> Start the tour again -->
+<script src="js/tutorial.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fare Calculator | JeepSync</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <!-- installable app + works offline (manifest.webmanifest, sw.js) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0038A8">
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script src="js/pwa.js" defer></script>
+
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+
+    <div class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+            <div class="sidebar-logo">
+                <img class="sidebar-logo-img" src="icons/icon-192.png" alt="" width="34" height="34">
+                <span>JeepSync</span>
+            </div>
+        </div>
+
+        <!-- Menu items are filled in by setupSidebar() (js/app.js) based on the user's role -->
+        <ul class="sidebar-menu" id="sidebarMenu"></ul>
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-user">
+
+                <div class="sidebar-avatar"></div>
+
+                <div class="sidebar-user-info">
+                    <div id="displayUsername">User</div>
+                    <small id="displayRole">Guest</small>
+                </div>
+
+            </div>
+
+            <button class="logout-btn"
+                    onclick="logoutUser()">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+    <!-- every box below shares the same width and left/right edges -->
+    <div class="page-container">
+
+        <header class="page-header">
+
+            <h1>
+                Fare Calculator
+            </h1>
+
+            <p>
+                Compute the fare between any two stops on the Tanauan–Lipa route.
+            </p>
+
+        </header>
+
+        <section class="form-section">
+
+            <h2>
+                Trip Details
+            </h2>
+
+                <div class="form-group">
+
+                    <label for="origin">
+                        From
+                    </label>
+
+                    <!-- the stops are added by fillOrigins(), in fare matrix order -->
+                    <select id="origin"
+                            onchange="updateDestinations();">
+                        <option value="" selected disabled>Select Current Location</option>
+                    </select>
+
+                </div>
+
+            <div class="form-group">
+
+                <label for="destination">
+                    To
+                </label>
+
+                <!-- filled by updateDestinations(), in fare matrix order -->
+                <select id="destination">
+                    <option value="" selected disabled>Select Destination</option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+                <label for="passengerType">
+                    Passenger Type
+                </label>
+
+                <select id="passengerType">
+                    <option value="" selected disabled>Select Passenger Type</option>
+                    <option>Regular</option>
+                    <option>Student</option>    
+                    <option>Senior Citizen</option>
+                    <option>PWD</option>
+                </select>
+
+            </div>
+            <button
+                type="button"
+                class="calculate-btn"
+                onclick="computeFare()">
+
+                Calculate Fare
+
+            </button>
+        </section>  
+
+        <section class="result-card">
+
+            <h2>
+                Computed Fare
+            </h2>
+
+            <h1 id="fareResult">
+
+                ₱0.00
+
+            </h1>
+
+        </section>
+
+    </div>
+
+    </div>
+
+<script src="js/app.js"></script>
+
+<script>
+
+/* sidebar menu + page access come from js/app.js */
+
+/* the From / To choices, in fare matrix order (STOP_CHOICES in js/app.js) */
+const stops = STOP_CHOICES;
+
+/* fares come from the route fare matrix in js/app.js
+   (same as the Dashboard matrix and the Trip Viewer) */
+
+/* Fills the From list with every stop, in fare matrix order */
+function fillOrigins() {
+
+    const originSelect =
+        document.getElementById("origin");
+
+    originSelect.innerHTML =
+        '<option value="" selected disabled>Select Current Location</option>';
+
+    stops.forEach(stop => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = stop;
+        option.textContent = stop;
+
+        originSelect.appendChild(option);
+    });
+}
+
+/* Fills the To list in fare matrix order, without the From stop */
+function updateDestinations() {
+
+    const origin =
+        document.getElementById("origin").value;
+
+    const destinationSelect =
+        document.getElementById("destination");
+
+    destinationSelect.innerHTML =
+        '<option value="" selected disabled>Select Destination</option>';
+
+    stops.forEach(stop => {
+
+        if (stop !== origin) {
+
+            let option =
+                document.createElement("option");
+
+            option.value = stop;
+            option.textContent = stop;
+
+            destinationSelect.appendChild(option);
+        }
+    });
+}
+
+/* Shows the fare for the chosen stops and passenger type */
+function computeFare() {
+
+    const origin =
+        document.getElementById("origin").value;
+
+    const destination =
+        document.getElementById("destination").value;
+
+    const passengerType =
+        document.getElementById("passengerType").value;
+
+    const fareOutput =
+        document.getElementById("fareResult");
+
+    if (!origin || !destination || !passengerType) {
+
+    fareOutput.textContent =
+        "Please complete all fields.";
+
+    return;
+}
+
+    /* regular fare, or the matrix's discounted fare for
+       Student / Senior Citizen / PWD, for the KM traveled */
+    const result =
+        calculateTripFare(
+            origin,
+            destination,
+            passengerType
+        );
+
+    if (!result) {
+        fareOutput.textContent =
+            "Fare Not Found";
+        return;
+    }
+
+    fareOutput.textContent =
+        "₱" + result.fare.toFixed(2);
+}
+
+/* build both lists when the page opens (Sabang first, Tanauan last) */
+fillOrigins();
+updateDestinations();
+
+</script>
+
+<!-- app tour: opens after the first sign-in; About -> Start the tour again -->
+<script src="js/tutorial.js"></script>
+
+</body>
+</html>
