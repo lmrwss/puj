@@ -13,7 +13,7 @@
    replace their saved copy.
 ================================== */
 
-const CACHE_VERSION = "jeepsync-v24";
+const CACHE_VERSION = "jeepsync-v25";
 
 const APP_FILES = [
     "./",

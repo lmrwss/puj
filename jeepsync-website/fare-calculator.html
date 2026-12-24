@@ -140,17 +140,23 @@
             </button>
         </section>  
 
-        <section class="result-card">
+        <section class="result-card" id="fareResultCard">
 
-            <h2>
-                Computed Fare
-            </h2>
+            <div class="result-card-top">
+                <h2>Computed Fare</h2>
+                <span class="result-fare-badge" id="fareTypeBadge">Select a trip</span>
+            </div>
 
             <h1 id="fareResult">
 
                 ₱0.00
 
             </h1>
+
+            <div class="result-card-meta" id="fareMeta">
+                <span class="result-route" id="fareRouteText">Choose origin, destination &amp; passenger type</span>
+                <span class="result-km" id="fareKmText">— km</span>
+            </div>
 
         </section>
 
@@ -232,14 +238,23 @@ function computeFare() {
 
     const fareOutput =
         document.getElementById("fareResult");
+    const badgeEl =
+        document.getElementById("fareTypeBadge");
+    const routeEl =
+        document.getElementById("fareRouteText");
+    const kmEl =
+        document.getElementById("fareKmText");
 
     if (!origin || !destination || !passengerType) {
 
-    fareOutput.textContent =
-        "Please complete all fields.";
-
-    return;
-}
+        fareOutput.textContent =
+            "Please complete all fields.";
+        badgeEl.textContent = "Incomplete";
+        badgeEl.classList.remove("is-discounted", "is-regular");
+        routeEl.textContent = "Choose origin, destination & passenger type";
+        kmEl.textContent = "— km";
+        return;
+    }
 
     /* regular fare, or the matrix's discounted fare for
        Student / Senior Citizen / PWD, for the KM traveled */
@@ -253,11 +268,26 @@ function computeFare() {
     if (!result) {
         fareOutput.textContent =
             "Fare Not Found";
+        badgeEl.textContent = "Unavailable";
+        badgeEl.classList.remove("is-discounted", "is-regular");
+        routeEl.textContent = `${origin} → ${destination}`;
+        kmEl.textContent = "— km";
         return;
     }
 
+    const km = getTripDistance(origin, destination);
+    const isDiscounted = passengerType !== "Regular";
+
     fareOutput.textContent =
         "₱" + result.fare.toFixed(2);
+    badgeEl.textContent = isDiscounted
+        ? `Discounted · ${passengerType} (-20%)`
+        : "Regular Fare";
+    badgeEl.classList.toggle("is-discounted", isDiscounted);
+    badgeEl.classList.toggle("is-regular", !isDiscounted);
+    routeEl.textContent = `${origin} → ${destination}`;
+    kmEl.textContent = `${km} km`;
+
     fareOutput.classList.remove("fare-bump");
     void fareOutput.offsetWidth;
     fareOutput.classList.add("fare-bump");
