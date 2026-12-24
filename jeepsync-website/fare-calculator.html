@@ -21,6 +21,10 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <script src="js/pwa.js" defer></script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
@@ -254,6 +258,10 @@ function computeFare() {
 
     fareOutput.textContent =
         "₱" + result.fare.toFixed(2);
+    fareOutput.classList.remove("fare-bump");
+    void fareOutput.offsetWidth;
+    fareOutput.classList.add("fare-bump");
+    setTimeout(() => fareOutput.classList.remove("fare-bump"), 220);
 }
 
 /* build both lists when the page opens (Sabang first, Tanauan last) */

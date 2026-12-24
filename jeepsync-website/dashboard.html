@@ -21,6 +21,10 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <script src="js/pwa.js" defer></script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
@@ -79,17 +83,44 @@
 
     </header>
 
+    <!-- PUJ CORRIDOR SIGNBOARD -->
+    <section class="puj-signboard" aria-label="Route overview">
+        <div>
+            <span class="puj-signboard-placa">PUJ Corridor · Batangas</span>
+            <div class="puj-signboard-title" id="signboardRouteTitle">Lipa → Tanauan</div>
+        </div>
+        <div class="puj-signboard-metrics">
+            <div class="puj-metric-chip">
+                <div class="puj-metric-val">17 km</div>
+                <div class="puj-metric-lbl">18 Stops</div>
+            </div>
+            <div class="puj-metric-chip">
+                <div class="puj-metric-val">₱14.00</div>
+                <div class="puj-metric-lbl">Base Fare</div>
+            </div>
+        </div>
+    </section>
+
     <!-- ROUTE FARE MATRIX (same style as the other pages' sections) -->
 
     <section
         id="fareMatrixSection"
         class="form-section">
 
-        <h2>
-            Route Fare Matrix
-        </h2>
+        <div class="matrix-header-row">
+            <div>
+                <h2>Official Route Fare Matrix</h2>
+                <p class="matrix-sub">Yellow zone marks the first 4 km minimum fare</p>
+            </div>
 
-        <div class="form-group">
+            <div class="route-seg" id="routeSeg" data-dir="lipaTanauan" role="group" aria-label="Route Direction">
+                <div class="route-seg-thumb" aria-hidden="true"></div>
+                <button type="button" class="route-seg-btn active" data-value="lipaTanauan" onclick="setRouteDirection('lipaTanauan')">Lipa → Tanauan</button>
+                <button type="button" class="route-seg-btn" data-value="tanauanLipa" onclick="setRouteDirection('tanauanLipa')">Tanauan → Lipa</button>
+            </div>
+        </div>
+
+        <div class="form-group sr-only-select">
 
             <label for="routeDirection">
                 Route Direction
@@ -117,16 +148,16 @@
         <!-- LIPA TO TANAUAN -->
 
         <div id="lipaTanauanTable"
-             class="table-wrap">
+             class="table-wrap route-spine-wrap">
 
-            <table class="matrix-table">
+            <table class="matrix-table route-spine-table">
 
                 <thead>
 
                     <tr>
 
-                        <th>KM</th>
-                        <th>Destination</th>
+                        <th>Route</th>
+                        <th>Stop / Barangay</th>
                         <th>Regular</th>
                         <th>Senior/<wbr>Student/<wbr>PWD</th>
 
@@ -162,17 +193,17 @@
         </div>
 
         <div id="tanauanLipaTable"
-             class="table-wrap"
+             class="table-wrap route-spine-wrap"
              style="display:none;">
 
-            <table class="matrix-table">
+            <table class="matrix-table route-spine-table">
 
                 <thead>
 
                     <tr>
 
-                        <th>KM</th>
-                        <th>Destination</th>
+                        <th>Route</th>
+                        <th>Stop / Barangay</th>
                         <th>Regular</th>
                         <th>Senior/<wbr>Student/<wbr>PWD</th>
 
@@ -227,7 +258,51 @@ document.getElementById(
     "Welcome, " + getDisplayName() +
     "! Here are the official fares for the Tanauan–Lipa route.";
 
-/* Shows or hides the fare matrix table */
+/* Enhances both fare tables with the vertical transit route spine */
+function initRouteSpines(){
+    ["lipaTanauanTable", "tanauanLipaTable"].forEach(id => {
+        const rows = document.querySelectorAll(`#${id} tbody tr`);
+        rows.forEach((tr, idx) => {
+            const cells = tr.querySelectorAll("td");
+            if (cells.length < 4) return;
+            const km = parseInt(cells[0].textContent.trim(), 10);
+            const isFirst = idx === 0;
+            const isLast = idx === rows.length - 1;
+            const isTerminal = isFirst || isLast;
+
+            if (km <= 4) tr.classList.add("base-zone");
+            if (isFirst) tr.classList.add("spine-first");
+            if (isLast) tr.classList.add("spine-last");
+            if (isTerminal) tr.classList.add("spine-terminal");
+
+            cells[0].innerHTML =
+                `<div class="spine-cell">` +
+                `<div class="spine-track"><span class="spine-node"></span></div>` +
+                `<span class="spine-km">${km} km</span>` +
+                `</div>`;
+
+            if (km === 4) {
+                const badge = document.createElement("span");
+                badge.className = "zone-badge";
+                badge.textContent = "4 km Base";
+                cells[1].appendChild(badge);
+            }
+
+            [2, 3].forEach(c => {
+                const val = cells[c].textContent.trim();
+                cells[c].textContent = val === "-" ? "—" : "₱" + val;
+            });
+        });
+    });
+}
+
+function setRouteDirection(direction){
+    const select = document.getElementById("routeDirection");
+    select.value = direction;
+    toggleFareTable();
+}
+
+/* Shows or hides the fare matrix table with a crisp blur-bridged swap */
 function toggleFareTable(){
 
     const direction =
@@ -235,20 +310,37 @@ function toggleFareTable(){
             "routeDirection"
         ).value;
 
-    document.getElementById(
-        "lipaTanauanTable"
-    ).style.display =
-        direction === "lipaTanauan"
-        ? "block"
-        : "none";
+    const seg = document.getElementById("routeSeg");
+    if (seg) {
+        seg.setAttribute("data-dir", direction);
+        seg.querySelectorAll(".route-seg-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.value === direction);
+        });
+    }
 
-    document.getElementById(
-        "tanauanLipaTable"
-    ).style.display =
-        direction === "tanauanLipa"
-        ? "block"
-        : "none";
+    const title = document.getElementById("signboardRouteTitle");
+    if (title) {
+        title.textContent = direction === "lipaTanauan"
+            ? "Lipa → Tanauan"
+            : "Tanauan → Lipa";
+    }
+
+    const lipaEl = document.getElementById("lipaTanauanTable");
+    const tanauanEl = document.getElementById("tanauanLipaTable");
+    const nextEl = direction === "lipaTanauan" ? lipaEl : tanauanEl;
+    const prevEl = direction === "lipaTanauan" ? tanauanEl : lipaEl;
+
+    prevEl.style.display = "none";
+    nextEl.style.display = "block";
+    nextEl.classList.add("swapping");
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            nextEl.classList.remove("swapping");
+        });
+    });
 }
+
+initRouteSpines();
 
 </script>
 

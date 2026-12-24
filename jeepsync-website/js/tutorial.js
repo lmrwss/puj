@@ -99,18 +99,18 @@ const S = {
         page: "dashboard",
         target: [
             "#fareMatrixSection h2",
-            "#fareMatrixSection > .form-group",
+            "#routeSeg",
             "#fareMatrixSection .table-wrap tbody tr:nth-child(4)"
         ],
         phone: [
             "#fareMatrixSection h2",
-            "#fareMatrixSection > .form-group",
+            "#routeSeg",
             "#fareMatrixSection .table-wrap tbody tr:nth-child(2)"
         ],
-        point: "#routeDirection",
+        point: "#routeSeg",
         title: "Route Fare Matrix",
         text: "The official fares for every stop, from km 0 to km 17, for Regular and for " +
-              "Senior/Student/PWD passengers. Use Route Direction to switch between " +
+              "Senior/Student/PWD passengers. Use the direction switch to flip between " +
               "Lipa → Tanauan and Tanauan → Lipa."
     },
 
@@ -820,31 +820,36 @@ function finish() {
     showCard(done, "tourHome").then(burst);
 }
 
-/* a small burst in the flag colours */
+/* a small burst in the JeepSync colours, synced to the checkmark settle */
 function burst() {
     if (!motion) return;
-    confetti.innerHTML = "";
-    const icon = $("tourDoneIcon").getBoundingClientRect();
-    const x = icon.left + icon.width / 2;
-    const y = icon.top + icon.height / 2;
-    const colors = ["#0038A8", "#CE1126", "#FCD116"];
-    for (let i = 0; i < 44; i++) {
-        const bit = document.createElement("i");
-        const ux = (Math.random() - .5) * 340;
-        const uy = -60 - Math.random() * 160;
-        bit.style.left = x + "px";
-        bit.style.top = y + "px";
-        bit.style.background = colors[i % 3];
-        bit.style.setProperty("--ux", ux + "px");
-        bit.style.setProperty("--uy", uy + "px");
-        bit.style.setProperty("--fx", ux * 1.35 + "px");
-        bit.style.setProperty("--fy", uy + 260 + Math.random() * 200 + "px");
-        bit.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
-        bit.style.setProperty("--t", 1.3 + Math.random() * .7 + "s");
-        bit.style.setProperty("--delay", Math.random() * .15 + "s");
-        confetti.appendChild(bit);
-    }
-    setTimeout(() => { confetti.innerHTML = ""; }, 2400);
+    setTimeout(() => {
+        if (!state.active || done.hidden) return;
+        confetti.innerHTML = "";
+        const icon = $("tourDoneIcon").getBoundingClientRect();
+        const x = icon.left + icon.width / 2;
+        const y = icon.top + icon.height / 2;
+        const colors = ["#0038A8", "#FCD116", "#CE1126", "#FFFDF8"];
+        for (let i = 0; i < 38; i++) {
+            const bit = document.createElement("i");
+            const angle = (Math.PI * 2 * i) / 38 + (Math.random() - .5) * .35;
+            const spread = 85 + Math.random() * 145;
+            const ux = Math.cos(angle) * spread;
+            const uy = Math.sin(angle) * spread * .85 - 70;
+            bit.style.left = x + "px";
+            bit.style.top = y + "px";
+            bit.style.background = colors[i % colors.length];
+            bit.style.setProperty("--ux", ux.toFixed(1) + "px");
+            bit.style.setProperty("--uy", uy.toFixed(1) + "px");
+            bit.style.setProperty("--fx", (ux * 1.28).toFixed(1) + "px");
+            bit.style.setProperty("--fy", (uy + 230 + Math.random() * 160).toFixed(1) + "px");
+            bit.style.setProperty("--r", (Math.random() * 540 - 270).toFixed(0) + "deg");
+            bit.style.setProperty("--t", (1.1 + Math.random() * .55).toFixed(2) + "s");
+            bit.style.setProperty("--delay", (Math.random() * .09).toFixed(2) + "s");
+            confetti.appendChild(bit);
+        }
+        setTimeout(() => { confetti.innerHTML = ""; }, 2000);
+    }, 180);
 }
 
 /* ==================================
@@ -1216,10 +1221,10 @@ async function hopTo(key, i, dir, run) {
         const r = spotRect([link], 0);
         moveSpot(r, 22);
         movePointer(pointFor({}, [link], 0, r));
-        await wait(620);
+        await wait(440);
         if (run !== state.run) return;
         tapPointer();
-        await wait(240);
+        await wait(190);
     }
     /* the Skip question is open: wait for the answer */
     while (state.asking && run === state.run) {
@@ -1274,7 +1279,7 @@ async function goTo(i, dir) {
 
     moveSpot(r);
     movePointer(p);
-    await Promise.all([scrollPage(delta, 500), wait(560)]);
+    await Promise.all([scrollPage(delta, 380), wait(400)]);
     if (run !== state.run) return;
 
     tapPointer();
