@@ -129,6 +129,10 @@ a{
     height:34px;
 
     flex-shrink:0;
+
+    border-radius:9px;
+
+    box-shadow:0 0 0 1.5px rgba(255,255,255,.35);
 }
 
 /* About page: the logo box at the top is centered */
@@ -3635,6 +3639,8 @@ footer{
         width:30px;
         height:30px;
         object-fit:contain;
+        border-radius:8px;
+        box-shadow:0 0 0 1.5px rgba(255,255,255,.35);
     }
 
     .mobile-page{

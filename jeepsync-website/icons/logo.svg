@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" fill="none">
+  <!-- Outer Transit Badge (JeepSync Royal Blue) -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#0038A8"/>
+
+  <!-- Crimson Route Signboard Visor ("Tanauan - Lipa") -->
+  <rect x="19" y="9.8" width="26" height="4" rx="2" fill="#CE1126"/>
+
+  <!-- Side Mirrors -->
+  <rect x="10" y="18.2" width="3.2" height="7.6" rx="1.6" fill="#FFFFFF"/>
+  <rect x="50.8" y="18.2" width="3.2" height="7.6" rx="1.6" fill="#FFFFFF"/>
+
+  <!-- Jeepney Upper Cab & Windshield -->
+  <rect x="15" y="15.2" width="34" height="13.8" rx="4" fill="#FFFFFF"/>
+  <rect x="18.6" y="18.2" width="26.8" height="7.8" rx="2" fill="#0038A8"/>
+
+  <!-- Jeepney Lower Hood / Front Fascia -->
+  <rect x="13" y="27.6" width="38" height="12.8" rx="3.6" fill="#FFFFFF"/>
+
+  <!-- Twin Sun-Gold Headlights (Tanauan & Lipa Endpoints) -->
+  <circle cx="20.5" cy="34" r="4.15" fill="#0038A8"/>
+  <circle cx="20.5" cy="34" r="2.55" fill="#FCD116"/>
+
+  <circle cx="43.5" cy="34" r="4.15" fill="#0038A8"/>
+  <circle cx="43.5" cy="34" r="2.55" fill="#FCD116"/>
+
+  <!-- Classic 3-Bar Radiator Grille (Commuter, Driver, Owner in sync) -->
+  <rect x="27.7" y="30.1" width="2.1" height="7.8" rx="1.05" fill="#0038A8"/>
+  <rect x="30.95" y="30.1" width="2.1" height="7.8" rx="1.05" fill="#0038A8"/>
+  <rect x="34.2" y="30.1" width="2.1" height="7.8" rx="1.05" fill="#0038A8"/>
+
+  <!-- Two-Way Corridor Sync Arrows (Tanauan <-> Lipa) -->
+  <path d="M16.5 46.8 H47.2 M42.2 43.2 L47.2 46.8" stroke="#FCD116" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M47.5 51.4 H16.8 M21.8 55.0 L16.8 51.4" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
