@@ -13,7 +13,7 @@
    replace their saved copy.
 ================================== */
 
-const CACHE_VERSION = "jeepsync-v27";
+const CACHE_VERSION = "jeepsync-v28";
 
 const APP_FILES = [
     "./",
@@ -164,7 +164,9 @@ self.addEventListener("fetch", event => {
         event.respondWith(networkFirst(request));
 
     } else if (url.hostname === "fonts.googleapis.com" ||
-               url.hostname === "fonts.gstatic.com") {
+               url.hostname === "fonts.gstatic.com" ||
+               url.hostname === "api.fontshare.com" ||
+               url.hostname === "cdn.fontshare.com") {
 
         event.respondWith(cacheFirst(request));
     }
