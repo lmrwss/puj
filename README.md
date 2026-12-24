@@ -1,6 +1,6 @@
 # JeepSync — PUJ Fare Calculation & Boundary Management Platform
 
-**Live Web App:** https://lmrwss.github.io/puj/welcome.html
+**Live Web App:** https://jeepsync-puj.netlify.app/welcome.html
 
 **JeepSync** is a Public Utility Jeepney (PUJ) fare calculation and boundary-based management platform built for the **Tanauan–Lipa** route in Batangas, Philippines. It is available both as an offline-capable Progressive Web App (PWA) and a standalone Windows desktop application.
 
